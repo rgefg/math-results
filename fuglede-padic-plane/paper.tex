@@ -1,0 +1,720 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,microtype}
+\usepackage[letterpaper,margin=1.14in,top=1.12in,bottom=1.17in,headsep=21pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\setlength{\emergencystretch}{2em}
+\usepackage[pdfauthor={},colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cyc}[1]{\mathbb Z/#1\mathbb Z}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Qp}{\mathbb Q_p}
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\e}[1]{\mathrm e^{2\pi \mathrm i #1}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\F}{\mathcal F}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\res}[1]{[#1]_p}
+\allowdisplaybreaks[2]
+\title[Fuglede's conjecture in the \(p\)-adic plane]{Fuglede's conjecture in the \(p\)-adic plane and the product spectral set problem}
+\author[Midnight Proofs]{\NoCaseChange{mingyu}}
+\date{December 28, 2026}
+\subjclass[2020]{43A25, 43A70, 05B45, 11B75}
+\keywords{Fuglede's conjecture, spectral sets, translational tilings, finite abelian \(p\)-groups, \(p\)-adic analysis}
+\hypersetup{pdftitle={Fuglede's conjecture in the p-adic plane and the product spectral set problem},pdfauthor={}}
+\begin{document}
+\begin{abstract}
+Fuglede's conjecture asserts the equivalence of spectrality and translational tiling. Fan, Fan, Liao and Shi proved it over the one-dimensional \(p\)-adic field and asked about compact-open sets in the plane. We construct counterexamples to both implications in the plane over every prime. The construction starts with a \(p^3\)-element digit set in a finite abelian \(p\)-group with two cyclic factors. Six classes of its Fourier zeros obey a common-complement obstruction arising from a modular summation identity. Each forbidden frequency extends to a full spectrum of the digit set. Conversely, each belongs to the Fourier support of an appropriate tiling complement of the same digit set. Two lifts in a single cyclic factor yield a spectral non-tile and a tile without spectrum, without introducing additional cyclic factors or distinct primes. The finite constructions then lift to compact-open subsets of \(\Qp^2\). Thus the conjecture is true in dimension one and false in both directions in every higher dimension, for every prime \(p\). We also determine a sharp boundary for compact-open product sets: spectrality of the product forces both factors to be spectral whenever one factor is one-dimensional, and counterexamples exist for every pair of factor dimensions at least two. For a compact-open line factor, the positive conclusion extends to an arbitrary finite positive Borel measure on any second-countable locally compact abelian group.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For a locally compact abelian group \(G\), a Borel set \(\Omega\) of positive finite Haar measure is called \emph{spectral} if \(L^2(\Omega)\) admits an orthogonal basis of characters of \(G\). It is a \emph{translational tile} if translates of \(\Omega\) partition \(G\), up to null sets. Fuglede's conjecture~\cite{Fuglede} asks whether these properties are equivalent, originally in Euclidean space. Its generalization to locally compact abelian groups leads to closely connected problems about finite Fourier matrices and translational factorizations.
+
+In the non-Archimedean setting, Fan, Fan, Liao and Shi~\cite{FFLS} established this equivalence in the \(p\)-adic field \(\Qp\). They explicitly raised the planar problem, even for compact-open sets (see~\cite[\S6.4]{FFLS}). The recent work of Kadir~\cite{K1,K2} reiterates the planar question. In particular,~\cite[Theorem 1.1]{K1} reduces the compact-open version to finite groups of the form \((\Cyc{p^n})^d\).
+
+In finite groups, a central difficulty is to construct counterexamples using few cyclic factors. For example, Fuglede's conjecture holds in \(\Cyc p\times\Cyc{p^n}\) by~\cite{ZhangPositive}; further positive results for \(\Cyc{p^2}\times\Cyc{p^2}\) are obtained in~\cite{Zhou}. Zhang's Euclidean planar construction~\cite{ZhangPlane} uses the rank-two group \(\Cyc{60}\times\Cyc{12}\), which involves several primes. The counterexamples of Fan and Kadir~\cite{FK} use finite \(p\)-groups with more than two cyclic factors. Neither group form gives a rank-two counterexample in a single \(p\)-adic field.
+
+Here we resolve the planar problem uniformly in the prime.
+
+\begin{theorem}\label{thm:main}
+For every prime \(p\), both of the following hold.
+\begin{enumerate}
+\item The group \(\Cyc{p^{38}}\times\Cyc{p^3}\) contains a spectral set of \(p^{37}\) elements that does not tile.
+\item The group \(\Cyc{p^{19}}\times\Cyc{p^3}\) contains a translational tile of \(p^{19}\) elements that has no spectrum.
+\end{enumerate}
+Consequently, the same respective obstructions occur in the square groups
+\((\Cyc{p^{38}})^2\) and \((\Cyc{p^{19}})^2\).
+\end{theorem}
+
+\begin{corollary}\label{cor:padic}
+For every prime \(p\) and every integer \(d\geq 2\), there exists a compact-open spectral set in \(\Qp^d\) that does not tile, and a compact-open translational tile in \(\Qp^d\) with no spectrum. Thus dimension one is the unique positive dimension in which Fuglede's conjecture holds over every \(\Qp\).
+\end{corollary}
+
+
+The same construction has a sharp consequence for the product spectral set conjecture, which asks whether spectrality of a Cartesian product forces spectrality of its factors. Kadir~\cite{K2} studies this problem in \(p\)-adic spaces, proving positive results for cylindric sets and for product-form spectra. For compact-open sets we obtain the complete factor-dimension boundary.
+
+\begin{theorem}\label{thm:products}
+Fix a prime \(p\) and positive integers \(d_1,d_2\). The equivalence
+\[
+ \Omega_1\times\Omega_2\text{ is spectral}
+ \quad\Longleftrightarrow\quad
+ \Omega_1,\Omega_2\text{ are both spectral}
+\]
+holds for all nonempty compact-open \(\Omega_j\subset\Qp^{d_j}\) if and only if \(\min(d_1,d_2)=1\). If both dimensions are at least two, counterexamples can be chosen with both factors translational tiles.
+\end{theorem}
+
+For the positive direction, the finite cyclic prime-power factor theorem was announced by Fan, Shi and Zhang at the 2025 International Conference on Tiling and Fourier Bases, as recorded in Shi's slides~\cite[slide~19]{ShiTalk}. We give an independent elementary proof and formal certificate in the required finite setting. The negative direction follows from the planar tile without spectrum and the diagonal product construction of Somlai~\cite{Somlai}. In particular the bound \(2+2=4\) is sharp for compact-open product counterexamples over every prime.
+
+The positive argument admits a continuous extension in which the second factor is not even required to be a set. For related results on Euclidean products of measures, see Kolountzakis, Lai, Lai and Li~\cite{KLLL}. Call a finite positive measure \emph{spectral} if the continuous characters, restricted to its support and normalized in \(L^2\) of the measure, contain an orthonormal basis.
+\begin{theorem}\label{thm:measure}
+Let \(p\) be prime, let \(A\subset\Qp\) be nonempty and compact-open, let \(G\) be a second-countable locally compact abelian group, and let \(\nu\) be a finite nonzero positive Borel measure on \(G\). Write \(\mu_A\) for normalized Haar measure restricted to \(A\), and normalize \(\nu\) to total mass one. Then \(\mu_A\times\nu\) is a spectral measure if and only if both \(\mu_A\) and \(\nu\) are spectral. In particular, the second factor may be a Borel set of positive finite Haar measure, without boundedness or compact-open assumptions.
+\end{theorem}
+For this result, we use the equality of the chromatic and clique numbers of prime-power Fourier difference graphs to split product frequencies into classes with orthogonal second projections. In each Fourier sector of the compact-open first factor, summing Parseval identities replaces finite cardinality by the finite trace in the first coordinate, and forces completeness of the projected second spectra.
+
+Our approach builds on the theory of universal spectra and common tiling complements~\cite{KM,FMM} and on layer constructions~\cite{ZhangPlane,FK}. The main new ingredient is a digit set \(B\) in \(\Cyc{p^4}\times\Cyc{p^3}\) and a subset \(\F\) of its Fourier zero set. A set of \(p^4\) points whose nonzero differences avoid \(\F\) would have to be the graph of a function obeying incompatible low-digit and high-digit constraints. The resulting contradiction uses a summation identity modulo \(p^2\). We construct two families, each indexed by the elements of \(\F\): spectra \(C_f\) of \(B\) containing both \(0\) and \(f\), and tiling complements \(T_f\) of \(B\) whose Fourier sums at \(f\) do not vanish.
+
+The first family is assembled using a deterministic arrangement of translating layers whose differences cover the nontrivial quotient cosets. The second is assembled using a prime-power cyclotomic separation of marked layers. The lifts are nonsplit in the enlarged cyclic factor; their carry terms are essential. They produce counterexamples without increasing the number of cyclic factors or introducing another prime.
+
+The exponents in Theorem~\ref{thm:main} are sufficient uniform bounds; we make no claim that either exponent is minimal. In contrast, the dimension in Corollary~\ref{cor:padic} is sharp, by~\cite{FFLS}.
+
+\section{Finite preliminaries}
+We write \(R_m=\Cyc m\). A residue is represented by its least nonnegative integer whenever an integer representative is required. A direct tiling factorization \(A\oplus T=G\) means that \((a,t)\mapsto a+t\) is a bijection from \(A\times T\) to \(G\). In particular,
+\[
+ \card A\card T=\card G,\qquad (A-A)\cap(T-T)=\{0\}.
+\]
+For a finite group with an identified dual, put
+\(\widehat A(f)=\sum_{x\in A}\chi_f(x)\).
+A set \(\Lambda\) is a spectrum of \(A\) precisely if
+\[
+ \card\Lambda=\card A,\qquad
+ \widehat A(f-g)=0\quad(f,g\in\Lambda,\ f\ne g).
+\]
+Signs in the Fourier transform do not affect its zero set. When the character pairing is symmetric, \(A\) is a spectrum of \(\Lambda\) if and only if \(\Lambda\) is a spectrum of \(A\): the square matrix of character values has orthogonal columns if and only if it has orthogonal rows.
+
+We use the following elementary observation about prime-power roots of unity.
+\begin{lemma}\label{lem:cyclo}
+Let \(N=p^m\), \(m\geq 1\), and let \(\zeta\) be a primitive \(N\)-th root of unity. For \(c_0,\ldots,c_{N-1}\in\mathbb Q\),
+\[
+ \sum_{j=0}^{N-1}c_j\zeta^j=0
+ \quad\Longleftrightarrow\quad
+ c_r=c_{r+p^{m-1}}=\cdots=c_{r+(p-1)p^{m-1}}
+ \quad(0\leq r<p^{m-1}).
+\]
+\end{lemma}
+\begin{proof}
+The minimal polynomial of \(\zeta\) is
+\(\Phi_{p^m}(X)=\sum_{k=0}^{p-1}X^{kp^{m-1}}\).
+It is irreducible over \(\mathbb Q\); for example, its translate by \(1\) is Eisenstein at \(p\). A polynomial of degree less than \(p^m\) vanishing at \(\zeta\) is thus a multiple of \(\Phi_{p^m}\) by a polynomial of degree less than \(p^{m-1}\). Comparing coefficients proves necessity, and the same identity proves sufficiency.
+\end{proof}
+
+\section{A shared digit construction}
+Fix a prime \(p\), and throughout put
+\[
+ a=p^4,\qquad b=p^3,\qquad q=p^2,\qquad H=R_a\times R_b,\qquad
+ \beta=p^2-2p-1 .
+\]
+Identify the dual of \(H\) with \(H\) itself by
+\[
+ \chi_{(u,v)}(x,y)=\e{(ux+pvy)/a}.
+\]
+In formulas for digits \(i,j,k\), the indices range over \(0,\ldots,p-1\), and \(\res{t}\) means the representative of \(t\bmod p\). Define
+\begin{align*}
+ Y_{i,j}&=j+p\res{j-i}, & d_i&=\ind_{\{i\ne0\}},\\
+ s_0&=p, & s_i&=1+2p+(p-1-i)p^2\quad(i\ne0),\\
+ X_0&=-p^2, & X_i&=i+p^3\ind_{\{i=1\}}\quad(i\ne0).
+\end{align*}
+Our base set is
+\begin{equation}\label{eq:base}
+ B=\{(X_i+ps_iY_{i,j}+kd_ip^3,\ Y_{i,j}+kp^2):i,j,k\in\Fp\}\subset H.
+\end{equation}
+In the second coordinate, its low digit is \(j\), its middle digit is \(\res{j-i}\), and its high digit is \(k\); hence it is a bijection onto \(R_b\) and \(\card B=p^3\).
+
+Let \(\F\subset H\setminus\{0\}\) be the union of the following six families. The listed congruences are interpreted in the indicated coordinate rings.
+\[
+\begin{array}{@{}c@{\quad}l@{}}
+ F_1 & p\nmid v,\ p\nmid u+v;\\
+ F_v & u=0,\ v\ne0;\\
+ F_0 & p\nmid u,\ v+pu\equiv0\bmod p^2,\ v+pu\not\equiv0\bmod p^3;\\
+ F_- & p\nmid u,\ v=\beta u\bmod p^3;\\
+ F_2 & u=p^2U,\ v=-pU,\ U\in R_{p^2},\ p\nmid U;\\
+ F_3 & u=p^3U,\ v=pW,\ U\in\Fp^\times,\ W\in R_{p^2},\ W\not\equiv U\bmod p .
+\end{array}
+\]
+The families need not be disjoint. In particular, no complete classification of the Fourier zeros of \(B\) is required.
+\begin{lemma}\label{lem:zeros}
+For every \(f\in\F\), one has \(\widehat B(f)=0\).
+\end{lemma}
+\begin{proof}
+The \(k\)-dependent part of the phase numerator of \(\widehat B(u,v)\) is \(kp^3(d_i u+v)\). Thus the \(k\)-sum contributes \(p\) if \(p\mid d_i u+v\) and vanishes otherwise.
+\begin{enumerate}
+\item For \(F_1\) both possible values of \(d_i\) give vanishing \(k\)-sums.
+\item For \(F_v\) use the bijective second coordinate.
+\item For \(F_0\), only \(i=0\) survives the \(k\)-sum. Since \(p\mid v\), the part of its phase depending on \(Y=Y_{0,j}\) is \(p^2(u+v/p)Y\). By the assumptions, \(u+v/p\) is divisible by \(p\) but not \(p^2\). The sum over \(j\) is therefore zero.
+\item For \(F_-\), the \(i=0\) term vanishes. For \(i\ne0\), we have \(s_i+\beta=(p-i)p^2\); the part of the phase depending on \(Y_{i,j}\) is \(p^3(p-i)uY_{i,j}\). Since \(Y_{i,j}\equiv j\bmod p\), the sum over \(j\) vanishes.
+\item For \(F_2\), all \(k\)-sums contribute \(p\). Dividing the remaining phase by \(p^2U\) gives \(x-y\bmod p^2\). For \(i\ne0\) it equals \((p+1)i-j\), and for \(i=0\) it equals \(-(p+1)j\). Fix its low digit \(r\). In the first case \(j=\res{i-r}\). The high digit is \(i-1\) if \(i<r\) and \(i\) otherwise. When \(r>0\), as \(i\) runs through \(1,\ldots,p-1\), the sole missing high digit is \(r-1\); the term \(i=0,\ j=p-r\) provides it. When \(r=0\), the omitted digit is \(0\), supplied by \(i=j=0\). Thus each residue modulo \(p^2\) occurs once in the \((i,j)\)-sum before the \(k\)-factor. Multiplication by the unit \(U\) leaves this uniformity unchanged, yielding zero.
+\item For \(F_3\), after division of the phase numerator by \(p^2\), its value modulo \(p^2\) is
+\[
+ p(U-W)i+(p+1)Wj .
+\]
+The \(k\)-term does not affect it. For each \(j\) the sum over \(i\) vanishes since \(U\not\equiv W\bmod p\).
+\end{enumerate}
+\end{proof}
+
+The following obstruction is the common ingredient in both directions of the construction.
+
+\begin{proposition}\label{prop:obstruction}
+There is no set \(P\subset H\) of \(p^4\) points with
+\[
+ (P-P)\cap\F=\varnothing .
+\]
+\end{proposition}
+\begin{proof}
+Suppose such a \(P\) exists, and translate it to contain \(0\). Modulo \(p\), the forbidden set \(F_1\) excludes points outside the union of the two lines \(v=0\) and \(v=-u\). The image of \(P\) lies in one line: a nonzero point from each line would have a difference on neither. Write the chosen line as \(v\equiv du\bmod p\), \(d\in\{0,-1\}\).
+
+The family \(F_v\) prohibits two points with the same first coordinate. Since \(\card P=p^4\), there is a function \(f:R_a\to R_q\) such that
+\begin{equation}\label{eq:graph}
+ P=\{(u,du+pf(u)):u\in R_a\}.
+\end{equation}
+Avoidance of \(F_3\) implies, for every \(c\in\Fp\),
+\begin{equation}\label{eq:shift}
+ f(u+p^3c)-f(u)\equiv c\bmod p.
+\end{equation}
+In particular, on each residue class of \(u\bmod p\), the values of \(f\) cover every residue modulo \(p\). The same is true after adding a linear function of \(u\).
+
+If \(d=0\), set \(g(u)=f(u)+u\) in \(R_q\). Avoidance of \(F_0\) implies that for points with different residues of \(u\bmod p\), two values of \(g\) congruent modulo \(p\) must coincide modulo \(p^2\). Every \(u\)-residue class attains all residues of \(g\bmod p\), by~\eqref{eq:shift}. Comparing any two classes, and comparing points in the same class through a third point in another class, shows that each residue of \(g\bmod p\) has a unique lift to \(R_q\) globally.
+
+If \(d=-1\), set \(g(u)=f(u)-(p-2)u\). Avoidance of \(F_-\) implies that \(g(u)\ne g(u')\) whenever \(u\not\equiv u'\bmod p\). The sets of \(g\)-values in the \(p\) classes are pairwise disjoint and each contains at least \(p\) elements, one per residue. Since \(R_q\) has \(p^2\) elements, each class has precisely one lift of each residue.
+
+In both cases, restrict to \(u=p^2B+p^3C\), with \(B,C\in\{0,\ldots,p-1\}\), so that the linear difference between \(f\) and \(g\) vanishes in \(R_q\). All these \(u\) have the same low residue. By~\eqref{eq:shift}, there are representatives \(h(r)\in R_q\) with \(h(r)\equiv r\bmod p\) and digits \(t_B\in\Fp\) such that
+\begin{equation}\label{eq:h}
+ f(p^2B+p^3C)=h(\res{t_B+C}).
+\end{equation}
+Now consider \(u=p^2B+p^3C\) and \(u'=p^2B'+p^3C'\) with \(B\ne B'\). Their difference is \(p^2U\) with \(U=(B-B')+p(C-C')\) a unit in \(R_q\). Avoidance of \(F_2\), using~\eqref{eq:graph}, says
+\begin{equation}\label{eq:avoid2}
+ f(u)-f(u')\ne \delta\big((B-B')+p(C-C')\big)\quad\bmod p^2,
+ \qquad
+ \delta=\begin{cases}-1&d=0,\\p-1&d=-1.\end{cases}
+\end{equation}
+Indeed, the forbidden second-coordinate difference is \(-pU\), so the forbidden difference of \(f\)-values is \(-U-dpU\).
+
+For fixed \(t\in\Fp\), put \(C_B(t)=\res{t+\delta B-t_B}\). By~\eqref{eq:h} and~\eqref{eq:avoid2}, the \(p\) residues
+\begin{equation}\label{eq:Q}
+ Q_B(t)=h(\res{t+\delta B})-\delta(B+pC_B(t))\quad\bmod p^2
+\end{equation}
+are pairwise distinct, and each is congruent to \(t\bmod p\). Thus they run through the whole class \(t+p\Fp\). Their sum in \(R_q\) equals
+\[
+ p\,t+\frac{p^2(p-1)}{2}.
+\]
+The second term is independent of \(t\), including \(p=2\). On the other hand, the sum of~\eqref{eq:Q} is independent of \(t\): the first terms run through every \(h(r)\) once since \(\delta\) is a unit modulo \(p\), the sum of the \(B\)'s is fixed, and
+\[
+ \sum_B C_B(t)\equiv \sum_B(t+\delta B-t_B)\pmod p
+\]
+is independent of \(t\). Comparing \(t=0\) and \(t=1\) now gives \(p=0\) in \(R_q\), an impossibility.
+\end{proof}
+
+\section{Spectral sets without tilings}\label{sec:ST}
+\subsection{Completing forbidden differences to spectra}
+\begin{lemma}\label{lem:complete}
+For every \(f\in\F\) there is a set \(C_f\subset H\) such that
+\[
+ 0,f\in C_f,\qquad \card{C_f}=p^3,\qquad (C_f-C_f)\setminus\{0\}\subset\F .
+\]
+In particular, \(C_f\) is a spectrum of \(B\) and \(B\) is a spectrum of \(C_f\).
+\end{lemma}
+\begin{proof}
+The last assertion follows from Lemma~\ref{lem:zeros}, the cardinality, and the symmetry of the character pairing. We give the constructions.
+
+\smallskip\noindent\emph{The vertical family \(F_v\).}
+Take the entire vertical subgroup \(\{0\}\times R_b\).
+
+\smallskip\noindent\emph{The family \(F_1\).}
+Let \(f=(u,v)\). Choose a permutation \(\phi\) of \(\Fp\) with \(\phi(0)=0\) and \(\phi(v\bmod p)=(u+v)\bmod p\). Both nonzero residues occur, so this is possible. Choose \(U_r\in R_a\) with \(U_r+r\equiv\phi(r)\bmod p\), additionally requiring \(U_0=0\) and \(U_{v\bmod p}=u\). Set
+\[
+ C=\{(U_{y\bmod p},y):y\in R_b\}.
+\]
+Differences with equal second-coordinate residues are vertical; other differences have nonzero second-coordinate residue and nonzero sum of the coordinate residues, hence belong to \(F_1\).
+
+\smallskip\noindent\emph{The families \(F_2,F_3\).}
+For \(F_2\), use the subgroup
+\(D=\{(p^2t,-pt):t\in R_q\}\) of cardinality \(p^2\). A nonzero member lies in \(F_2\) if \(t\) is a unit and in \(F_3\) otherwise. For \(F_3\), write \(f=(p^3U,pW)\). If \(W\) is a unit, take \(D\) to be the subgroup generated by \(f\), which has order \(p^2\). Its unit multiples belong to \(F_3\) and its other nonzero multiples are vertical. If \(p\mid W\), take
+\(D=\{(p^3t,p^2s):t,s\in\Fp\}\).
+Its nonzero elements are again in \(F_3\) or \(F_v\). In all three cases define
+\[
+ C=\bigcup_{j=0}^{p-1}(D+(0,j)).
+\]
+The \(p\) cosets are distinct and their cross differences lie in \(F_1\), since their first coordinate is divisible by \(p\) and their second is not.
+
+\smallskip\noindent\emph{The primitive exceptional families \(F_0,F_-\).}
+Choose parameters \(c_r\in R_b\), \(T_j\in R_q\), with \(c_r\equiv r\bmod p\), \(T_j\equiv j\bmod p\). For each \(j\), let \(h_{r,j}\) be a permutation of the \(p\) digits as \(r\) varies. Solve
+\begin{equation}\label{eq:primitive}
+ (\beta+p)x_{r,j}=T_j+p^2 h_{r,j}-c_r\pmod b,
+ \qquad y_{r,j}=\beta x_{r,j}+c_r\pmod b .
+\end{equation}
+Since \(\beta+p\) is a unit modulo \(p\), this uniquely determines \(x_{r,j}\in R_b\), which we lift by its representative to \(R_a\). Set
+\[
+ C=\{(x_{r,j}+p^3k,y_{r,j}):r,j,k\in\Fp\}.
+\]
+Here \(y_{r,j}\equiv j\) and \(x_{r,j}+y_{r,j}\equiv r\bmod p\). Thus \(r,j\) are uniquely recoverable, and \(k\) runs through \(p\) distinct lifts. If two distinct points have the same \(r,j\), their difference belongs to \(F_3\) with \(W=0\). If they have the same \(r\) but different \(j\), their first-coordinate difference is a unit and their difference belongs to \(F_-\). If both indices differ, their difference is in \(F_1\). If only \(r\) differs, their first-coordinate difference is a unit, the second is divisible by \(p\), and the difference of \(y+px\) is the nonzero multiple \(p^2(h_{r,j}-h_{r',j})\bmod b\), so their difference is in \(F_0\).
+
+Require \(c_0=T_0=h_{0,0}=0\) to include \(0\). Given \(f=(u,v)\in F_-\), use \(r=0,\ j=v\bmod p\ne0\); choose \(T_j=(v+pu)\bmod p^2\) and \(h_{0,j}\) to be the high digit of \((v+pu)\bmod b\). These parameters can be completed to the required permutations. Equation~\eqref{eq:primitive} then contains \((u\bmod b,v)\), and all lifts of \(u\bmod b\) are present. Given \(f=(u,v)\in F_0\), use \(r=u\bmod p\ne0,\ j=0\), choose \(c_r=v-\beta u\bmod b\), and set \(h_{r,0}\) to the high digit of \((v+pu)\bmod b\). It is nonzero and can be completed to the permutation with \(h_{0,0}=0\). Again \((u,v)\in C\), as required.
+\end{proof}
+
+It follows from Proposition~\ref{prop:obstruction} that the sets \(C_f\) have no common tiling complement. The next construction exploits this while keeping the two cyclic factors.
+
+\subsection{A deterministic nonsplit lift}
+Let \(h=\card H=p^7\), \(N=4h\), \(M=2N^2+1\) and \(W=MN+N^2\). We fix
+\[
+ L=p^{34}.
+\]
+Since \(W\leq4N^3\) and \(p\geq2\),
+\[
+ 16W+20\leq4096p^{21}+20<8192p^{21}\leq p^{34}.
+\]
+In particular \(L>16W+20\). Set \(G=R_{La}\times R_b\), and identify \(H\) with the subgroup \(\{(Lx,y):(x,y)\in H\}\) of \(G\). The quotient is \(R_L\).
+
+\begin{lemma}\label{lem:sidon}
+The \(N\) markers
+\[
+ m_i=Mi+i^2+3\lfloor L/4\rfloor\,\ind_{\{i\geq N/2\}}
+ \quad(0\leq i<N)
+\]
+are distinct representatives in \([0,L)\), and the ordered nonzero differences \(m_i-m_j\bmod L\), \(i\ne j\), are all distinct. The lower half of the markers lies below \(L/2\), and the upper half lies at or above \(L/2\).
+\end{lemma}
+\begin{proof}
+Write \(a_i=Mi+i^2\), so \(0\leq a_i<W\). The integer differences \(a_i-a_j\), \(i\ne j\), are distinct: equality with \(a_s-a_t\) gives
+\[
+ M\big((i-j)-(s-t)\big)=s^2-t^2-i^2+j^2 ,
+\]
+whose right side has absolute value less than \(2N^2<M\). Thus \(i-j=s-t\ne0\); equality of squares then gives \(i+j=s+t\), and the ordered pairs agree.
+
+The marker offset is \(T=3\lfloor L/4\rfloor\). The inequalities \(L>16W+20\) and \(0\leq a_i<W\) imply the representatives and lower/upper bounds in the statement. Suppose two marker differences are equal modulo \(L\). Then
+\[
+ e+T\delta=Lk,\qquad
+ |e|<2W,\quad \delta\in\{-2,-1,0,1,2\},\quad k\in\{-1,0,1\}.
+\]
+Here \(e\) is a difference of the integer parabola differences and \(\delta\) records the two block differences. For \(\delta\ne0\), the distance between \(\tfrac34 L\delta\) and any integer multiple of \(L\) is at least \(L/4\). Since \(\lvert T-\tfrac34 L\rvert\leq 9/4\), it follows that \(\lvert T\delta-Lk\rvert\geq L/4-9/2>2W\), a contradiction. Hence \(\delta=0\), and then \(k=e=0\). The uniqueness of the integer differences proves the result.
+\end{proof}
+
+Index the elements \(z_i\) of \(H\) by \(0\leq i<h\). Prescribe representatives \(r_\ell\in H\) for layers \(\ell\in R_L\) as follows:
+\[
+ \begin{array}{ll}
+ r_{m_{2i}}=r_{m_{2i+1}}=z_i+(1,0),&
+ r_{m_{2h+2i}}=r_{m_{2h+2i+1}}=z_i .
+ \end{array}
+\]
+All unmarked layers have representative zero. If \(r\in R_L\setminus\{0\}\) and \(m_i,m_j\) are distinct markers, at least one of \(m_i-r,m_j-r\) is unmarked. Otherwise the shifted pair would have the same ordered difference as the original pair, contradicting Lemma~\ref{lem:sidon} unless \(r=0\).
+
+For each \(f\in\F\), assign one layer its spectrum \(C_f\) from Lemma~\ref{lem:complete}; there are enough layers since \(\card\F\leq h<L\). All other layers can be assigned the vertical spectrum of \(B\). Translate the assigned spectrum in layer \(\ell\) so that its designated point \(0\) is translated to \(r_\ell\), and denote the result by \(C_\ell\). Thus each \(C_\ell\) is a spectrum of \(B\), has \(p^3\) elements, and contains \(r_\ell\). Moreover every \(f\in\F\) occurs in at least one difference set \(C_\ell-C_\ell\).
+
+Define
+\begin{equation}\label{eq:ST-A}
+ A=\bigcup_{\ell=0}^{L-1}\{(Lx+\ell,y):(x,y)\in C_\ell\}\subset G.
+\end{equation}
+The layers are disjoint. The character pairing on \(G\) is
+\[
+ \chi_{(\xi,\eta)}(x,y)=\e{(\xi x+Lp\eta y)/(La)} .
+\]
+
+\begin{proposition}\label{prop:ST}
+The set \(A\) in~\eqref{eq:ST-A} is spectral, with \(\card A=Lp^3\), and it does not tile \(G\).
+\end{proposition}
+\begin{proof}
+First we check the useful difference coverage
+\begin{equation}\label{eq:outer}
+ G\setminus H\ \subset A-A.
+\end{equation}
+Write a point of \(G\setminus H\) as \((Lx+r,y)\), \(0<r<L\), \((x,y)\in H\). If \(r\leq L/2\), use the upper pair of markers carrying representative \((x,y)\). Choose one marker \(m\) of this pair such that \(n=m-r\bmod L\) is unmarked. Since \(m\geq r\), there is no borrow and
+\[
+ (Lx+m,y)-(n,0)=(Lx+r,y).
+\]
+If \(r>L/2\), use the lower pair carrying \((x+1,y)\). Now \(m<r\), and the unmarked representative is \(n=m+L-r\). We have
+\[
+ (L(x+1)+m,y)-(n,0)=(Lx+r,y).
+\]
+Both differences are between actual members of \(A\), proving~\eqref{eq:outer}.
+
+Next, a spectrum of \(A\) is
+\begin{equation}\label{eq:ST-spectrum}
+ \Lambda=\{(u+at,v):(u,v)\in B,\ 0\leq t<L\}.
+\end{equation}
+Indeed, \(\card\Lambda=\card A=Lp^3\). For the difference of two distinct candidate frequencies, reduce the first coordinate modulo \(a\) and keep the second. If the projections differ, their difference is a nonzero \(B\)-difference. In every layer the Fourier sum vanishes because \(B\) is a spectrum of \(C_\ell\): the square character-value matrix for the spectral pair \(B,C_\ell\) satisfies \(M^*M=p^3I\) and therefore also \(MM^*=p^3I\). If the projections coincide, the frequency difference is \((at,0)\) with \(t\not\equiv0\bmod L\). The sum over all layers is \(p^3\sum_{\ell=0}^{L-1}\e{t\ell/L}=0\). Thus~\eqref{eq:ST-spectrum} is a spectrum.
+
+Finally suppose \(A\oplus T=G\). By unique addition and~\eqref{eq:outer}, \(T-T\subset H\), so \(T\) lies in a single coset of \(H\). Translate it into \(H\) and pull it back to the original \(R_a\times R_b\), giving a set \(P\) of cardinality \(\card G/\card A=p^4\). Every \(f\in\F\) occurs as a difference in one \(C_\ell\); its embedded image lies in \(A-A\). Thus \((P-P)\cap\F=\varnothing\), contrary to Proposition~\ref{prop:obstruction}. 
+\end{proof}
+Taking \(L=p^{34}\) proves the first rectangular-group assertion in Theorem~\ref{thm:main}.
+
+\section{Translational tiles without spectra}\label{sec:TS}
+\subsection{Complements with prescribed nonzero Fourier sums}
+
+\begin{lemma}\label{lem:complements}
+For every \(f\in\F\) there exists \(T_f\subset H\) such that
+\[
+ B\oplus T_f=H,\qquad \widehat {T_f}(f)\ne0 .
+\]
+In particular, \(\card{T_f}=p^4\).
+\end{lemma}
+\begin{proof}
+We give the complements in several classes, using the same set \(B\) as in~\eqref{eq:base}.
+
+\smallskip\noindent\emph{The vertical family \(F_v\).}
+The horizontal subgroup
+\[
+ U_0=\{(x,0):x\in R_a\}
+\]
+tiles with \(B\), since the second coordinate of \(B\) is a bijection onto \(R_b\). Its Fourier sum at every vertical frequency is \(a\).
+
+\smallskip\noindent\emph{The family \(F_2\).}
+The diagonal subgroup
+\[
+ D_0=\{(x,x\bmod b):x\in R_a\}
+\]
+tiles \(H\) with \(B\) if and only if \(y-x\bmod b\) maps \(B\) bijectively onto \(R_b\). The \(k\)-digit fills the high digit of \(y-x\) independently, since its contribution to the first coordinate is divisible by \(b\). Modulo \(p^2\), when \(i=0\), \(y-x=(p+1)j\); when \(i\ne0\), \(y-x=j-i-pi\). These are exactly the negatives of the expressions already shown to run through \(R_q\) in the proof of Lemma~\ref{lem:zeros} for \(F_2\). Therefore \(D_0\) is a complement. For \(f=(p^2U,-pU)\), the phase on every point of \(D_0\) is zero modulo \(a\), so \(\widehat {D_0}(f)=a\).
+
+\smallskip\noindent\emph{The family \(F_3\), with \(W\) a unit.}
+Write \(f=(p^3U,pW)\). Choose \(c\in\Fp\) with \(c=-U/W\bmod p\), so \(c\ne-1\). Let
+\[
+ T=\{(x,pcx\bmod b):x\in R_a\}.
+\]
+To see that \(T\) tiles with \(B\), map \(B\) into \(R_b\) by \((x,y)\mapsto y-pcx\). The low digit is \(j\), the middle digit is \(j-(1+c)i\bmod p\), and the high digit is filled independently by \(k\); indeed \(x\bmod p^2\) is independent of \(k\). Thus the map is a bijection since \(1+c\ne0\). At the specified frequency the phase coefficient on the subgroup \(T\) is \(p^3(U+cW)\equiv0\bmod a\). Hence its Fourier sum is \(a\).
+
+\smallskip\noindent\emph{The family \(F_3\), with \(p\mid W\).}
+Use the set
+\begin{equation}\label{eq:TS-simple}
+ T=\{(pz,pt):z\in R_b,\ t\in\Fp\}.
+\end{equation}
+Here is a reduction that will also be useful in the remaining cases. The first coordinate of \(B\bmod p\) determines \(i\). Translate its \(i\)-th portion by \((-X_i,0)\) and divide the first coordinate by \(p\). The result lies in \(H'=R_b^2\), and equals
+\[
+ B_i'=\{(s_i y,y):y\in S_i\},\qquad
+ S_i=\{Y_{i,j}+p^2k:j,k\in\Fp\}.
+\]
+This is exact because \(s_i\equiv d_i\bmod p\). Any subset \(T'\subset H'\) that tiles \(H'\) with each \(B_i'\) gives, after replacing \(z\) by \(pz\) in its first coordinate, a tiling complement of \(B\) in \(H\).
+
+The set \(T'=\{(z,pt):z\in R_b,\ t\in\Fp\}\) works simultaneously: each \(S_i\) modulo \(p^2\) has one digit representative of each low residue, and all of its high lifts are included; adding the \(p\) middle-digit values \(pt\) therefore tiles \(R_b\). The first coordinate of \(T'\) then fills the remaining first-coordinate value uniquely. For \(f=(p^3U,pW)\) with \(p\mid W\), the phase numerator at every point of~\eqref{eq:TS-simple} is divisible by \(p^4\), giving \(\widehat T(f)=a\).
+
+\smallskip\noindent\emph{The family \(F_1\).}
+We work in \(H'=R_b^2\) and reduce both coordinates modulo \(q=p^2\). The lower set
+\[
+ Q=\{(z_0,pt):z_0\in R_q,\ t\in\Fp\}
+\]
+has \(p^3\) points. For every \(i\), it tiles modulo \(q\) with the image of \(B_i'\), which has one point for each low residue of \(y\): that low residue determines the point's \(y\bmod q\), addition of \(pt\) fills the other digit uniquely, and \(z_0\) then fills the first coordinate. For each \((z_0,pt)\in Q\), the two top digits of a lift to \(H'\) are variables \((Z,Y)\in\Fp^2\) in
+\((z_0+qZ,pt+qY)\).
+Choose the \(p\) top pairs
+\[
+ (Z,Y)=(s,cs),\qquad s\in\Fp,\qquad c=-u/v\bmod p .
+\]
+The assumptions \(p\nmid v\) and \(p\nmid u+v\) ensure \(c\ne1\). The chosen line is a transversal both to the vertical line and to the diagonal line in \(\Fp^2\). The high-digit period group of each \(B_i'\) is vertical if \(i=0\) and diagonal if \(i\ne0\), because \(s_i\bmod p\) is respectively \(0\) or \(1\). Since all lower sums are unique and the two top lines complement each other, the resulting \(T'\) tiles \(H'\) with each \(B_i'\). Independently translating the top line in any one lower fiber preserves these tilings.
+
+In \(H'\) the character at \(f=(u,v)\) has phase \((uz+vy)/b\). On the line in a fixed top fiber, the top coefficient is \(u+vc=0\bmod p\); hence the fiber Fourier contribution has magnitude \(p\). Translating just one top fiber multiplies that contribution by a nontrivial \(p\)-th root of unity, since \(v\) is a unit modulo \(p\). All other fiber contributions remain unchanged. The two total sums are distinct, so at least one does not vanish. Choose that version of the complement.
+
+\smallskip\noindent\emph{The families \(F_0,F_-\).}
+We use a common construction. For a fixed \(i\), write the line coordinate in \(H'\) as \(r_i=z-s_i y\). Each translate by \(B_i'\) leaves this coordinate unchanged. Suppose we construct a set \(T'\) such that, on every fixed line \(r_i\), its \(p\) values of \(y\bmod q\) form one complete coset of \(p\Fp\) in \(R_q\). Then \(B_i'\oplus T'=H'\). Indeed, for a fixed line, the lower digit of a target \(y\bmod q\) determines the unique \(S_i\bmod q\) value to be added to the chosen coset of \(p\Fp\); the middle digit determines the unique member of the coset, and the high digit determines the unique high lift in \(S_i\). This is a sufficient simultaneous tiling criterion.
+
+Write \(s_*=1+2p\), so \(s_i=s_*+c_ip^2\) for \(i\ne0\), where \(c_i=p-1-i\in\{0,\ldots,p-2\}\). For each \(R\in R_q\) choose a permutation \(P_R\) of \(\Fp\), and choose any function \(H_0:R_q\to\Fp\). There is to be one point of \(T'\) for each pair \((R,b_0)\in R_q^2\). Write \(b_0=j+pk\), \(j,k\in\Fp\), and set \(V=R-(1+p)b_0\bmod q\). Prescribe in \(R_b\)
+\begin{align}
+ r_0&=z-py=R+qP_R(j),\label{eq:r0}\\
+ r_*&=z-s_*y=V+q\res{H_0(V)-j}.\label{eq:r1}
+\end{align}
+The representatives \(R,V\) are understood in \(R_b\). These equations uniquely determine \(y=(r_0-r_*)/(1+p)\) and \(z=r_0+py\), since \(1+p\) is a unit in \(R_b\). They also imply \(y\equiv b_0\bmod q\). The parameter \(R=r_0\bmod q\) and \(b_0=y\bmod q\) are recoverable, so the set has exactly \(p^4\) elements.
+
+Fix any value of \(r_0\). Its lower residue \(R\) and top digit \(P_R(j)\) determine \(j\) uniquely; the digit \(k\) is arbitrary. Thus the values of \(y\bmod q\) form the required complete coset. For \(i\ne0\), we have
+\[
+ r_i=z-s_i y=V+q\res{H_0(V)-(1+c_i)j}.
+\]
+Fixing \(r_i\) determines \(V\) and then \(j\) uniquely, because \(1+c_i\not\equiv0\bmod p\). For each arbitrary \(k\), choose \(b_0=j+pk\) and \(R=V+(1+p)b_0\bmod q\); these are unique. Again the \(y\bmod q\) values form a complete coset. By the simultaneous criterion, \(T'\) tiles \(H'\) with every \(B_i'\).
+
+We now choose its free parameters according to the frequency. For \(f=(u,v)\in F_0\), write \(v+pu=qW\bmod b\), \(W\in\Fp^\times\). Then
+\begin{equation*}
+ uz+vy=uR+q(uP_R(j)+Wj)\pmod b .
+\end{equation*}
+Choose \(P_R(j)=-(W/u)j\bmod p\) for every \(R\), and any \(H_0\). The displayed phase is \(uR\bmod b\), independent of \(j,k\). As \(R\) ranges over \(R_q\), its low residues modulo \(q\) occur once, each with exactly one occupied top digit and multiplicity \(p^2\). By Lemma~\ref{lem:cyclo} this phase distribution has a nonzero Fourier sum at the primitive \(b\)-th root.
+
+For \(f=(u,v)\in F_-\), one has \(v=(q-s_*)u\bmod b\). Therefore
+\[
+ uz+vy=u r_*+q u y=uV+quH_0(V)\pmod b .
+\]
+For each \(V\) there are \(p^2\) points, all with the same phase, and distinct \(V\)'s give different residues modulo \(q\). As before, Lemma~\ref{lem:cyclo} excludes cancellation. Any choices of the permutations and \(H_0\) work in this case. Returning from \(H'\) to \(H\) by \(z\mapsto pz\) converts the \(H'\) phase \((uz+vy)/b\) to the \(H\) phase. This completes all cases.
+\end{proof}
+
+\subsection{Suppressing all forbidden frequency differences at once}
+Fix \(L=p^{15}\) and \(G=R_{La}\times R_b\). For each element \(f\) of \(H\), indexed by \(j=0,\ldots,p^7-1\), choose the following main marked layer \(\ell=p^3j\): use the complement \(T_f\) from Lemma~\ref{lem:complements} if \(f\in\F\); otherwise use the horizontal complement \(U_0\). Mark two further main layers \(\ell=p^3p^7\) and \(\ell=p^3(p^7+1)\), both with diagonal complement \(D_0\). Mark one special layer \(\ell=1\), also with \(D_0\). All other layers use \(U_0\).
+
+Write \(T_\ell\) for the resulting complements. The total number of marked layers is \(M=p^7+3\). They are distinct, all their standard representatives are less than \(L/p^3\), and \(L>2M\). The main marks are divisible by \(p^3\). Define
+\begin{equation}\label{eq:TS-A}
+ A'=\bigcup_{\ell=0}^{L-1}
+       \{(Lx+\ell,y):(x,y)\in T_\ell\}\subset G .
+\end{equation}
+This set tiles \(G\) with the embedded copy \(B'=\{(Lx,y):(x,y)\in B\}\): every quotient layer tiles with \(B'\) independently. Its cardinality is \(Lp^4\).
+
+\begin{proposition}\label{prop:nonzero}
+Let \(\pi:G\to H\) be the frequency projection \((\xi,\eta)\mapsto(\xi\bmod a,\eta)\). Then
+\[
+ \widehat {A'}(\xi,\eta)\ne0\qquad\text{if }\pi(\xi,\eta)\in\F .
+\]
+\end{proposition}
+\begin{proof}
+Let \(\zeta=\e{1/(La)}\), and set \(f=\pi(\xi,\eta)\). The contribution of layer \(\ell\) at frequency \((\xi,\eta)\) is
+\[
+ \zeta^{\xi\ell}\widehat {T_\ell}(f).
+\]
+Here the base sum is taken using the root \(\zeta^L\) of order \(a\). Put \(\rho=\zeta^\xi\).
+
+\smallskip\noindent\emph{Nonvertical frequencies.}
+Suppose \(u=\xi\bmod a\ne0\), and let \(t\leq3\) be its \(p\)-adic valuation, which is also the valuation of \(\xi\). The Fourier sum of the horizontal complement \(U_0\) at \(f\) vanishes. Only marked layers can contribute to the larger sum; at least one of them has nonzero coefficient \(\widehat {T_\ell}(f)\) by construction. All these coefficients belong to the field \(\mathbb Q(\zeta^L)\). The root \(\rho\) has order \(La/p^t\), and \(\mathbb Q(\rho)\) contains \(\mathbb Q(\zeta^L)\), with extension degree
+\[
+ [\mathbb Q(\rho):\mathbb Q(\zeta^L)]=L/p^t
+\]
+by the prime-power cyclotomic degree formula. Consequently, the powers
+\[1,\rho,\ldots,\rho^{L/p^t-1}\]
+are linearly independent over the base field. Every marked index is less than \(L/p^3\leq L/p^t\); thus the sum of their contributions cannot vanish.
+
+\smallskip\noindent\emph{Vertical frequencies.}
+Now \(f=(0,v)\), \(v\ne0\), so \(\xi=ak\) in \(R_{La}\), \(0\leq k<L\). The base sums satisfy \(\widehat U_0(f)=a\), \(\widehat D_0(f)=0\), and \(\lvert\widehat T_\ell(f)\rvert\leq a\) for all \(\ell\).
+If \(k=0\), the unmarked layers contribute \((L-M)a\) and the remaining sum has absolute value at most \(Ma\). Nonvanishing follows from \(L>2M\).
+
+If \(k\ne0\), then \(\rho\) has order \(p^e\) for some \(e\geq1\). The complete horizontal background \(a\sum_{\ell=0}^{L-1}\rho^\ell\) vanishes. Hence
+\begin{equation}\label{eq:correction}
+ \widehat {A'}(\xi,\eta)=
+ \sum_{\ell\ \mathrm{marked}}
+           \big(\widehat T_\ell(f)-a\big)\rho^\ell .
+\end{equation}
+Since \(f\) is vertical, every coefficient lies in the cyclotomic field generated by a primitive \(b\)-th root.
+
+For \(e\leq3\), the phases of every main marked layer are \(1\). Each corresponding summand has nonpositive real part; the two main diagonal layers each contribute \(-a\). Thus the real part of the main sum is at most \(-2a\). The remaining special layer contributes \(-a\rho\), of magnitude \(a\), and cannot cancel it.
+
+For \(e>3\), the extension of the cyclotomic field of a primitive \(p^3\)-th root by \(\rho\) has degree \(p^{e-3}\). Group the summands of~\eqref{eq:correction} by their exponent modulo \(p^{e-3}\), absorbing multiples of \(p^{e-3}\) into the base-field coefficients. The corresponding powers of \(\rho\) are independent over that field. All main marked indices are divisible by \(p\), so the special index \(1\) is alone in its residue class. It contributes the nonzero coefficient \(-a\). The sum cannot vanish.
+\end{proof}
+
+\begin{proposition}\label{prop:TS}
+The set \(A'\) in~\eqref{eq:TS-A} is a translational tile without a spectrum in \(G=R_{p^{19}}\times R_{p^3}\).
+\end{proposition}
+\begin{proof}
+We have already shown \(A'\oplus B'=G\). If \(\Lambda\) were a spectrum of \(A'\), then \(\card\Lambda=Lp^4\). Each fiber of the projection \(\pi:G\to H\) has \(L\) elements, so \(\pi(\Lambda)\) has at least \(p^4\) distinct elements. For any pair of distinct elements of this image, choose representatives in \(\Lambda\); their difference would give nonzero Fourier sum by Proposition~\ref{prop:nonzero} if its projection belonged to \(\F\), contradicting orthogonality. Thus \(\pi(\Lambda)\), and in particular any \(p^4\)-element subset of it, avoids all forbidden differences. Proposition~\ref{prop:obstruction} excludes this.
+\end{proof}
+
+This proves the second rectangular-group assertion in Theorem~\ref{thm:main}.
+
+\section{Transfer to the \texorpdfstring{\(p\)}{p}-adic plane}
+
+We conclude with the transfer, giving its proof for completeness. It is also a direct consequence of~\cite[Theorem 1.1]{K1}.
+
+\begin{lemma}\label{lem:subgroup}
+Let \(J\) be a subgroup of a finite abelian group \(G\) and \(E\subset J\) nonempty. Then \(E\) tiles \(J\) if and only if it tiles \(G\), and \(E\) is spectral in \(J\) if and only if it is spectral in \(G\).
+\end{lemma}
+\begin{proof}
+A tiling complement in \(J\) extends by a transversal of \(G/J\). Conversely, a complement in \(G\) can be restricted to \(J\), since a point of \(J\) represented as a sum of a member of \(E\) and a member of the complement necessarily uses a summand in \(J\).
+
+For spectrality, every character of the subgroup \(J\) extends to \(G\). Extending the members of an orthogonal basis on \(E\) leaves all character values on \(E\) unchanged. Conversely, restricting a spectrum in \(G\) yields orthogonal characters of \(J\), and no two of the restrictions can be equal: their inner product on the nonempty set \(E\) would be nonzero. Since the cardinality is unchanged, the restricted family is a spectrum.
+\end{proof}
+
+For \(m\geq n\), the rectangular group \(R_{p^m}\times R_{p^n}\) embeds into \(R_{p^m}^2\) by
+\begin{equation}\label{eq:square}
+ (x,y)\longmapsto (x,p^{m-n}y).
+\end{equation}
+Its image is a coordinate subgroup. The rectangular character pairing is precisely the ordinary square-group pairing restricted by~\eqref{eq:square}:
+\[
+ \e{(ux+v\,p^{m-n}y)/p^m}.
+\]
+The square frequency \((u,v)\) restricts to the rectangular one \((u,v\bmod p^n)\), and every rectangular frequency admits such an extension. Thus Lemma~\ref{lem:subgroup} applies to both counterexamples of Theorem~\ref{thm:main}. This proves its assertions in the square groups as well. In fact both directions can be realized in the common larger rectangle and the common larger square group, by further subgroup embedding if desired.
+
+\begin{lemma}\label{lem:compact}
+Let \(C\subset (R_{p^m})^d\) be nonempty, with standard digit representatives in \(\Zp^d\), and let
+\[
+ \Omega_C=\bigcup_{c\in C}(c+p^m\Zp^d)\subset\Qp^d .
+\]
+Then \(\Omega_C\) tiles \(\Qp^d\) if and only if \(C\) tiles \((R_{p^m})^d\). Likewise, \(\Omega_C\) is spectral if and only if \(C\) is spectral in the finite group.
+\end{lemma}
+\begin{proof}
+The set \(\Omega_C\) is compact-open, of positive finite Haar measure \(\card C p^{-md}\) for the normalization \(\mu(\Zp^d)=1\).
+
+For tiling, a complement of \(C\) in the finite quotient lifts to a tiling of \(\Zp^d\), and adjoining representatives of \(\Qp^d/\Zp^d\) extends this to a tiling of \(\Qp^d\). Conversely, if \(\Omega_C\) tiles \(\Qp^d\), consider only the translates meeting the coset \(\Zp^d\) containing \(\Omega_C\); their translation vectors necessarily lie in \(\Zp^d\). Each such translate is a union of whole cosets of \(U=p^m\Zp^d\). Since distinct \(U\)-cosets have equal positive measure, the a.e.\ partition induces an exact finite partition on reduction modulo \(U\). Thus \(C\) tiles.
+
+For spectrality use the standard additive character of \(\Qp\) with kernel \(\Zp\). Every character of \(\Qp^d\) is of the form \(x\mapsto\chi(\xi\cdot x)\), and the annihilator of \(U\) is \(U^\perp=p^{-m}\Zp^d\). On \(L^2(\Omega_C)\), decompose functions on each \(U\)-coset into the orthogonal Fourier-character modes of the compact group \(U\). Each mode has dimension \(\card C\). A coset of \(U^\perp\) in the dual \(\Qp^d\) specifies precisely one mode.
+
+If \(C\) has a finite spectrum, fix one representative \(\xi_0\) of each mode and add the frequencies of that spectrum divided by \(p^m\). Their values on the coset representatives are the finite orthogonal basis multiplied by the fixed diagonal unit-modulus phase determined by \(\xi_0\). Thus they furnish an orthogonal basis of this mode. Taking the union over modes gives a complete orthogonal exponential basis of \(L^2(\Omega_C)\).
+
+Conversely, assume that \(\Omega_C\) has a character basis. Every character not trivial on \(U\) is orthogonal to the entire \(\card C\)-dimensional subspace of functions constant on each of the cosets. Completeness therefore forces a basis for this subspace from the frequencies in \(U^\perp\). Their values on the coset representatives are precisely finite quotient characters on \(C\). Two equal such finite characters cannot occur in an orthogonal family. The basis consequently gives a finite spectrum of \(C\).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:padic}]
+Apply Lemma~\ref{lem:compact} to the two square-group counterexamples given by Theorem~\ref{thm:main}. For \(d>2\) embed their digit sets by appending zero coordinates; the subgroup argument of Lemma~\ref{lem:subgroup} preserves both properties and their failures. The positive one-dimensional characterization follows from Fan, Fan, Liao and Shi~\cite{FFLS}.
+\end{proof}
+
+
+\section{A sharp dimension boundary for the product spectral problem}\label{sec:product}
+
+We now prove Theorems~\ref{thm:products} and~\ref{thm:measure}. We first recover the announced positive finite theorem in the required setting. The argument is an exact finite Fourier-coloring proof; the negative part applies the product construction of Somlai~\cite{Somlai} to our planar tile without a spectrum.
+
+\subsection{A cyclic prime-power factor forces factor spectra}
+For cyclic groups of prime-power order, the equality of the clique and chromatic numbers of Fourier difference graphs is known: see Siripuram, Wu and Osgood~\cite[Corollary~2 and Theorem~3(a)]{SWO}. We include a short digit proof to specify the coloring used below for arbitrary product spectra.
+\begin{lemma}\label{lem:radial}
+Let \(A\subset R_{p^m}\) be nonempty. Consider the graph on the frequencies in \(R_{p^m}\) in which distinct \(u,v\) are adjacent when \(\widehat A(u-v)=0\). There is a coloring of this graph with \(t\) colors and a clique of size \(t\), for some \(t\leq\card A\).
+\end{lemma}
+\begin{proof}
+Put \(N=p^m\), and let \(\zeta\) be a primitive \(N\)-th root. If \(f\in R_N\), then \(\widehat A(f)=P(\zeta^f)\) for the integer polynomial
+\[
+ P(X)=\sum_{a\in A}X^a.
+\]
+Two nonzero frequencies of the same additive order give primitive roots of the same exact order; they have the same minimal polynomial over \(\mathbb Q\). Their Fourier sums therefore either both vanish or both do not vanish. Consequently the set of nonzero Fourier-zero differences depends only on their \(p\)-adic valuations.
+
+Let \(I\subset\{0,\ldots,m-1\}\) be the valuations of these Fourier zeros. Represent the frequencies by base-\(p\) digit strings of length \(m\), reading from the least significant digit. For two distinct frequencies the valuation of their difference is the first position at which their digits differ. Assign a frequency the color consisting of its digits in the positions in \(I\). Distinct vertices of the same color first differ outside \(I\), so they are not adjacent. This gives \(t=p^{\card I}\) colors. Conversely fix every digit outside \(I\), allowing the digits in \(I\) to vary. These \(t\) frequencies form a clique, because the first difference between any two of them lies in \(I\). Thus \(t\) is both the clique number and the chromatic number. The corresponding distinct orthogonal characters are nonzero vectors in the \(\card A\)-dimensional space of functions on \(A\). Therefore \(t\leq\card A\).
+\end{proof}
+The case \(m=0\) is included: the one-point graph has one color and one vertex. Equivalently, these graphs are built recursively from \(p\) copies of their higher-digit graph, taking their disjoint union or their join depending on the Fourier-zero status of the full-order difference. The proof of Lemma~\ref{lem:radial} does not require any particular description of the digit set \(A\). The underlying \(p\)-adic digit geometry and \(p\)-homogeneous trees already appear in the work of Fan, Fan and Shi~\cite[Theorem~2.9, Lemma~2.13 and Theorem~4.2]{FFS}; here the clique--coloring equality is used to bound arbitrary spectra of a product.
+
+\begin{proposition}[Fan--Shi--Zhang; see~\cite{ShiTalk}]\label{prop:cyclic-product}
+Let \(A\subset R_{p^m}\), \(B\subset (R_{p^m})^d\) be nonempty. Then \(A\times B\) is spectral if and only if both \(A\) and \(B\) are spectral.
+\end{proposition}
+\begin{proof}
+The forward implication is the point at issue. Let \(\Lambda\) be an arbitrary spectrum of \(A\times B\); no Cartesian form is assumed for \(\Lambda\). By Lemma~\ref{lem:radial}, color the first frequency coordinate with \(t\) colors. Partition \(\Lambda\) according to this color.
+
+If distinct \((u,x),(v,y)\in\Lambda\) are in the same color class, the Fourier factor \(\widehat A(u-v)\) is nonzero: for \(u=v\) this is \(\card A>0\), otherwise it follows from the coloring. Orthogonality on \(A\times B\) gives
+\[
+  0=\widehat{A\times B}(u-v,x-y)
+    =\widehat A(u-v)\,\widehat B(x-y).
+\]
+Thus \(\widehat B(x-y)=0\), which also implies \(x\ne y\), since \(\card B>0\). Projection of each color class onto its second frequency coordinate gives an injective mutually orthogonal family on \(B\), of size at most \(\card B\). It follows that
+\[
+ \card A\card B = \card\Lambda
+      \leq t\card B \leq \card A\card B.
+\]
+All inequalities are equalities. The clique of size \(t=\card A\) from Lemma~\ref{lem:radial} is a spectrum of \(A\). Each color class has exactly \(\card B\) elements; its second projection is consequently a spectrum of \(B\). Conversely, spectra of \(A\) and \(B\) give their Cartesian product as a spectrum of \(A\times B\).
+\end{proof}
+
+\subsection{A compact-open line factor and an arbitrary measure}\label{sec:measure}
+We prove Theorem~\ref{thm:measure}. The first factor is still a compact-open subset of the line; unlike Proposition~\ref{prop:cyclic-product}, no finite digit representation is imposed on the second factor. The proof uses the same finite coloring but replaces cardinality saturation by Parseval saturation.
+
+\begin{proof}[Proof of Theorem~\ref{thm:measure}]
+Normalize both measures to probability measures. Restricted characters then have norm one. The converse is immediate from the orthonormal tensor-product basis theorem. For the forward implication, translate and dilate \(A\) into \(\Zp\). These invertible affine operations adjust the first frequencies and introduce only constant phases. By compactness and openness, write
+\[
+ A=\bigsqcup_{a\in C}(a+H),\qquad
+ H=p^m\Zp,\qquad k=\card C>0,
+\]
+where \(C\subset R_{p^m}\) consists of distinct digit representatives, and \(m\geq0\). With normalized counting measure on \(C\) and normalized Haar measure on \(H\), we identify
+\[
+ L^2(A)=E\otimes L^2(H),\qquad E=\mathbb C^C.
+\]
+Here and below the Haar restrictions to sets are normalized. Let \(\chi\) be the standard additive character of \(\Qp\), with kernel \(\Zp\). Its annihilator of \(H\) is \(H^{\perp}=p^{-m}\Zp\). The characters of \(H\) form an orthonormal basis indexed by \(\Qp/H^{\perp}\). Choose representatives \(\xi_\tau\) of these classes. We obtain the orthogonal Fourier-sector decomposition
+\[
+ L^2(A)=\bigoplus_{\tau\in\Qp/H^{\perp}} W_\tau,
+ \quad W_\tau=E\otimes\operatorname{span}\{h\mapsto\chi(\xi_\tau h)\}.
+\]
+Let \(F=L^2(\nu)\). Every character of \(\Qp\times G\) is a product of a character of \(\Qp\) and one of \(G\). Its normalized restriction lies in a single sector \(W_\tau\otimes F\). Therefore an orthonormal character basis for the product measure restricts to an orthonormal basis in every sector: a vector in one sector orthogonal to all those basis elements would be orthogonal to the complete basis. Every sector is nonzero. The spaces are separable because the groups are second countable and the Borel measures finite, so the orthonormal bases and ensuing sums are countable.
+
+Fix any sector \(\tau\). Its first frequencies have the form \(\lambda=\xi_\tau+p^{-m}u\), \(u\in\Zp\). In \(E\) the character is
+\[
+ a\longmapsto\chi(\xi_\tau a)\,\e{ra/p^m},
+ \qquad r=u\pmod {p^m}.
+\]
+Removing the common diagonal phase and identifying the fixed \(H\)-character with a scalar, the sector basis consists of unit vectors \(v_r\otimes w_\eta\) in \(E\otimes F\), where \(v_r(a)=\e{ra/p^m}\) and \(w_\eta\) is a restricted character of \(G\). Distinct basis elements may have the same \(r\) or the same \(\eta\). By Lemma~\ref{lem:radial} the first-frequency orthogonality graph has a clique and a proper coloring of the same size \(t\leq k\). Partition the sector basis into those \(t\) color classes. Within any class the first-vector inner products are nonzero, so every pair of different product basis elements has orthogonal second vectors. In particular the second-frequency projection is injective in each class and gives an orthonormal family in \(F\).
+
+For any unit vector \(f\in F\), apply Parseval in this sector to each \(e_j\otimes f\), where \(e_1,\dots,e_k\) are an orthonormal basis of \(E\). Summing the \(k\) Parseval identities yields
+\begin{align*}
+ k&=\sum_{(r,\eta)\text{ in sector basis}}
+ \left(\sum_{j=1}^k|\langle e_j,v_r\rangle|^2\right)
+ |\langle f,w_\eta\rangle|^2\\
+ &=\sum_{c=1}^t\sum_{(r,\eta)\text{ of color }c}
+ |\langle f,w_\eta\rangle|^2\leq t\leq k .
+\end{align*}
+The first inequality is Bessel's inequality for each color's orthonormal second-vector family; the inner finite sum over \(j\) is one. All terms are nonnegative. Equality forces \(t=k\). The first-frequency clique is then a full orthonormal cyclic Fourier basis on \(C\), and lifting it to every \(H\)-sector gives an orthonormal character basis on \(A\). For every unit \(f\in F\), equality also forces the Bessel sum in each color class to equal one. Since the classes are fixed independently of \(f\), each second-character family is complete in \(F\), and hence its frequency set is a spectrum of \(\nu\). This proves both factor spectralities.
+\end{proof}
+The sector proof includes a bounded or unbounded Borel set of positive finite measure in any second-countable LCA group as the second factor. It also applies to finite singular or discrete measures there. It does not settle the case of an arbitrary measurable first factor on the \(p\)-adic line.
+
+\subsection{Product counterexamples with both factors planar}
+\begin{lemma}[Somlai~\cite{Somlai}]\label{lem:somlai}
+For finite tiling partners \(A\oplus C=G\), the full diagonal of the dual group, \(\Delta=\{(f,f):f\in\widehat G\}\), is a spectrum of \(A\times C\) in \(G\times G\).
+\end{lemma}
+\begin{proof}
+The cardinalities agree, since \(\card A\card C=\card G\). For distinct diagonal frequencies \((f,f)\) and \((g,g)\), the inner product is the sum of the character \(f-g\) at \(a+c\) over all pairs \((a,c)\in A\times C\). The unique tiling sum runs over every member of \(G\) exactly once, so this is the full sum of a nontrivial character, which is zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:products}]
+First suppose that one dimension is one, say \(d_1=1\). By independent translations and dilations, put both compact-open factors into the respective integer balls; these affine group automorphisms preserve spectrality by dual change of frequencies, and preserve spectrality of the product as well. The two factors can be expressed as finite unions of residue balls of a common radius \(p^{-m}\), by compactness and refinement to a common modulus. Thus they are \(\Omega_A=A+p^m\Zp\) and \(\Omega_B=B+p^m\Zp^{d_2}\) for nonempty digit sets \(A\subset R_{p^m}\) and \(B\subset(R_{p^m})^{d_2}\). Their product is the compact-open set with digit set \(A\times B\). Lemma~\ref{lem:compact} and Proposition~\ref{prop:cyclic-product} prove the desired equivalence.
+
+Suppose next that \(d_1,d_2\geq2\). By Theorem~\ref{thm:main} there is a non-spectral tile \(A\) of \(G=(R_{p^{19}})^2\) with tiling complement \(C\). The product \(A\times C\) is spectral by Lemma~\ref{lem:somlai}. Embed the digits of \(A,C\) by appending zero coordinates in dimensions \(d_1,d_2\), respectively. By Lemma~\ref{lem:subgroup}, the corresponding digit sets still tile; the first is still non-spectral, and their product is still spectral. Lift the enlarged factors via Lemma~\ref{lem:compact} to compact-open sets in the two \(p\)-adic vector spaces. Their product is precisely the lift of the digit product. Thus both factors tile, the first fails to be spectral, but their product is spectral. This proves the claimed sharp dimension dichotomy.
+\end{proof}
+
+\begin{remark}
+The preceding classification is for the compact-open class over the same prime. It resolves the entire factor-dimension boundary in that class: the minimal total dimension in which counterexamples exist is \(2+2=4\). It does not assert the corresponding converse for arbitrary measurable one-dimensional factors. The diagonal mechanism of Lemma~\ref{lem:somlai} is prior work and would also transfer higher-rank non-spectral tiles to higher-dimensional \(p\)-adic counterexamples. Our planar-factor negative construction follows from the new rank-two all-prime result.
+\end{remark}
+\section*{Reproducibility and scope of formal verification}
+{\emergencystretch=4em The accompanying Lean 4.19.0 sources establish both finite constructions with complex characters and bijective addition. They also prove the compact-open consequences for all primes. The file \texttt{ADimensionBoth.lean} treats the two directions in dimensions at least two, and \texttt{ACountableTile.lean} gives a formulation with countable translates and almost-everywhere unique coverage. The one-dimensional positive theorem is due to Fan, Fan, Liao and Shi~\cite{FFLS}.
+
+The proof library also establishes the dimension dichotomy for compact-open products and the corresponding extension to arbitrary nonzero finite measures as second factors. The finite positive cyclic-factor result was previously announced by Fan, Shi and Zhang~\cite{ShiTalk}. The exponents in Theorem~\ref{thm:main} are sufficient values. We make no minimality claim for the sizes of the finite groups.\par}
+    
+\begin{thebibliography}{99}
+\bibitem{Fuglede}
+B.~Fuglede, \emph{Commuting self-adjoint partial differential operators and a group theoretic problem}, J.~Funct.~Anal. \textbf{16} (1974), 101--121.
+
+\bibitem{FFLS}
+A.~H. Fan, S.~L. Fan, L.~M. Liao and R.~X. Shi,
+\emph{Fuglede's conjecture holds in \(\mathbb Q_p\)}, Math.~Ann. \textbf{375} (2019), 315--341.
+\href{https://doi.org/10.1007/s00208-019-01867-8}{doi:10.1007/s00208-019-01867-8}.
+
+\bibitem{FFS}
+A.~H. Fan, S.~L. Fan and R.~X. Shi,
+\emph{Compact open spectral sets in \(\mathbb Q_p\)}, J.~Funct.~Anal. \textbf{271} (2016), 3628--3661.
+\href{https://doi.org/10.1016/j.jfa.2016.08.021}{doi:10.1016/j.jfa.2016.08.021}.
+
+\bibitem{K1}
+M.~Kadir, \emph{A characterization of compact open spectral sets in \(\mathbb Q_p^d\)},
+\href{https://arxiv.org/abs/2607.21020}{arXiv:2607.21020} (2026).
+
+\bibitem{K2}
+M.~Kadir, \emph{On product spectral sets and functional tiles in \(\mathbb Q_p^d\)},
+Res.~Math.~Sci. \textbf{13} (2026), article 78.
+\href{https://doi.org/10.1007/s40687-026-00659-2}{doi:10.1007/s40687-026-00659-2}.
+
+\bibitem{KM}
+M.~N.~Kolountzakis and M.~Matolcsi, \emph{Tiles with no spectra},
+Forum Math. \textbf{18} (2006).
+\href{https://doi.org/10.1515/FORUM.2006.026}{doi:10.1515/FORUM.2006.026}.
+
+\bibitem{FMM}
+B.~Farkas, M.~Matolcsi and P.~M\'ora,
+\emph{On Fuglede's conjecture and the existence of universal spectra},
+J.~Fourier Anal.~Appl. \textbf{12} (2006), 483--494.
+\href{https://arxiv.org/abs/math/0612016}{arXiv:math/0612016}.
+
+\bibitem{FK}
+S.~L. Fan and M.~Kadir, \emph{Translational tiles without spectra in finite abelian \(p\)-groups},
+\href{https://arxiv.org/abs/2609.00087}{arXiv:2609.00087} (2026).
+
+\bibitem{ZhangPlane}
+T.~Zhang, \emph{Both directions of Fuglede's conjecture fail in dimension two},
+\href{https://arxiv.org/abs/2607.15632}{arXiv:2607.15632} (2026).
+
+\bibitem{ZhangPositive}
+T.~Zhang, \emph{Fuglede's conjecture holds in \(\mathbb Z_p\times\mathbb Z_{p^n}\)},
+SIAM J.~Discrete Math. (2023).
+\href{https://doi.org/10.1137/22M1493598}{doi:10.1137/22M1493598}.
+
+
+\bibitem{ShiTalk}
+R.~Shi, \emph{p-adic spectral measure}, International Conference on Tiling and Fourier Bases, 19 September 2025, slide 19 (PDF p.~28).
+\href{https://ictfb2025.github.io/p-adic\%20spectral\%20measure.pdf\#page=28}{Conference slides}.
+
+\bibitem{KLLL}
+M.~N.~Kolountzakis, Chun-Kit Lai, Kailing Lai and Jinjun Li,
+\emph{Spectrality of factors of product spectral measures},
+\href{https://arxiv.org/abs/2607.01500}{arXiv:2607.01500} (2026).
+
+\bibitem{SWO}
+A.~Siripuram, W.~Wu and B.~Osgood,
+\emph{Discrete sampling: A graph theoretic approach to orthogonal interpolation}, IEEE Trans.~Inform.~Theory \textbf{65} (2019), 8119--8130.
+\href{https://doi.org/10.1109/TIT.2019.2934688}{doi:10.1109/TIT.2019.2934688}.
+
+\bibitem{Somlai}
+G.~Somlai, \emph{Spectrality of the product does not imply that the components are spectral},
+Proc.~Amer.~Math.~Soc. \textbf{154} (2026), 1073--1076.
+\href{https://doi.org/10.1090/proc/17462}{doi:10.1090/proc/17462}.
+
+\bibitem{Zhou}
+W.~Zhou, \emph{On tiling and spectral sets in \(\mathbb Z_{p^2}\times\mathbb Z_{p^2}\)},
+\href{https://arxiv.org/abs/2412.18132v5}{arXiv:2412.18132v5} (2024--2026).
+\end{thebibliography}
+\end{document}

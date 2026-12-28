@@ -11,7 +11,7 @@
 <footer><span>2026 — 2027</span><span>Beijing · UTC+8</span></footer>
 </main>
 <script>
-const books=[],first=Date.parse("2026-12-29T00:00:00+08:00"),day=86400000,N=books.length,$=id=>document.getElementById(id),pad=x=>String(x).padStart(2,'0'),repo="https://github.com/rgefg/math-results/";
+const books=[["fuglede-padic-plane", 2015, "https://arxiv.org/pdf/1512.08904#page=23", "Fuglede’s conjecture in the p-adic plane", "Both directions fall.", "In 2015, four mathematicians settled the case of the line. They left a question about the plane. Today we give a negative answer for every prime.", "Bent Fuglede posed the original question in 1974. Decades later, Aihua Fan, Shilei Fan, Lingmin Liao and Ruxi Shi proved the p-adic version in one dimension. At the end of their paper they singled out the very next dimension.", "The surprise is how completely the prediction breaks. Each half fails independently, even in the restricted setting the authors asked about. Combined with their theorem, that pins down exactly where the failure begins.", "p 进平面上的 Fuglede 猜想", "两个方向，双双失效。", "2015 年，四位数学家解决了一维情形，把二维问题留在了论文末尾。今天公布的反例覆盖每一个素数。", "1974 年，Bent Fuglede 提出原始猜想。几十年后，Fan、Fan、Liao 和 Shi 证明了它在 p 进直线上的版本。他们紧接着追问，到了平面上，哪怕只看一类很规整的集合，结论还成立吗？", "两个方向各有一个反例，而且对每一个素数都成立。结合前人的一维定理，我们现在知道了这条规律究竟从哪一维开始失效。"]],first=Date.parse("2026-12-29T00:00:00+08:00"),day=86400000,N=books.length,$=id=>document.getElementById(id),pad=x=>String(x).padStart(2,'0'),repo="https://github.com/rgefg/math-results/";
 let zh=navigator.language.startsWith("zh"),index=N-1;
 const t=(a,b)=>zh?b:a,dt=i=>new Date(first+i*day+28800000).toISOString().slice(0,10);
 function art(i){
