@@ -1,0 +1,435 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,bm,booktabs,microtype}
+\usepackage[letterpaper,margin=1.14in,top=1.12in,bottom=1.17in,headsep=21pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,pdfauthor={}]{hyperref}
+\usepackage{enumitem}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\vol}{vol}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\lfile}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\author[Midnight Proofs]{\NoCaseChange{mingyu}}
+\date{December 28, 2026}
+\title[Uniform bounds for Euclidean ball covers]{A uniform improvement of the Bourgain--Lindenstrauss bound for Euclidean ball covers}
+\hypersetup{pdftitle={A uniform improvement of the Bourgain--Lindenstrauss bound for Euclidean ball covers},pdfauthor={}}
+\begin{document}
+\begin{abstract}
+There is an absolute $d>0$ such that, for each fixed $0<b\le1$ and all sufficiently large $n$, every set of diameter one in $\mathbb R^n$ can be covered by at most $(b^{-2}+1/2-d)^{n/2}$ open balls of radius $b/2-db^3$. In particular, the coefficient of $b$ in the small-$b$ expansion of the exponential upper bound can be taken strictly below $1/4$. The proof couples two finite observation processes by opposite coordinate choices and uses a spherical cap obstruction for two measures at a common stopping time.
+\end{abstract}
+\maketitle
+\section*{Introduction}
+Lindenstrauss asked about the exponential growth of the number of diameter-one balls needed to cover a set of diameter one~\cite{Lind}. The classical estimate of Bourgain and Lindenstrauss~\cite{BL} leads to the base $\sqrt{3/2}$. For a prescribed covering diameter $b$, the corresponding base is $\sqrt{b^{-2}+1/2}$. See Bikeev and Raigorodskii~\cite[Theorem 1]{BR} for partitions and Bikeev, Voronov and Raigorodskii~\cite[Eq.~(3)]{BVR} for ball covers. We prove the following result.
+\begin{theorem} There is an absolute \(\kappa\in(0,1/2)\) such that, for every fixed \(0<b\le1\), there is \(\epsilon_b>0\) with the following property for all sufficiently large \(n\). Every bounded subset of \(\mathbb R^n\) of diameter one has a cover by at most \[
+  (\sqrt{b^{-2}+\kappa}-\epsilon_b)^n
+\] closed Euclidean balls of radius \(b/2-\epsilon_b\).
+
+\end{theorem}
+
+With \(n\) first tending to infinity and then \(b\) to zero, the upper bound on the base can thus be taken to be \(1/b+(\kappa/2)b+O(b^3)\), with \(\kappa/2<1/4\). Both the radius margin and the dimension threshold may depend on \(b\). Ball centers are unrestricted. We do not determine the exact exponential growth rate.
+
+\section{Finite laws and the observation channel}
+
+We work at scale \(\sqrt n\). Call a probability law on a finite list of points \(x_i\) light at \((s,A)\) if every closed ball of squared radius \(ns\) has mass at most \(e^{-nA}\). Zero weights are permitted. The comparison of ball masses in Appendix A gives the following consequence, uniformly for \(s\le r\le 7s/4\) and for all \(A\). For fixed \(s,\xi>0\) and all sufficiently large \(n\), lightness at \((s,A)\) implies lightness at \[
+ (r,A-\tfrac12\log(r/s)-\xi).
+ \tag{1}
+\]
+
+We describe the finite observation procedure. Appendix A proves the estimates we use. Assume all norms and the diameter are at most \(\sqrt n\). Fix an integer \(m\ge1000\) and a grid size \(N\ge m\). Put \(t=1/m,\theta=t/n,d=\theta^2/n,l=mn^3\), so \(ld=t\). Given the index \(i\), draw independent pairs \((a,\sigma)\) of coordinates and signs with probabilities \((1+\sigma\theta x_{ia})/(2n)\). Given the initial law \(p\), take a single restricted law \(q\) by the binning in Appendix A, valid at all grid times \(k=rl\), \(0\le r\le N\).
+
+For the experiment under \(q\), let \(v_k\) be the expected trace of the posterior covariance divided by \(n\), and \(I_k\) the mutual information with the \(k\) observations divided by \(n\). Put \[
+ J_k=d\sum_{i<k}v_i,\qquad S_k=d\sum_{i<k}v_i^2.
+\] For all sufficiently large \(n\) the following hold.
+
+\begin{itemize}
+\item
+  \(0\le v_i\le1/2\), \(v_i-v_{i+1}\ge d v_i^2\), \(I_0=0\), \(2(1-t)I_k\le J_k\), \(I_k\le kd\).
+\item
+  At each grid time, if \(p\) is light at \((r,A)\) with \(r>0\) then \(v_k\le r(1-3t)\) implies \(I_k\ge A-5t\).
+\item
+  For \(i\le k\), \(v_i\ge v_k e^{J_k-J_i}\) and \[
+   S_k\ge v_k(e^{J_k}-1)+d\sum_{i<k}v_i(v_i-v_k e^{J_k-J_i}).
+   \tag{2}
+  \]
+\item
+  The two tolerances in the binning and likelihood estimates are both \(nt\), with \(nt^3\ge32\) and \(4k\theta^2\le (nt)^2t\) for all grid times.
+\end{itemize}
+
+The grid size may depend on \(t\) and the prescribed radii. It stays fixed when \(n\) tends to infinity.
+
+\section{A two-law obstruction}
+
+Let \(R=\tfrac12\log(3/2)\) and \(Q=3/32\). We prove that there is \(c\in(0,R)\) such that for all large \(n\) two finite laws on \(x_i\) and \(y_j\) cannot both be light at \((1/16,c)\) if \[
+ |x_i-y_j|^2\le n/4\quad\text{for all }i,j.
+ \tag{3}
+\] The laws can be indexed by a common set by adding repeated points of weight zero. We may translate by a point in the first list. Both resulting lists have norms and diameters at most \(\sqrt n\) by the triangle inequality.
+
+\textbf{Joint reflection.} Apply Section 1 separately with the same \(m,N\). Denote the second curve by \(w\) and its sums by \(J'_k,S'_k\). Then \[
+ v_k+w_k+(1-t)^2(S_k+S'_k+2M_k)\le1/4,\qquad
+ M_k=d\sum_{i<k}v_iw_i.
+ \tag{4}
+\] Indeed, the reflection recursion in Appendix A works for two different lists of vectors. At time zero, averaging (3) independently gives the sum of the two variances plus the squared distance of the two means at most \(n/4\). Bound the latter from below by \(2\langle m_x-m_y,z\rangle-|z|^2\), where \(z\) is arbitrary. In the recursion draw a uniform signed coordinate \(g\) for the first chain and its opposite for the second. Each chain emits its own observation with the conditional probabilities given there. The two auxiliaries start at zero and shift in opposite directions by the same lengths \(a_i\). The combined earned amount at step \(i\) is \[
+ 2 a_i(1-t)\theta(v_i+w_i)-a_i^2.
+\] Choosing \(a_i=(1-t)\theta(v_i+w_i)\) and dividing by \(n\) proves (4). This computation uses the unconditional variance curves even when the two histories differ. The recursion is an equality for every deterministic sequence of lengths. Dropping the factor \((1-t)^2\) in (4) raises the right side by at most \(2t\), since its nonnegative multiplier is at most one.
+
+\textbf{A common time.} Suppose both initial laws are light at \((1/16,R-t)\). Define \[
+ T=2R-40t,\qquad F=e^{2R-41t}/16\ge Q-4t.
+\] At every grid time with \(J_k\le T\), \[
+ v_k>1/16,\qquad v_k e^{J_k}\ge F.
+ \tag{5}
+\] Take \(a=2R-32t-J_k\in[8t,2R]\) and \(r=e^a/16\). By (1) with \(\xi=t\), we have lightness at \((r,R-2t-a/2)\). If \(v_k\le r(1-3t)\) then \(I_k\ge R-7t-a/2=J_k/2+9t\), impossible since \(2(1-t)I_k\le J_k\le1/2\). Now \(r\ge1/16+t/2\), \(r\le Q\) and \(1-3t\ge e^{-9t}\) give (5). This applies to the second law as well.
+
+Choose \(N\) with \(Nt\ge16\). Let \(D_i=\max(J_i,J'_i)\). If \(D_{Nl}\le T\) then \(J_{Nl}\ge Nt v_{Nl}>1\) by (5) and monotonicity of \(v\), which is impossible. Take \(k\) to be the last grid time immediately before the first crossing of \(T\). Since each grid increment of \(D\) is at most \(t/2\), \[
+ T-t/2\le D_k\le T,\qquad kd\ge1/5 .
+ \tag{6}
+\]
+
+\textbf{Mixed sum.} Set \(P_i=e^{-D_i}\). For \(i<k\), (2) and (5) imply both \(v_i,w_i\ge F P_i\). If \(D_{i+1}=J_{i+1}\), then \(D_{i+1}-D_i\le d v_i\), hence \[
+ F(P_i-P_{i+1})\le F P_i d v_i\le d v_iw_i .
+\] In the other case interchange the two curves. Consequently \[
+ M_k\ge F-FP_k\ge F-1/16
+\] by (6). Also \(v_k+S_k,w_k+S'_k\ge F\) by (2). Insert these bounds in (4) to get \[
+ v_k+S_k,\ w_k+S'_k \le 1/4+2t-3F+2/16\le Q+14t .
+ \tag{7}
+\] The equality \(4Q-2/16=1/4\) is crucial.
+
+\textbf{Two heavy balls.} Fix \(0<\eta\le1/1000\) and take \(m\) so large that \(t\le\eta^2/100000\). If the first law were light at \((Q+\eta,\eta)\), at \(j=l\lfloor\eta/(4t)\rfloor\) we would have \(v_j>Q+\eta/2\). Indeed \(\eta/8\le jd\le\eta/4\), so \(I_j\le\eta/4\) excludes \(v_j\le (Q+\eta)(1-3t)\). For \(i<j\le k\), \[
+ v_i\ge 1/16,\qquad v_i-v_ke^{J_k-J_i}\ge \eta/4
+\] by (7) and (2). The remainder in (2) is at least \(\eta^2/512\), contradicting \(v_k+S_k-v_k e^{J_k}\le18t\). The same applies to the second law.
+
+We now choose \(\eta\) from the midpoint argument in Appendix C. Both original laws are light at \((1/16,R-\eta)\) since \(t\le\eta\). The midpoint argument excludes two such laws satisfying (3) and both having a ball of squared radius \(n(Q+\eta)\) of mass greater than \(e^{-n\eta}\). The key input is a two-measure spherical cap bound proved in Appendices B and C. This proves the assertion with \(c=R-t\). The value of \(t\) used here is fixed once and for all.
+
+\section{Keeping the last part of the diameter budget}
+
+Choose and fix \(c<C<R\) and take \(0<s\le1/4\), \(L>C\) such that \[
+ e^{2L}s>1/4+(e^{2C}-1)s .
+ \tag{8}
+\] We show that for all large \(n\) a finite law \(p\) with norms and diameter at most \(\sqrt n\) cannot be light at \((s,L)\). Suppose it is. Take a fresh experiment as in Section 1 with \(t\) small depending on \(s,L,C,c\) and \(N\) sufficiently large. Put \[
+ K=e^{n(L-C+5t)},\qquad
+ D(\mu)=\sum_{i:\mu_i>Kp_i}\mu_i .
+\] At any grid time \(k\) with \(I_k\le L-C\), the posterior \(\mu\) of the restricted law \(q\) satisfies \[
+ \mathbb E D(\mu)\le 2t.
+ \tag{9}
+\] Indeed \(K\ge\exp(nI_k+5nt)\). Use the posterior comparison in Appendix A, which controls the likelihood variance under each atom and the ratio of output likelihoods.
+
+\textbf{A pointwise terminal inequality.} Fix \(0<\delta\le1\). Take \(5t<C-c\). For all large \(n\), \[
+ (10/\delta)K e^{-nL}\le e^{-nc}.
+\] For any laws \(\mu,\nu\) on the original list and any vector \(z\), with means \(m_\mu,m_\nu\), we claim \[
+ 2\langle m_\mu-m_\nu,z\rangle-|z|^2
+ \le n\left(1-4s+2\delta+(40/\delta)(D(\mu)+D(\nu))\right).
+ \tag{10}
+\] Write \(f_z(x)=2\langle x,z\rangle-|z|^2/2\le 2|x|^2\le2n\). The left side equals the sum of the two averages \(a=\mathbb E_\mu f_z\) and \(b'=\mathbb E_\nu f_{-z}\). If (10) fails, both averages exceed \(-2n\) and \(D(\mu)+D(\nu)\le\delta/10\), since \(a+b'\le4n\).
+
+Retain the indices satisfying \(\mu_i\le Kp_i\) and \(f_z(x_i)\ge a-n\delta\). Their \(\mu\)-mass is at least \(\delta/10\). In fact, on all indices \(f_z\le a-n\delta+5n\), and outside the retained and exceptional sets \(f_z\le a-n\delta\). Averaging gives retained mass plus \(D(\mu)\) at least \(\delta/5\). Perform the analogous selection for the second law using \(-z\). Each normalized restriction is bounded pointwise by \((10/\delta)Kp\). On retained cross pairs, \[
+ |x_i-x_j-z|^2 = |x_i-x_j|^2-f_z(x_i)-f_{-z}(x_j)
+ \le n-a-b'+2n\delta\le 4ns .
+\] Translate the first list by \(-z\) and divide both by \(4\sqrt s\). Condition (3) holds. A ball of squared radius \(n/16\) corresponds to one of squared radius \(ns\) before scaling, so the restrictions are both light at \((1/16,c)\). Zero weights can be placed at a retained point. This contradicts Section 2 and proves (10).
+
+\textbf{From the terminal inequality to a rate.} Run the reflected experiment twice starting from \(q\). The penalized recursion from Appendix A uses (10) as the final inequality at the two posterior laws and at the random displacement. Expectations of the two penalties are bounded by (9), independent of how the laws are coupled. We obtain \[
+ 4(1-t)^2 S_k\le 1-4s+2\delta+4(40/\delta)t
+ \tag{11}
+\] whenever \(k\) is a grid time and \(I_k\le L-C\).
+
+Put \(V=e^{2C}s\) and \(A=L-C>0\). By (1), lightness holds at \((V,A-t)\). At a grid time with \(J_k\le G=(A-7t)2(1-t)\), the information bound gives \(I_k\le A-7t\) and therefore \(v_k>V(1-3t)\). Choose \(t\) small enough for \(G>0\) and \(N\) with \(Nt V(1-3t)>G\). As in (6) the first grid crossing of \(G\) exists. At its grid predecessor \(k\), we have \(G-t/2\le J_k\le G\) and by (2) \[
+ 4(1-t)^2 S_k\ge 4(1-t)^2 V(1-3t)(e^{G-t/2}-1).
+\] At \(t=0\) the right side becomes \(4s(e^{2L}-e^{2C})>1-4s\) by (8). Fix \(\delta\) small enough to keep the strict inequality after adding \(2\delta\) to \(1-4s\), and then choose \(t\) sufficiently small for a contradiction with (11). All choices precede taking \(n\) large.
+
+\section{Choice of a uniform coefficient}
+
+Choose $e^{2C}-1<k_0<\kappa<1/2$. Given $0<b\le1$, put $L=\tfrac12\log(b^{-2}+k_0)>C$. Inequality (8) is strict at $s=(b/2)^2$ and thus also for $s$ slightly smaller. Choose $\sqrt{s}<r<b/2$ and $L<A<\log\sqrt{b^{-2}+\kappa}$.
+
+Put $\eta=r-\sqrt{s}$. In a set of diameter one take a maximal subset with pairwise distances greater than $\eta$. Its size is at most $(1+2/\eta)^n$ by packing disjoint balls of radius $\eta/2$ inside a ball of radius $1+\eta/2$. This also ensures existence of such a finite maximal subset, which is an $\eta$-net. On any nonempty remainder of that net use the uniform law, translate one point to zero and rescale by $\sqrt n$. Section 3 gives, in the original scale, a ball of radius $\sqrt s$ covering a fraction greater than $e^{-nL}$. After $k=\lfloor e^{nA}\rfloor$ greedy steps the number left is at most
+\[
+ (1+2/\eta)^n \exp(-ke^{-nL})<1
+\]
+for large $n$. Increase the radii to $r$ to cover the original set. Taking $\epsilon_b$ smaller than both $b/2-r$ and $\sqrt{b^{-2}+\kappa}-e^A$ completes the proof of Theorem~1.
+
+\begin{corollary}
+There is an absolute $0<d<1/4$ such that for every fixed $0<b\le1$ and all sufficiently large $n$, each bounded set of positive diameter $D$ in $\mathbb R^n$ is covered by at most $(b^{-2}+1/2-d)^{n/2}$ open balls of radius $(b/2-db^3)D$.
+\end{corollary}
+\begin{proof}
+Take $d=(1/2-\kappa)/20$ and apply the theorem at $b'=b/(1+4db^2)$ after scaling to diameter one. Then $b'/2\le b/2-db^3$ and
+\[
+ (b')^{-2}+\kappa=b^{-2}+8d+16d^2b^2+\kappa\le b^{-2}+1/2-d.
+\]
+The strict radius margin permits open balls. Scale back by $D$.
+\end{proof}
+
+\appendix
+\section{Finite observation estimates}
+\subsection*{Comparison of masses}
+For (1) we may even take $s\le r\le2s$. Write $h=\sqrt{1-s/r}$, $\rho=\exp(-(\log(r/s)+\xi)/2)$ and $\eta=(1-e^{-\xi})/2$. Then $h^2\le1/2$ and $h^2+\rho^2\le1-\eta$. For a uniform point $U$ of the unit ball and any fixed unit vector $u$,
+\[
+ \Pr(\langle U,u\rangle>h)\ge\rho^n/K
+\]
+with $K$ independent of $r,n,u$. Indeed cover $[-1,1]$ by $K$ intervals of length less than $\eta/4$. By translating parallel to $u$ move the portion of the $\rho$-ball projecting into each interval into the slice with projection in $(h,h+\eta/4)$. It stays inside the unit ball since $(h+\eta/4)^2\le h^2+\eta$. Compare volumes.
+
+For $x=g+q u$ with $0\le q\le\sqrt{nr}$, on that event
+\[
+ |x-(g+h\sqrt{nr}\, U)|^2\le q^2-2qh^2\sqrt{nr}+h^2nr\le ns,
+\]
+by convexity in $q$ and the two endpoint values. Integrate over the random center. Lightness at $(s,A)$ bounds the mass of the larger ball by $K\rho^{-n}e^{-nA}$. For large $n$, $K\le e^{n\xi/2}$, as required.
+
+\subsection*{The channel and the reflection identity}
+In this subsection write $b=t$, $\Delta=d$ and $\mathcal I_k=nI_k$ for the unnormalized information in Section 1. We first permit any prior.
+Let \(n>0\), \(\theta>0\), \(0<b<1\). Take a finite prior \(p\) on \(x_i\) in \(\mathbb R^n\) of squared diameter at most \(n\), with \(|\theta x_{ij}|\le b\). Given \(X=x\), each observation \((j,s)\) with \(1\le j\le n\), \(s=\pm1\) has probability \((1+s\theta x_j)/(2n)\). The observations are conditionally independent. Let \(V_k\) be the expected posterior variance after \(k\) observations, \(v_k=V_k/n\), \(\mathcal I_k\) the mutual information in nats, and \(\Delta=\theta^2/n\). We show
+
+\[
+\Delta v_k^2 \le v_k-v_{k+1},\qquad
+\mathcal I_{k+1}-\mathcal I_k\le \frac{\Delta n}{2(1-b)} v_k,\qquad
+2v_k+4(1-b)^2\Delta\sum_{j<k}v_j^2\le1.
+\]
+
+Write \(m\) for the prior mean, \(M\) for the one-step posterior mean and \(V=V_0\). The observation has the law obtained by substituting \(m\) for \(x\). By conditioning,
+
+\[
+\mathbb E\langle M-m,s e_j\rangle
+=\mathbb E\langle M,(s-\theta m_j)e_j\rangle
+=\theta V/n.
+\]
+
+Cauchy and total variance give \(V-V_1\ge(\theta V/n)^2\). Condition on the past and apply Jensen. For information, the relative entropy cost of one observation given \(x\) against the predictive distribution is bounded by \(\Delta\|x-m\|^2/(2(1-b))\). Indeed all probabilities are at least \(c=(1-b)/(2n)\) and \(2c(u\log(u/v)-u+v)\le(u-v)^2\) for \(u,v\ge c\) by differentiation in \(v\). Average and use the chain rule.
+
+For the last bound, take a uniform guide \((j,\tau)\) and then draw \(s\) with conditional probability
+
+\[
+\frac12(1+s\theta m_j)(1+\tau(1-b)(s-\theta m_j)).
+\]
+
+This is nonnegative by \((1-b)(1+b)\le1\). Summing gives the prescribed predictive observation law and \(\mathbb E\langle M,\tau e_j\rangle=(1-b)\theta V/n\). For arbitrary coefficients \(c_i\) and vector \(z\) put
+
+\[
+B(p,k,c,z)=V_k+2\langle m,z\rangle-\|z\|^2/2+
+\sum_{i<k}\left(2c_i(1-b)\theta v_i-c_i^2/2\right).
+\]
+
+The preceding identity shows that \(B(p,k+1,c,z)\) is the average of \(B(p',k,\mathrm{tail}(c),z+c_0\tau e_j)\) under this simulation with updated prior \(p'\). Use \((j,-\tau)\) for a second prior \(q\). Induction gives \(B(p,k,c,z)+B(q,k,c,-z)\le n\). For \(k=0\) the left side is at most the expected squared distance of independent draws from \(p,q\), by completing a square. Finally take \(q=p,z=0,c_i=2(1-b)\theta v_i\) and divide by \(n\).
+
+For (4) use the two lists satisfying (3). The initial upper bound in the recursion is then $n/4$, and the common coefficients are $(1-t)\theta(v_i+w_i)$. For (11), omit $V_k$ from each $B$. This preserves the recursion by conditioning. At the terminal time the sum of these modified expressions is exactly the left side of (10) at the coupled posterior laws and random displacement. Each marginal is the original posterior process, so (9) bounds the two expected penalties by $4nt(40/\delta)$ in total. Taking $c_i=2(1-t)\theta v_i$ and $z=0$ gives (11).
+
+The pairwise squared-distance bound on independent draws gives $v_0\le1/2$. Summing the information inequalities gives $2(1-t)I_k\le J_k$ and $I_k\le kd$. Also $v_{i+1}\le v_i e^{-dv_i}$, so $v_i\ge v_k e^{J_k-J_i}$ for $i\le k$. Summing
+\[
+ d v_i e^{J_k-J_i}\ge e^{J_k-J_i}-e^{J_k-J_{i+1}}
+\]
+and separating the remainder proves (2).
+
+\subsection*{A single restriction for all grid times}
+Each observation is a coordinate and a sign. Given \(x_i\), a symbol \((j,\sigma)\) has probability \[
+ P_i(j,\sigma)=(1+\sigma\theta x_{ij})/(2n).
+\] All symbols are conditionally independent. We have \(|\theta x_{ij}|\le t\). Write \(P_i^k\) for the history law, \(P_p^k=\sum_i p_iP_i^k\) for its mixture and \[
+ L_p(i,z)=\log(P_i^k(z)/P_p^k(z)),\qquad
+ C_p(i,k)=\mathbb E_{P_i^k}L_p(i,Z).
+\] For fixed \(i\) the conditional variance of \(L_p(i,Z)\) is at most \(4k\theta^2\), and \(|L_p(i,z)|\le2k\). Here are details. For any prior \(p'\) with mean \(w\), the one-step log ratio against its predictive law has absolute value at most \(2\theta|x_{ij}-w_j|\) at \((j,\sigma)\), by the derivative bound for the logarithm on \([1/2,3/2]\). It is at most two, and its expected square under \(P_i\) is at most \(4\theta^2\) because the coordinate is uniform and \(|x_i-w|^2\le n\). Induct on \(k\). Conditional on the first symbol, the remaining log likelihood uses the updated prior, up to a constant. This controls the average conditional variance. For variance of the conditional means, subtract the constant \(C_p(i,k-1)\), then apply Jensen over the remaining independent symbols. The resulting bound is the expected square of the first symbol\textquotesingle s log ratio using the prior updated by the other \(k-1\) symbols. It is at most \(4\theta^2\) as claimed.
+
+Group the indices by the bins of width \(nt\) containing \(C_p(i,rl)+2rl\) simultaneously for \(0\le r\le N\). There are at most \((1+4Nl/(nt))^{N+1}\le e^{nt}\) groups for large \(n\), since \(N,m\) are fixed. Condition on the heaviest group to obtain \(q\). Thus \(q_i\le e^{nt}p_i\). At each grid time, \(L_p(j,z)\le L_q(j,z)+nt\) by comparison of the marginal likelihoods. The bin width and averaging over \(j\) with weights \(q_j\) give \(C_p(i,k)\le n I_k+2nt\) for \(q_i>0\).
+
+Under \(q_iP_i^k(z)\) the event \(L_p(i,z)>C_p(i,k)+nt\) has probability at most \(4k\theta^2/(nt)^2\le t\) for large \(n\), by the variance bound. Off this event the joint law is bounded by \(e^{nI_k+4nt}p_iP_p^k(z)\). If \(p\) is light at \((s,A)\), the probability that the point is within \(\sqrt{ns}\) of the posterior mean is consequently at most \(t+\exp(nI_k+4nt-nA)\). Its lower bound by Markov\textquotesingle s inequality is \(1-v_k/s\). Thus \(v_k\le s(1-3t)\) implies \(I_k\ge A-5t\) since \(e^{-nt}\le t\) for large \(n\).
+
+Finally the histories with \(P_p^k(z)>e^{nt}P_q^k(z)\) have \(P_q^k\)-mass at most \(e^{-nt}\). Outside the two exceptional events the posterior weight is at most \(e^{nI_k+5nt}p_i\). The probability of exceeding this bound is precisely the expected posterior mass of the offending indices. This proves (9) whenever \(K\ge e^{nI_k+5nt}\).
+
+\section{Two estimates on the sphere}
+The dimension in this appendix and the next is the ambient dimension of the sphere. The parameters $m,N$ are local to the spherical calculation.
+\subsection*{Positivity of the kernel}
+Take \(m=\lfloor n/2\rfloor+1\), \(N=2m\) and \(D=2m+2\). Then \(n\le N\le n+2\). Given arbitrary \(x,y\in\mathbb R^D\), set \(a=x\cdot y\), \(b=|x|^2|y|^2\). Write \(H_j=H_j(a,b)\) for the sequence defined by \[
+ H_0=1,\quad V_0=0,\qquad
+ (j+1)H_{j+1}=L_j a H_j-bV_j,\qquad V_{j+1}=W_{j+1}H_j,
+\] where \(L_j=2(m+j)\) and \(W_j=2m+j-1\). For \(b=1\) and \(|a|\le1\) its power series on \(|z|<1\) sums to \((1-2az+z^2)^{-m}\) as follows by differentiating this last function and comparing Taylor coefficients.
+
+For any differentiable kernel use the operators \[
+ X=x\cdot\nabla_x,\quad Y=y\cdot\nabla_y,\quad P=y\cdot\nabla_x,\quad Q=x\cdot\nabla_y,\quad
+ D_0=\sum_i\partial_{x_i}\partial_{y_i}.
+\] We have \[
+ XH_j=YH_j=jH_j,\quad PH_j=|y|^2V_j,\quad QH_j=|x|^2V_j,\quad D_0H_j=L_j V_j.
+\] Here are details of the induction. Put \(Z_j=(L_j-2)aV_j-jW_jH_j\). The auxiliary identities are \[
+ XV_j=YV_j=(j-1)V_j,\qquad |x|^2PV_j=|y|^2QV_j=Z_j,\qquad bD_0V_j=(L_j-2)Z_j.
+\] At zero they are immediate. For the next step \(Z_{j+1}=W_{j+1}bV_j\), so the auxiliary identities follow from those for \(H_j\). The homogeneity identities follow directly. For the remaining identities use \[
+ P(aH_j)=|y|^2(H_j+aV_j),\quad P(bV_j)=|y|^2(2aV_j+Z_j),
+\] the analogous formulas for \(Q\), and \[
+ D_0(aH_j)=(L_j+2)H_j+a L_j V_j,\qquad D_0(bV_j)=4aV_j+(L_j+2)Z_j .
+\] Substitution uses only \(L_j+jW_j=(j+1)W_{j+1}\).
+
+We now induct on positivity of \(H_j\) on all of \(\mathbb R^D\). The constant kernel is positive semidefinite. If \(H_j\) is positive semidefinite, so is each kernel obtained by applying \(L_j x_i-|x|^2\partial_{x_i}\) and \(L_j y_i-|y|^2\partial_{y_i}\) on the two sides. Indeed replace each derivative by a forward difference with common step \(h>0\). For a test point \(x\) of weight \(c\) this uses the two points \(x,x+h e_i\) with respective weights \(c(L_j x_i+|x|^2/h)\) and \(-c|x|^2/h\). Then take the limit of the finite quadratic forms as \(h\downarrow0\). Summing the kernels over \(i\) and using the identities just proved yields \[
+ L_j^2 a H_j-2 L_j b V_j + b L_j V_j
+   = L_j(j+1)H_{j+1}.
+\] This is a positive multiple of \(H_{j+1}\), proving the induction. Pad the unit vectors of \(\mathbb R^n\) by zero coordinates and specialize to \(b=1\).
+
+\subsection*{From caps to exponential moments}
+We show that for every $\epsilon>0$ there is a $\delta>0$ such that a probability measure on the unit sphere assigning mass at most $e^{n(B+\delta)}$ to every cap of threshold $r+\delta$ satisfies
+\[
+ \mathbb E e^{-nL(X\cdot y)}\le e^{n\epsilon}
+\]
+for every unit $y$ in sufficiently high dimension. The quantities are defined below.
+Write \(r=\sqrt{1/3}\), \(B=\tfrac12\log(2/3)\) and \(L(s)=\tfrac12\log\max(2/3,1-s^2)\). Fix a unit vector \(y\) and \(\epsilon>0\). For each anchor \(t\in[-1,1]\) set \(b=t\), \(m=e^{B-L(t)}\), \(\rho=m e^{-\epsilon/4}\), \(d=\sqrt{1-(m^2+\rho^2)/2}\), \(a=d\sqrt{1-t^2}\). Thus \(d^2+\rho^2<1\) and
+
+\[
+H(s)=2bs+2ad\sqrt{1+b^2-2bs}-b^2-a^2,\qquad
+H(t)=t^2+d^2(1-t^2)>r^2.
+\]
+
+The strict inequality uses \(m^2(1-t^2)\le2/3\), and is immediate even at \(t=\pm1\). By continuity and compactness finitely many choices of \((a,b,d,\rho)\) suffice so that for one common \(\delta>0\), every \(s\in[-1,1]\) satisfies both \(H(s)>(r+\delta)^2\) and \(B+\delta<L(s)+\log\rho+\epsilon/2\) for some choice.
+
+Let \(g\) be uniform in the closed unit ball. For any fixed unit \(v\),
+
+\[
+\Pr(\langle v,g\rangle>d)\ge \rho^n/K
+\]
+
+for a positive constant \(K\) independent of dimension. Cover \([-\rho,\rho]\) by finitely many translates of \((d,\sqrt{1-\rho^2})\). For any point of the radius-\(\rho\) ball use the corresponding translation along \(v\) to put its projection in that interval. Its squared norm becomes at most \(\rho^2+(1-\rho^2)=1\). Translation invariance and ball scaling prove the estimate with \(K\) the number of translates.
+
+Take \(z=b y+a g\) for a fixed parameter choice. For a unit vector \(x\) with \(s=\langle x,y\rangle\) satisfying the two strict inequalities, let \(v\) be the unit direction of \(x-b y\), arbitrary if zero. When \(\langle v,g\rangle>d\),
+
+\[
+2\langle x,z\rangle-\|z\|^2\ge H(s)>(r+\delta)^2 .
+\]
+
+Thus \(z\ne0\) and the normalized axis \(z/\|z\|\) captures \(x\) at threshold \(r+\delta\). If all such caps have mass at most \(e^{n(B+\delta)}\), integrating over \(g\) bounds the total prior mass of this parameter class by \(K e^{n(B+\delta)}/\rho^n\). Its contribution to \(\mathbb E e^{-nL(\langle X,y\rangle)}\) is therefore at most \(K e^{n\epsilon/2}\). Summing over classes gives the asserted bound \(e^{n\epsilon}\) for all sufficiently large \(n\).
+
+\section{The spherical obstruction and the midpoint argument}
+\subsection*{Cap condition}
+For real \(t\in[-1,1]\) put \[
+ Q_t(z)=1-2tz+z^2,\qquad L(t)=\tfrac12\log\max(2/3,1-t^2).
+\] In dimension \(n\) take the even integer \(N=2m\) from Appendix B, between \(n\) and \(n+2\), with the following property. The functions \(Q_t(z)^{-m}\) admit expansions \(\sum_{k\ge0}p_k(t)z^k\) on the open unit disk, with \(p_0=1\), and for each \(k\) the kernel \(p_k(x\cdot y)\) has nonnegative real quadratic forms on the unit sphere in \(\mathbb R^n\). This is the Gegenbauer input.
+
+The second input is the cap-to-pair estimate. For every \(a>0\) there exists \(\delta>0\) such that, for all sufficiently large \(n\) and every finitely supported probability measure \(\mu\) on that sphere, the bound \[
+ \sup_{|v|=1}\mu\{x:x\cdot v\ge\sqrt{1/3}+\delta\}
+ \le \exp(n(\tfrac12\log(2/3)+\delta))
+\] implies \[
+ \mathbb E_{X\sim\mu}\exp(-nL(X\cdot y))\le e^{na}
+ \quad\text{for every unit vector }y.
+\] For a suitable fixed \(a\) and corresponding \(\delta\), we show that two such laws cannot both satisfy the cap bound when all cross inner products are at least \(-1/3\). We need no constraint within either list.
+
+\subsection*{Heat averaging}
+
+Write \(\ell=1/3\) and \[
+ \Psi_t(z)=\sum_{k\ge0}p_k(t) z^k\exp(-15k^2/(4N)).
+\] The sum is holomorphic for \(|z|<1\) by local uniform convergence. For \(|z|e^{-d}\le1/2\) the following identity holds. \[
+ \sqrt{15\pi/N}\ \Psi_t(z)=
+ \int_{\mathbb R} Q_t(ze^{-d+i\theta})^{-m}
+     e^{-N(\theta+id)^2/15}\,d\theta .
+\] Indeed the integral of the \(k\)th monomial on the right equals the corresponding summand on the left after completing the square. Absolute integration of these terms gives the convergent sum \[
+ \sqrt{15\pi/N}\ e^{Nd^2/15}
+ \sum_{k\ge0}|p_k(t)|(|z|e^{-d})^k .
+\]
+
+Suppose \(|d|\le 1\), \(b\ge-1\) and \[
+ \frac{d^2-\theta^2}{15}-\tfrac12\log|Q_t(ze^{-d+i\theta})|\le b
+ \quad\text{for all real }\theta.
+\] Then \(|\Psi_t(z)|\le100N e^{Nb}\). For \(\theta^2\le90\) the absolute integrand is at most \(\exp(Nb+3-\theta^2/30)\). For \(\theta^2\ge90\) the same estimate follows from \(|Q_t(w)|\ge(1-|w|)^2\ge1/4\) at \(w=ze^{-d+i\theta}\). Indeed \(-\log |Q_t(w)|\le3\) and \((1-\theta^2)/15+3/2\le -1-\theta^2/30\). Integrating gives a factor \(e^3\sqrt{2N}\le100N\).
+
+\subsection*{Uniform angular bounds}
+
+Set \(u=\ell\exp(x-d+i(y+\theta))\) and \[
+ C(x,y,t,\theta,d)=\frac{d^2-\theta^2}{15}+L(t)-\tfrac12\log|Q_t(u)|.
+\] We need two assertions. In each one the shift \(d\) may depend on \(x,y,t\), always with \(|d|\le1\), \(|u|\le0.4\), and the bounds hold simultaneously at every real angle \(\theta\).
+
+\begin{itemize}
+\item
+  For \(x=y=0\) and any \(|t|\le1\), we can arrange \(C\le0\).
+\item
+  For a fixed \(0<r\le1/10\), whenever \(0\le x\le r\), \(|y|\le r\) and \(-1\le t\le1/3\), we can arrange \[
+   C\le y^2-x^2+0.01(x^2+y^2).
+  \]
+\end{itemize}
+
+First restrict \(x\le0.001\). When \(t^2\ge1/3\), choose \(d=1\). Then \(|u|\le0.124\) and \(|Q_t(u)|\ge0.876^2\). Since \((2/3)/0.876^2\le0.933^2\) and \(\log(0.933)\le-0.067\), we have \(C\le-0.0003\).
+
+For \(t^2\le1/3\) take \(x=y=d=0\) and \(c=\cos\theta\). A direct identity gives \[
+ 72(7+c^2)\left[\Re Q_t(u)-(1-t^2)\frac{7+c^2}{8}\right]
+   = [3(7+c^2)t-8c]^2+7(1-c^2)^2.
+\] Also \((1+\theta^2/8)(7+c^2)/8\ge1\), since \(\theta^2\ge2(1-c)\) and \(2(1-c)(7+c^2)-8(1-c^2)=2(1-c)^2(3-c)\ge0\). Hence \[
+ C(0,0,t,\theta,0)\le-\theta^2/15+\theta^2/16=-\theta^2/240.
+\] At zero angle, \(Q_t(1/3)=1-t^2+(t-1/3)^2\), so strict negativity fails only at \(t=1/3,\theta=0\). This proves the first assertion.
+
+For the second assertion we record a uniform consequence of this strictness. Given \(h>0\), for all \(|x|,|y|,|d|\) sufficiently small we have \(C\le y^2-x^2\) if \(t^2\le1/3\) and either \(|t-1/3|\ge h\) or \(|\theta|\ge h\). For \(|\theta|\le10\) this follows by compactness and continuity. For larger angles the bound follows directly from the quadratic angle cost and \(|Q_t(u)|\ge1/4\).
+
+It remains to treat the exceptional point. Put \(a=1-3t\), \(B=x+a\), \(D=y+\theta\), and \(d=-15 B\). For \(0\le x,a\le10^{-14}\) and \(|y|,|\theta|\le10^{-14}\) put \(R=B^2+D^2\le10^{-24}\). Since \(|x+15B+iD|^2\le256 R\), the error in \[
+ 3(u-t)=16B+iD+E
+\] satisfies \(|E|\le256 R\) by \(|e^z-1-z|\le |z|^2\) for \(|z|\le1\). Taking the real part of \(Q_t(u)=1-t^2+(u-t)^2\) gives \[
+ \Re Q_t(u)\ge H=1-t^2+(256 B^2-D^2)/9-10^{-8}R .
+\] For example, the change in the squared term before division by nine is bounded by \(2(16|B|+|D|)|E|+|E|^2\). Let \(q=(-256 B^2+D^2)/8+10^{-6}R\). We have \(|q|\le33 R\), \(|H-8/9|\le10^{-9}\) and \(H+8q/9-(1-t^2)\ge8\cdot10^{-7}R\). It follows that \((1+q)H\ge1-t^2\) and so \(\log((1-t^2)/|Q_t(u)|)\le q\). This yields \[
+ C\le -B^2+y^2-\frac{(\theta-15y)^2}{240}+\tfrac12 10^{-6}R
+ \le y^2-x^2+0.01(x^2+y^2).
+\] For the last inequality use \(B\ge x\) and \(D^2\le2((\theta-15y)^2+256y^2)\).
+
+To make the choices uniform, take \(h=10^{-14}\) and let \(g\le0.01\) be an admissible smallness threshold in the compactness assertion for this \(h\). Set \(j=\min(h,g)/100\). When \(|t-1/3|\le j\), use \(d=-15(x+1-3t)\) with \(x,|y|\le j\). Small angles use the displayed estimate, larger angles use compactness with threshold \(g\). On \(|t-1/3|\ge j\), use compactness again with \(h\) replaced by \(j\) and \(d\) zero. Reducing \(r\) to the smaller threshold proves the second assertion.
+
+\subsection*{A three-step maximum modulus argument}
+
+We record the following analytic obstruction. Fix \(0<r\le1/10\). There exists \(\epsilon>0\) such that for every \(N>0\), no function \(F\) holomorphic on the unit disk with \(F(0)=1\) satisfies both \[
+ |F(z)|\le e^{N\epsilon}\quad (|z|\le\ell),\qquad
+ |F(-\ell e^{x+iy})|\le e^{N(y^2-x^2+0.02 r^2)}
+       \quad (x\ge0, x^2+y^2=r^2).
+\] We use the maximum modulus principle in the equivalent form that a boundary bound \(|f|\le\exp(M\Re g)\) for holomorphic \(g\) extends to the interior by applying the principle to \(f e^{-Mg}\).
+
+Write \(M=Nr^2\), \(f(z)=F(-\ell e^{rz})\), and first assume \(\epsilon\le10^{-5} r^2\). On the closed right half of the unit disk compare \(f\) to \[
+ g(z)=-0.05z-1.7z^3+1.03z^4-0.12z^5+10^{-5}.
+\] On the imaginary diameter \(\Re g\ge10^{-5}\). On the right semicircle \(\Re(g(z)+z^2)\ge0.02\). Indeed with \(t=\Re z\) the left side minus \(10^{-5}\) equals \[
+ 0.03 + 0.01t(-192t^4+824t^3-440t^2-624t+445).
+\] The quartic in parentheses is positive for \(0\le t\le1\). In the variable \(v=t-0.9\) it is \(-192v^4+132.8v^3+851.68v^2+26.448v+1.7248\), which exceeds \(500v^2+26.448v+1.7248>0\) except that the first comparison may be equality at zero. Hence \(|f|\le\exp(M\Re g)\) on the entire half-disk.
+
+Next on \(|w|\le1\) use \(f(0.01w)\) and \[
+ h(w)=0.0005(-1/16-w/2-w^2/8).
+\] On the unit circle with \(s=\Re w\), the real part is \(0.0005(1/16-s/2-s^2/4)\). On the left semicircle this is at least \(0.00003\). On the right it is at least \(\Re g(0.01w)\) since the cubic and higher terms of \(g\) have total modulus below \(0.000002\) there. Therefore \(|f(0.01w)|\le\exp(M\Re h(w))\) on the disk. As \(h(0)<-10^{-5}\), there is a fixed neighborhood \(|z+\ell|<\rho\) where \(|F(z)|\le\exp(-10^{-5}M)\), by continuity of the local inverse \(w=\log(-3z)/(0.01r)\).
+
+Finally put \(b=\min(1/2,\rho^2/5)\), \(a=1-b\), \(L=10^{-5}r^2 b/2\) and take \(\epsilon=L/4\). On \(|z|=\ell\), \[
+ \Re\left(\frac12-\frac{1-3az}{1+3az}\right)
+ =\frac12-\frac{1-a^2}{b^2+9a|z+\ell|^2}.
+\] This is at least \(-2/b\) everywhere and at least \(1/4\) when \(|z+\ell|\ge\rho\). Thus \(|F|\) is bounded on the circle by the exponential of this real part times \(NL\). The same bound at zero gives \(1\le\exp(-NL/2)\), a contradiction.
+
+\subsection*{The mixed estimate}
+Suppose the measures $\mu,\nu$ both satisfy the cap bound. For any two laws put
+\[
+ F_{\alpha,\beta}(z)=\iint \Psi_{x\cdot y}(z)\,d\alpha(x)\,d\beta(y).
+\]
+For each $k$ apply positivity to the signed measures $\mu+\nu$ and $\mu-\nu$. The absolute value of the mixed coefficient of order $k$ is bounded by the average of the two diagonal coefficients. Therefore
+\[
+ |F_{\mu,\nu}(z)|\le \tfrac12\big(F_{\mu,\mu}(1/3)+F_{\nu,\nu}(1/3)\big)
+ \qquad (|z|\le1/3).
+\]
+For $z=1/3$ put $A=0$. For $z=-\ell e^{x+iy}$ on the semicircle $x\ge0$, $x^2+y^2=r^2$, set $A=y^2-x^2+0.01r^2$. In the first case allow all $t\in[-1,1]$ and in the second take $t\ge-1/3$. Since $Q_t(-u)=Q_{-t}(u)$ the angular bounds and heat averaging give
+\[
+ |\Psi_t(z)|\le100N\exp(N(A-L(t)))\le 300e^2 n\exp(NA-nL(t)).
+\]
+Indeed $A-L(t)>-1$, $-1\le L(t)\le0$ and $n\le N\le n+2$. Choose $a=\min(\epsilon/2,0.005r^2)$, using the $\epsilon$ from the maximum modulus argument. Choose $\delta$ from the cap estimate for this $a$, decreasing it to at most $1/10$ if necessary. For sufficiently large $n$ the prefactor is at most $e^{na}$. Apply the moment bound first with $y$ fixed and then integrate in $y$. Each diagonal value at $1/3$ is at most $\exp(2Na)$. On the outer arc the cross inner product condition gives $|F_{\mu,\nu}(z)|\le\exp(N(A+2a))$. The mixed function is holomorphic with value one at zero, contradicting the maximum modulus argument.
+
+\subsection*{Two heavy balls and the midpoint}
+We now return to Section 2, with $R=\tfrac12\log(3/2)$ and $Q=3/32$. Set $\eta=\min(1,\delta)/1000$. Suppose two laws satisfying (3) are light at $(1/16,R-\eta)$ and each assigns mass greater than $e^{-n\eta}$ to a ball of squared radius $n(Q+\eta)$, with respective centers $a,b$. Put $m=(a+b)/2$. From each ball delete the same closed ball of center $m$ and squared radius $n(Q-5\eta)$. By (1) with $\xi=\eta$ and $\log(1-160\eta/3)\le -160\eta/3$, each deleted mass is at most $e^{-2n\eta}$. The remaining masses exceed $e^{-2n\eta}$ for $n\eta\ge1$. Normalize the restrictions to probability laws.
+
+For every retained cross pair,
+\[
+ 2\langle x-a,y-b\rangle
+ = 2|x-m|^2+2|y-m|^2-|x-a|^2-|y-b|^2-|x-y|^2
+ > n(-1/16-22\eta).
+\]
+Consequently $\langle x-a,y-b\rangle\ge-W/3$ for $W=n(Q+40\eta)$. Append a nonnegative coordinate to each of $x-a,y-b$ to give squared norm $W$, and divide by $\sqrt W$. The lifted unit vectors have cross inner products at least $-1/3$. A cap of threshold $h=1/\sqrt3+\delta$ is contained in the ball of radius $\sqrt{1-h^2}$ centered at $h$ times its unit axis. Undoing the scaling and projecting shows that each such cap pulls back into a ball of squared radius at most $W(1-h^2)\le n/16$. Each normalized mass is thus at most
+\[
+ e^{2n\eta}e^{-n(R-\eta)}\le e^{(n+1)(-R+\delta)}
+\]
+for large $n$. This contradicts the mixed estimate in dimension $n+1$ and proves the assertion used in Section 2.
+
+\section*{Formal verification}
+The accompanying Lean files prove Theorem~1 in \lfile{SOFinal.lean} and the open-ball corollary in \lfile{Audit.lean}. The two-law obstruction and its spherical input are in \lfile{SOMix.lean} and \lfile{DPBCross.lean}, respectively.
+
+\begin{thebibliography}{9}
+\bibitem{BR} A. I. Bikeev and A. M. Raigorodskii, On upper bounds on the number of parts in the problem of partitioning sets into parts of smaller diameter, \href{https://arxiv.org/abs/2508.14578}{arXiv:2508.14578}, 2025.
+\bibitem{BVR} A. I. Bikeev, V. A. Voronov and A. M. Raigorodskii, Upper bounds for covering sets in $\ell_p^n$ by $\ell_p$-balls of prescribed diameter, \href{https://arxiv.org/abs/2611.35729v2}{arXiv:2611.35729v2}, 2026.
+\bibitem{BL} J. Bourgain and J. Lindenstrauss, On covering a set in $\mathbb R^N$ by balls of the same diameter, in \emph{Geometric Aspects of Functional Analysis}, Lecture Notes in Mathematics 1469, Springer, 1991, \href{https://doi.org/10.1007/BFb0089220}{138--144}.
+\bibitem{Lind} J. Lindenstrauss, Problem on covering by balls of the same diameter, Oberwolfach meeting report, 1990, \href{https://oda.mfo.de/bitstream/handle/mfo/647/full-text.pdf?sequence=\#page=12}{p.~12}.
+\end{thebibliography}
+\end{document}
