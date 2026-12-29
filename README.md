@@ -50,3 +50,4 @@ pdflatex -no-shell-escape -halt-on-error paper.tex
 ## Zenodo records
 
 - Fuglede's conjecture in the p-adic plane and the product spectral set problem · [doi:10.5281/zenodo.25754025](https://doi.org/10.5281/zenodo.25754025)
+- A uniform improvement of the Bourgain–Lindenstrauss bound for Euclidean ball covers · [doi:10.5281/zenodo.25761660](https://doi.org/10.5281/zenodo.25761660)
