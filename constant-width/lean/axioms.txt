@@ -1,0 +1,34 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+36 source files compiled in module order.
+
+Selected output from #print axioms
+
+'SL.bm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SL.maximal_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SL.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SL.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SL.prod_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SL.mpPack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SL.test_vol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SL.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SL.normalized_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SL.ballVol_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SL.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SL.schramm_problem_2_existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SL.panelBM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SL.panelCompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SL.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SL.spCenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SL.spComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SL.digitBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SL.sp_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SL.sp_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SL.stest_vol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SL.spLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SL.capLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SL.sectorRatioLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SL.sphereTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SL.spherical_blaschke_lebesgue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SL.schramm_problem_2_existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS constant-width

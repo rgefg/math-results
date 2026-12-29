@@ -1,0 +1,166 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,bm,booktabs,microtype}
+\usepackage[letterpaper,margin=1.14in,top=1.12in,bottom=1.17in,headsep=21pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,pdfauthor={}]{hyperref}
+\usepackage{enumitem}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\vol}{vol}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\lfile}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\author[Midnight Proofs]{\NoCaseChange{mingyu}}
+\date{December 28, 2026}
+\title[Volume radii of constant-width bodies]{Limiting volume radii of bodies of constant width in Euclidean and spherical spaces}
+\hypersetup{pdftitle={Limiting volume radii of bodies of constant width in Euclidean and spherical spaces},pdfauthor={}}
+\begin{document}
+\begin{abstract}
+For each dimension $n$ take the infimum of the volume radius among Euclidean convex bodies of width two. We prove that the resulting sequence converges, answering the existence part of Schramm's Problem 2. The analogous limit exists on the sphere for every fixed width in $(0,\pi)$, with volume normalized by a cap of angular radius half the width. The argument completes a rescaled Cartesian product and controls the increase in volume by a polynomial number of choices per factor.
+\end{abstract}
+\maketitle
+\section{The two limits}
+Write $V_n$ for the volume of the Euclidean unit ball in $\R^n$, and $\sigma_m$ for surface measure on the unit sphere $S^m$. For $0<w<\pi$ write $C_m(w/2)$ for a cap of angular radius $w/2$ in $S^m$.
+\begin{theorem}\label{main}
+Both sequences
+\[
+ r_n=\inf_{K}\left(\frac{\vol_n K}{V_n}\right)^{1/n},\qquad
+ s_m(w)=\inf_{A}\left(\frac{\sigma_m(A)}{\sigma_m(C_m(w/2))}\right)^{1/m}
+\]
+converge as the corresponding dimension tends to infinity. The first infimum ranges over Euclidean convex bodies of constant width $2$. The second ranges over spherical convex bodies of constant width $w$, with $w$ fixed throughout the limit.
+\end{theorem}
+
+Schramm~\cite[Problem 2]{Sch} asked about convergence and the value of the Euclidean limit. Arman et al.~\cite{ABNPR} constructed bodies whose volume is exponentially small compared with that of the unit ball. Hall, Prymak and Sujsuntinukul~\cite{HPS} obtained bounds in spherical space and formulated the convergence question in both settings. The right angle is covered by the self-dual cone result of Radchenko~\cite{Rad}. Here we establish convergence without assuming monotonicity. The values of the general limits and the question of Euclidean monotonicity are left open.
+
+\begin{lemma}\label{block}
+Suppose $0\le v_n\le V_n$ and, for each sufficiently large $n$ and every $N=kn+j$ with $k\ge1$, $0\le j<n$,
+\begin{equation}\label{ineq}
+ k^{N/2}v_N\le (D_n v_n)^k(4\sqrt{k})^j ,
+\end{equation}
+where $D_n\ge1$ and $\log D_n=o(n)$. Then $(v_n/V_n)^{1/n}$ converges.
+\end{lemma}
+\begin{proof}
+Set $a_n=\sqrt n\,v_n^{1/n}$. Taking $N$th roots gives
+$a_N\le\sqrt{N/k}\,(D_nv_n)^{k/N}(4\sqrt k)^{j/N}$.
+For fixed $n$ the last factor tends to one. Hence
+$\limsup_N a_N\le D_n^{1/n}a_n$.
+Now take a subsequence tending to the lower limit on the right. The result follows from $\sqrt n\,V_n^{1/n}\to\sqrt{2\pi e}$ by Stirling's formula.
+\end{proof}
+\section{Completion of Euclidean products}
+Fix a body $K$ of constant width two in $\R^n$. Write
+\[
+ R(x)=\max_{z\in K}\norm{x-z},\qquad K_s=\{x:R(x)\le s\}.
+\]
+The sublevels are convex and compact. We have $K_2=K$, since any exterior point can be separated by a supporting plane and is more than two units from a point on the opposite supporting plane. The midpoint $o$ of a diametral pair satisfies $R(o)\le\sqrt3$ by the parallelogram law. Convexity of $R$ implies
+\[
+ K_{2+1/n}\subseteq o+(1+4/n)(K-o),\qquad
+ \vol_n(K_{2+1/n})\le e^4\vol_n K .
+\]
+Indeed $4(2-\sqrt3)>1$, so contracting the first set about $o$ by the indicated factor puts it inside $K_2$.
+
+For $N=kn+j$ as in Lemma~\ref{block}, complete $K^k\times\{0\}$ in $\R^N$ to a diametrically complete body $L$ of diameter $2\sqrt k$. We use the classical Euclidean completion theorem, under which a complete body has constant width equal to its diameter. For $(x_1,\ldots,x_k,y)\in L$, choosing a farthest point in each copy of $K$ gives
+\[
+ \sum_i R(x_i)^2+\norm y^2\le4k,\qquad
+ \sum_i R(x_i)\le 2k .
+\]
+Put $a_i=\lfloor nR(x_i)\rfloor$. There are at most
+$\binom{2kn+k}{k}\le(e(2n+1))^k$
+possible lists of these integers. For a fixed list we have $x_i\in K_{(a_i+1)/n}$, and the mean of the parameters is at most $2+1/n$.
+
+The inclusion $(1-\lambda)K_u+\lambda K_v\subseteq K_{(1-\lambda)u+\lambda v}$ and Brunn--Minkowski give log-concavity of sublevel volumes. Thus for each list the product of the $k$ volumes is at most $(e^4\vol_n K)^k$. The last $j$ coordinates lie in a cube of side $4\sqrt k$. Summing over the lists yields
+\[
+ \vol_N L\le(Cn\vol_n K)^k(4\sqrt k)^j .
+\]
+Rescale $L$ by $k^{-1/2}$ and take infima over $K$. The infimal volumes satisfy \eqref{ineq} with $D_n=Cn$, proving the Euclidean conclusion.
+
+\section{Products of spherical sectors}
+Fix $0\le c\le d<1$. Take a maximal family $A\subset S^{n-1}$ with pairwise scalar products at least $d$. It is the intersection on the sphere of the closed caps of threshold $d$ centered at its members. Define
+\[
+ h(x)=\min_{z\in A}\ip{x}{z},\qquad
+ T_c(A)=\{x:\norm x\le1,\ h(x)\ge c\norm x\}.
+\]
+We prove \eqref{ineq} for the infimum $v_n$ of the volumes of these sectors.
+
+\subsection*{A uniform displacement}
+Let $u$ be the point nearest the origin in $\operatorname{conv}A$. Carath\'eodory's theorem gives $u=\sum_i\lambda_i z_i$ with at most $n+1$ terms. Thus
+\[
+ \norm u^2\ge d+(1-d)\sum_i\lambda_i^2\ge d+\frac{1-d}{n+1}.
+\]
+Since $\ip{u}{z}\ge\norm u^2$ for all $z\in A$, the unit vector $e=u/\norm u$ satisfies
+$h(e)\ge \norm u\ge c+(1-d)/(4n)$.
+For real $s,t$ put
+\[
+ P(s,t)=\{x:\norm x^2\le s,\ c\norm x-h(x)\le t\}.
+\]
+These sets are increasing in each parameter and their graph in $(x,s,t)$ is convex. With $\alpha=4/((1-d)n)$ we have
+\[
+ P(1+n^{-2},n^{-2})+\alpha e
+ \ \subseteq\ (1+n^{-1}+\alpha) T_c(A).
+\]
+Indeed the new norm is at most $1+n^{-1}+\alpha$, while the second defining expression decreases by at least $\alpha(h(e)-c)\ge n^{-2}$. Consequently
+\begin{equation}\label{move}
+ \vol_n P(1+n^{-2},n^{-2})\le e^{1+4/(1-d)}\vol_n T_c(A).
+\end{equation}
+
+\subsection*{Two simultaneous constraints}
+Extend the vectors $(z_1,\ldots,z_k,0)/\sqrt k$, $z_i\in A$, to a maximal family $L\subset S^{N-1}$ with the same scalar product bound $d$. This extension exists since the union of any chain has the required property. For $x=(x_1,\ldots,x_k,y)\in\sqrt k\,T_c(L)$ one has
+\[
+ \sum_i\norm{x_i}^2\le k,\qquad
+ \sum_i h(x_i)\ge c\sqrt k\norm x\ge c\sum_i\norm{x_i}.
+\]
+The middle inequality follows by choosing a minimizing $z_i$ in each block. Define $s_i=\norm{x_i}^2$ and $t_i=c\norm{x_i}-h(x_i)$. Then $\sum_i t_i\le0$. Although $t_i$ can be negative, $t_i+s_i+1\ge0$ because $h(x_i)\le\norm{x_i}$.
+
+Take $M=2n^2$ and record
+$a_i=\lfloor M s_i\rfloor$, $b_i=\lfloor M(t_i+s_i+1)\rfloor$.
+Each list has sum at most $2kM$, so the number of pairs of lists is at most
+$\binom{2kM+k}k^2\le(Cn^4)^k$.
+For fixed lists,
+\[
+ x_i\in P\left((a_i+1)/M,\ (b_i+1-a_i)/M-1\right).
+\]
+The respective upper errors are at most $1/M$ and $2/M$. Thus the average parameter pair is bounded coordinatewise by $(1+n^{-2},n^{-2})$. By joint convexity and Brunn--Minkowski, the product of these volumes is bounded by the $k$th power of the left side of \eqref{move}. The inequality is automatic if a factor vanishes. Bounding the remaining coordinates by a cube as before and taking infima gives
+\[
+ k^{N/2}v_N\le(C_d n^4 v_n)^k(4\sqrt k)^j .
+\]
+Lemma~\ref{block} now gives convergence of $(v_n/V_n)^{1/n}$ for each fixed pair $c,d$.
+
+\section{Conversion to spherical width}
+Set $z=\cos w$, $d=|z|$, $c=\max(z,0)$ and $\delta=\arccos d$. We justify the relation with spherical constant width also when $\delta=\pi/2$.
+
+The maximal family $A$ is geodesically convex, since $d\ge0$. The center estimate places $A$ in an open hemisphere and produces an interior point. At every boundary point some cap constraint is tight by compactness. The corresponding member of $A$ must be on the boundary as well, since otherwise it could move farther away. Thus $A$ has constant diameter $\delta$.
+
+Conversely, in any spherical convex body of constant diameter $\delta$, an interior point $p$ has scalar product strictly greater than $d$ with every member. If an exterior point $x$ had scalar products at least $d$ with the whole body, it could not be antipodal to $p$. The normalized segment from $p$ to $x$ meets the boundary at an intermediate parameter. Every scalar product there is strictly greater than $d$, since normalization divides by a number at most one. This contradicts constant diameter and proves maximality.
+
+By Han and Wu~\cite[Theorem 1 and Lemma 2.3]{HW}, constant diameter and constant width agree, and positive polarity exchanges widths $\delta$ and $\pi-\delta$. For $z\ge0$ the unit directions of $T_c(A)$ are $A$. For $z<0$ they are its positive polar. Bipolarity gives every body of the desired width.
+
+Radial integration identifies the normalized sector volume with normalized surface area. The sector over a cap of angular radius $\theta=w/2$ has relative volume
+\[
+ \frac{\int_0^\theta\sin^{n-2}u\,du}{\int_0^\pi\sin^{n-2}u\,du}.
+\]
+Its $n$th root tends to $\sin\theta>0$ by the maximum of the integrand's base on each interval. Divide the two normalized volumes and replace the exponent $1/n$ by $1/(n-1)$ to obtain the stated spherical limit with $m=n-1$. This completes the proof of Theorem~\ref{main}.
+
+\paragraph{Formal verification.}
+The Lean files \lfile{SLFinal.lean} and \lfile{SpFinal.lean} prove the Euclidean and sector limit theorems, respectively, including the cap normalization. The interpretation using supporting hemispheres and radial integration is given above.
+\begin{thebibliography}{9}
+\bibitem{ABNPR} A. Arman, A. Bondarenko, F. Nazarov, A. Prymak and D. Radchenko, Small volume bodies of constant width, \emph{Int. Math. Res. Not.} (2025), \href{https://doi.org/10.1093/imrn/rnaf020}{rnaf020}.
+\bibitem{HPS} A. Hall, A. Prymak and C. Sujsuntinukul, Exponential bounds for the spherical Blaschke--Lebesgue problem, \href{https://arxiv.org/abs/2606.30960v2}{arXiv:2606.30960v2}, 2026.
+\bibitem{HW} H. Han and D. Wu, Constant diameter and constant width of spherical convex bodies, \href{https://arxiv.org/abs/1905.09098}{arXiv:1905.09098}, 2019.
+\bibitem{Rad} D. Radchenko, The solid angle of a self-dual cone, \href{https://hexagonmath.org/2612.02091v1}{Hexagon 2612.02091v1}, 2026.
+\bibitem{Sch} O. Schramm, On the volume of sets having constant width, \emph{Israel J. Math.} \textbf{63} (1988), \href{https://doi.org/10.1007/BF02765037}{Problem 2, p.~181}.
+\end{thebibliography}
+\end{document}
