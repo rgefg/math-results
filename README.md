@@ -45,3 +45,7 @@ Each paper compiles independently with pdfLaTeX and a standard TeX Live installa
 pdflatex -no-shell-escape -halt-on-error paper.tex
 pdflatex -no-shell-escape -halt-on-error paper.tex
 ```
+
+## Zenodo records
+
+- Fuglede's conjecture in the p-adic plane and the product spectral set problem · [doi:10.5281/zenodo.25754025](https://doi.org/10.5281/zenodo.25754025)
