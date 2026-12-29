@@ -8,14 +8,23 @@ Each paper comes with a standalone LaTeX source, a guide to the main theorems an
 
 ## Verification
 
-Start in a **built Mathlib v4.19.0 checkout** with Lean 4.19.0. The environment must include the compiled Mathlib modules and their dependencies. Set the absolute path to this repository, then choose a paper.
+[GitHub Actions](https://github.com/rgefg/math-results/actions/workflows/check.yml) checks the manifests on each push. Maintainers can also run the workflow manually with a paper directory such as `fuglede-padic-plane` to recompile its Lean sources on Ubuntu. The automatic file check alone does not certify a proof.
+
+**Quick file check.** In the repository root, run `python3 check.py` with Python 3.8 or newer. This checks the files against their SHA-256 manifests and compares the module lists with the saved build logs. It does not run Lean.
+
+**Rebuild from source.** Start in an empty directory with Git, Bash and [Elan](https://github.com/leanprover/elan) installed. The commands below use Lean 4.19.0 and the official [Mathlib v4.19.0 revision](https://github.com/leanprover-community/mathlib4/tree/c44e0c8ee63ca166450922a373c7409c5d26b00b). The Mathlib cache download requires several GB of disk space.
 
 ```bash
-REPO="/absolute/path/to/math-results"
+git clone https://github.com/rgefg/math-results.git
+REPO="$PWD/math-results"
+git clone --depth 1 --branch v4.19.0 https://github.com/leanprover-community/mathlib4.git
+cd mathlib4
+test "$(git rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b || exit 1
+lake exe cache get
 lake env bash "$REPO/verify.sh" fuglede-padic-plane
 ```
 
-To check every paper, run the following loop in the same Mathlib directory.
+If you already have a built Mathlib v4.19.0 checkout, set `REPO` to the absolute path of this repository and run the last command there. To rebuild every released paper from the same Mathlib checkout, run
 
 ```bash
 for manifest in "$REPO"/*/lean/modules; do
@@ -24,9 +33,9 @@ for manifest in "$REPO"/*/lean/modules; do
 done
 ```
 
-The script checks the source hashes, copies one paper into a fresh temporary directory and compiles its modules in dependency order. Each paper has a separate module namespace on disk. No compiled project files are required. The final line for a successful run is `PASS` followed by the directory name.
+The [verification script](verify.sh) checks the paper and source hashes, copies one paper into a fresh temporary directory and compiles its modules in dependency order. Each paper has a separate module namespace on disk. No compiled project files are required. The final line for a successful run is `PASS` followed by the directory name.
 
-The `lean/axioms.txt` files contain the output of `#print axioms` for the named declarations. The reported dependencies are drawn from `propext`, `Classical.choice` and `Quot.sound`. Each guide identifies the precise statements formalized, including any differences in normalization between the article and the code. The papers supply the interpretation and the references.
+Each paper directory includes a full local compiler transcript (`build.txt`), including linter warnings. The `lean/axioms.txt` files contain the output of `#print axioms` for the named declarations. The reported dependencies are drawn from `propext`, `Classical.choice` and `Quot.sound`. Each guide identifies the precise statements formalized, including any differences in normalization between the article and the code. The papers supply the interpretation and the references.
 
 ## Typesetting
 

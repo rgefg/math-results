@@ -1,0 +1,1070 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+ATile.lean: OK
+AAETile.lean: OK
+APadic.lean: OK
+ASub.lean: OK
+AActualPadic.lean: OK
+ACompactCharacters.lean: OK
+AExtendCircle.lean: OK
+ACharToCircle.lean: OK
+ACharFibres.lean: OK
+ASectorDensity.lean: OK
+ADigitIntegrals.lean: OK
+ASectorBasis.lean: OK
+APadicAE.lean: OK
+AHaarCharBasis.lean: OK
+APadicCharSeparation.lean: OK
+ADigitTopology.lean: OK
+AFiniteBasis.lean: OK
+UniversalCarry.lean: OK
+UniversalGraph.lean: OK
+UniversalDefs.lean: OK
+UniversalDigits.lean: OK
+UniversalObstruction.lean: OK
+UniversalSpectra.lean: OK
+UniversalPrimitive.lean: OK
+UniversalTilesBasic.lean: OK
+UniversalLineTiles.lean: OK
+UniversalSlopedTiles.lean: OK
+UniversalDiagonalTile.lean: OK
+UniversalZeros.lean: OK
+UniversalCharacters.lean: OK
+UniversalMarkers.lean: OK
+UniversalLayers.lean: OK
+UniversalPlacement.lean: OK
+UniversalST.lean: OK
+UniversalSTComplex.lean: OK
+UniversalSliceTiles.lean: OK
+UniversalExceptionTiles.lean: OK
+UniversalExceptionSupport.lean: OK
+UniversalSimpleTiles.lean: OK
+UniversalF1Support.lean: OK
+UniversalAllComplements.lean: OK
+UniversalLiftTiles.lean: OK
+UniversalHorizontal.lean: OK
+UniversalLayerHistogram.lean: OK
+UniversalNonverticalLift.lean: OK
+UniversalVerticalArithmetic.lean: OK
+UniversalVerticalLift.lean: OK
+UniversalTS.lean: OK
+UniversalCyclotomic.lean: OK
+UniversalTSComplex.lean: OK
+UniversalUniformExponent.lean: OK
+UniversalSquare.lean: OK
+UniversalSquareSpectra.lean: OK
+UniversalSquareFinal.lean: OK
+AFugBasis.lean: OK
+ASquareSector.lean: OK
+AHaar.lean: OK
+APadicPositive.lean: OK
+APushL2.lean: OK
+AOpenEmbeddingHaar.lean: OK
+APlanePositive.lean: OK
+AFugWitness.lean: OK
+APlaneWitness.lean: OK
+APlaneRegular.lean: OK
+AGeneralDigit.lean: OK
+BSquareDual.lean: OK
+BOneCellCount.lean: OK
+BCellIntegrals.lean: OK
+BActualZeroSector.lean: OK
+BDescendedChar.lean: OK
+BSquareNecessity.lean: OK
+UniversalProduct.lean: OK
+BProductTransfer.lean: OK
+BProductDiag.lean: OK
+BProductCartesian.lean: OK
+UniversalRadial.lean: OK
+UniversalDigitColor.lean: OK
+UniversalOrthoCard.lean: OK
+UniversalProductBoundary.lean: OK
+BPhaseChart.lean: OK
+BAmbientPull.lean: OK
+BPairNecessity.lean: OK
+BPairPositive.lean: OK
+BPhaseProd.lean: OK
+BLineVector.lean: OK
+BPlaneNegative.lean: OK
+AGeneralReverse.lean: OK
+ATwoDirections.lean: OK
+AHighCoordinates.lean: OK
+ADigitNormal.lean: OK
+AScaleNormal.lean: OK
+ALineNormal.lean: OK
+AActualProductLine.lean: OK
+ASwappedProduct.lean: OK
+AActualProductLineSwap.lean: OK
+BBesselColors.lean: OK
+BProductL2.lean: OK
+ATensorLinear.lean: OK
+ARectSeparate.lean: OK
+AProductHilbert.lean: OK
+AArbitraryProduct.lean: OK
+ADimensionBoth.lean: OK
+ACountableTile.lean: OK
+AFieldLineDigits.lean: OK
+BSectorMass.lean: OK
+BFirstGram.lean: OK
+BMeasureFactors.lean: OK
+BNoncompactPull.lean: OK
+BProbabilityChar.lean: OK
+BRealMeasure.lean: OK
+AProbabilitySet.lean: OK
+AFinalMeasureTheorem.lean: OK
+BAllProduct.lean: OK
+AProductDichotomy.lean: OK
+BPlaneBoth.lean: OK
+Checking ATile.lean
+'AIndependent.Fug.lift_exact' depends on axioms: [propext, Classical.choice]
+'AIndependent.Fug.witness_iff' does not depend on any axioms
+Checking AAETile.lean
+'AIndependent.Fug.ae_iff_exact_of_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking APadic.lean
+'AIndependent.Fug.compact_whole_cell_exact_tile' depends on axioms: [propext, Classical.choice, Quot.sound]
+AIndependent.Fug.compact_whole_cell_exact_tile (p n : ℕ) [Fact (Nat.Prime p)] (A : Set (ZMod (p ^ n) × ZMod (p ^ n))) :
+  Tile (⇑(padicPair p n) ⁻¹' A) ↔ Tile A
+Checking ASub.lean
+'AIndependent.Fug.subgroup_tile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AActualPadic.lean
+'AIndependent.Fug.padic_plane_exact_tiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+AIndependent.Fug.padic_plane_exact_tiling (p n : ℕ) [Fact (Nat.Prime p)] (A : Set (ZMod (p ^ n) × ZMod (p ^ n))) :
+  Tile (⇑(embedPair p) '' (⇑(padicPair p n) ⁻¹' A)) ↔ Tile A
+Checking ACompactCharacters.lean
+ACompactCharacters.lean:15:8: warning: automatically included section variable(s) unused in theorem '_private.ACompactCharacters.0.AIndependent.Fug.Analysis.one_mem':
+  [CompactSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+ACompactCharacters.lean:17:8: warning: automatically included section variable(s) unused in theorem '_private.ACompactCharacters.0.AIndependent.Fug.Analysis.mul_mem':
+  [CompactSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+ACompactCharacters.lean:22:8: warning: automatically included section variable(s) unused in theorem '_private.ACompactCharacters.0.AIndependent.Fug.Analysis.star_mem':
+  [CompactSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Checking AExtendCircle.lean
+'AIndependent.Fug.Analysis.extend_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ACharToCircle.lean
+ACharToCircle.lean:21:8: warning: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'AIndependent.Fug.Analysis.actual_char_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ACharFibres.lean
+ACharFibres.lean:15:32: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+ACharFibres.lean:20:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'AIndependent.Fug.Analysis.ratio_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ASectorDensity.lean
+'AIndependent.Fug.Analysis.sector_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ADigitIntegrals.lean
+ADigitIntegrals.lean:10:8: warning: automatically included section variable(s) unused in theorem '_private.ADigitIntegrals.0.AIndependent.Fug.Analysis.pre_trans':
+  [TopologicalSpace G]
+  [IsTopologicalAddGroup G]
+  [MeasurableSpace G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] [IsTopologicalAddGroup G] [MeasurableSpace G] [BorelSpace G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'AIndependent.Fug.Analysis.finite_cell_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AIndependent.Fug.Analysis.different_sectors_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ASectorBasis.lean
+ASectorBasis.lean:10:8: warning: automatically included section variable(s) unused in theorem '_private.ASectorBasis.0.AIndependent.Fug.Analysis.same_inner':
+  [CompactSpace G]
+  [T2Space G]
+  [IsTopologicalAddGroup G]
+  [MeasurableSpace G]
+  [BorelSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace G] [T2Space G] [IsTopologicalAddGroup G] [MeasurableSpace G] [BorelSpace G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'AIndependent.Fug.Analysis.finite_to_l2_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking APadicAE.lean
+'AIndependent.Fug.padic_plane_ae_tiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+AIndependent.Fug.padic_plane_ae_tiling (p n : ℕ) [Fact (Nat.Prime p)] [MeasurableSpace (ℚ_[p] × ℚ_[p])]
+  (μ : Measure (ℚ_[p] × ℚ_[p])) [μ.IsOpenPosMeasure] (A : Set (ZMod (p ^ n) × ZMod (p ^ n))) :
+  AETile μ (⇑(embedPair p) '' (⇑(padicPair p n) ⁻¹' A)) ↔ Tile A
+Checking AHaarCharBasis.lean
+AHaarCharBasis.lean:9:8: warning: automatically included section variable(s) unused in theorem '_private.AHaarCharBasis.0.AIndependent.Fug.Analysis.unit_id':
+  [CompactSpace G]
+  [IsTopologicalAddGroup G]
+  [MeasurableSpace G]
+  [BorelSpace G]
+  [T2Space G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace G] [IsTopologicalAddGroup G] [MeasurableSpace G] [BorelSpace G] [T2Space G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'AIndependent.Fug.Analysis.complete_basis_as_characters' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking APadicCharSeparation.lean
+'AIndependent.Fug.Analysis.padic_int_pair_l2_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AIndependent.Fug.Analysis.padic_int_pair_l2_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ADigitTopology.lean
+'AIndependent.Fug.Analysis.exists_kernel_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AFiniteBasis.lean
+'AIndependent.Fug.complete_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalCarry.lean
+UniversalCarry.lean:30:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.p_sq_zero':
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'UniversalFuglede.no_carry_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalGraph.lean
+'UniversalFuglede.no_graph_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalDefs.lean
+Checking UniversalDigits.lean
+UniversalDigits.lean:79:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.toRV_toV':
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalDigits.lean:86:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.toV_shift':
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'UniversalFuglede.embU_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalObstruction.lean
+UniversalObstruction.lean:19:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.embV_mul_p':
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalObstruction.lean:22:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.embV_mul_two':
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'UniversalFuglede.no_large_diff_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalSpectra.lean
+UniversalSpectra.lean:43:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.v_p_cube_zero':
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalSpectra.lean:46:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.u_p_four_zero':
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalSpectra.lean:184:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+UniversalSpectra.lean:257:5: warning: unused variable `hc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+UniversalSpectra.lean:291:90: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Checking UniversalPrimitive.lean
+UniversalPrimitive.lean:164:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'UniversalFuglede.family_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalTilesBasic.lean
+UniversalTilesBasic.lean:12:8: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.toRV_lift':
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalTilesBasic.lean:16:8: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.toV_liftU':
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalTilesBasic.lean:25:8: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.p_cu_zero':
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalTilesBasic.lean:27:8: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.p_four_zero':
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'UniversalFuglede.base_y_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalLineTiles.lean
+UniversalLineTiles.lean:14:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.linProj_add':
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalLineTiles.lean:18:8: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.linProj_line':
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'UniversalFuglede.tile_horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalFuglede.horizontal_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalSlopedTiles.lean
+UniversalSlopedTiles.lean:86:8: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.toV_liftRU':
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalSlopedTiles.lean:116:5: warning: unused variable `hc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'UniversalFuglede.F2_diag_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalFuglede.F3_unit_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalFuglede.tile_slope_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalDiagonalTile.lean
+'UniversalFuglede.tile_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalZeros.lean
+'UniversalFuglede.F_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalCharacters.lean
+UniversalCharacters.lean:24:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.PrimChar.ne_one':
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalCharacters.lean:49:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.phase_symm':
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalCharacters.lean:69:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.charSum_zero_freq':
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalCharacters.lean:73:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.charSum_counts':
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'UniversalFuglede.family_common_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalMarkers.lean
+UniversalMarkers.lean:80:22: warning: unused variable `hW`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'UniversalFuglede.marker_sidon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalFuglede.marker_pair_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalLayers.lean
+UniversalLayers.lean:25:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.embL_apply':
+  [NeZero L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero L] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalLayers.lean:34:8: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.projL_liftUnit':
+  [NeZero L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero L] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalLayers.lean:36:8: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.projL_freqShift':
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalLayers.lean:107:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.embH_add':
+  [Fact (Nat.Prime p)]
+  [NeZero L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] [NeZero L] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalLayers.lean:109:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.layer_add':
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalLayers.lean:114:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.projH_sub':
+  [Fact (Nat.Prime p)]
+  [NeZero L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] [NeZero L] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalLayers.lean:123:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.layerSet_mem':
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalLayers.lean:131:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.freqSet_mem':
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'UniversalFuglede.layerPt_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalFuglede.freqPt_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalFuglede.phaseG_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalFuglede.layerSet_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalPlacement.lean
+UniversalPlacement.lean:90:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.reps_unmarked':
+  [NeZero L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero L] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalPlacement.lean:101:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.layer_diff_noborrow':
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'UniversalFuglede.representative_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalST.lean
+UniversalST.lean:25:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.layerInput_surj':
+  [NeZero L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero L] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalST.lean:38:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.marker_width_lt':
+  [NeZero L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero L] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalST.lean:90:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.layer_sub_same':
+  [Fact (Nat.Prime p)]
+  [NeZero L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] [NeZero L] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalST.lean:108:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.tiled_no_shared_diff':
+  [Fact (Nat.Prime p)]
+  [NeZero L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] [NeZero L] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalST.lean:187:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.charSumG_layer':
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalST.lean:211:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.freqShift_mul_val':
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'UniversalFuglede.universal_ranktwo_ST' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalSTComplex.lean
+'UniversalFuglede.complexCharacter_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalFuglede.universal_ranktwo_ST_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalSliceTiles.lean
+UniversalSliceTiles.lean:64:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.slice_mem_iff':
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'UniversalFuglede.tile_good_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalExceptionTiles.lean
+'UniversalFuglede.tile_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalExceptionSupport.lean
+'UniversalFuglede.Fminus_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalFuglede.F0_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalSimpleTiles.lean
+UniversalSimpleTiles.lean:135:5: warning: unused variable `hu`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'UniversalFuglede.tile_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalFuglede.F3_nonunit_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalF1Support.lean
+'UniversalFuglede.F1_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalAllComplements.lean
+'UniversalFuglede.complement_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalFuglede.tile_complement_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalLiftTiles.lean
+UniversalLiftTiles.lean:18:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.embedSet_mem':
+  [Fact (Nat.Prime p)]
+  [NeZero L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] [NeZero L] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'UniversalFuglede.tile_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalFuglede.no_spectrum_of_forbidden_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalHorizontal.lean
+'UniversalFuglede.horizontal_zero_nonvertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalFuglede.diagonal_vertical_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalLayerHistogram.lean
+UniversalLayerHistogram.lean:77:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.slice_zero_of_residue':
+  [Fact (Nat.Prime p)]
+  [NeZero L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] [NeZero L] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalLayerHistogram.lean:90:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.sliceCount_le':
+  [Fact (Nat.Prime p)]
+  [NeZero L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] [NeZero L] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'UniversalFuglede.countG_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalFuglede.balanced_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalFuglede.background_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalNonverticalLift.lean
+'UniversalFuglede.nonvertical_unbalanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalVerticalArithmetic.lean
+'UniversalFuglede.rho_cube_zero' depends on axioms: [propext, Quot.sound]
+'UniversalFuglede.rho_distinct_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalFuglede.vertical_horizontal_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalVerticalLift.lean
+'UniversalFuglede.vertical_pure_unbalanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalFuglede.vertical_low_unbalanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalFuglede.vertical_high_unbalanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalTS.lean
+UniversalTS.lean:79:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.mark_D_sub':
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'UniversalFuglede.universal_ranktwo_TS_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalCyclotomic.lean
+UniversalCyclotomic.lean:10:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.PrimChar.pow_nat':
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'UniversalFuglede.count_root_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalTSComplex.lean
+UniversalTSComplex.lean:16:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.charSumG_counts_TS':
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'UniversalFuglede.char_zero_cycloG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalFuglede.universal_ranktwo_TS_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalFuglede.universal_ranktwo_TS_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalUniformExponent.lean
+'UniversalFuglede.uniform_ranktwo_ST_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalSquare.lean
+UniversalSquare.lean:21:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.squareEmbY_apply':
+  [NeZero L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero L] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalSquare.lean:57:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.squareLayer_zero':
+  [Fact (Nat.Prime p)]
+  [NeZero L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] [NeZero L] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalSquare.lean:60:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.squareLayer_add':
+  [Fact (Nat.Prime p)]
+  [NeZero L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] [NeZero L] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'UniversalFuglede.square_tile_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalFuglede.square_tile_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalSquareSpectra.lean
+UniversalSquareSpectra.lean:14:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.squareProj_lift':
+  [NeZero L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero L] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalSquareSpectra.lean:72:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.squareCharSum_embed':
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalSquareSpectra.lean:95:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.square_char_zero_freq':
+  [CharZero K]
+  [NeZero L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] [NeZero L] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'UniversalFuglede.phase_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalFuglede.square_spectrum_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalFuglede.square_spectrum_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalSquareFinal.lean
+'UniversalFuglede.universal_square_ST' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalFuglede.universal_square_TS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalFuglede.universal_square_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AFugBasis.lean
+'AIndependent.Fug.squareSpectrum_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ASquareSector.lean
+'AIndependent.Fug.Analysis.square_positive_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AHaar.lean
+'AIndependent.Fug.standard_haar_tiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+AIndependent.Fug.standard_haar_tiling (p n q : ℕ) [Fact (Nat.Prime p)] [MeasurableSpace (ℚ_[p] × ℚ_[p])]
+  [BorelSpace (ℚ_[p] × ℚ_[p])] (eq : q = p ^ n) (A : Set (ZMod q × ZMod q)) :
+  AETile Measure.addHaar (digitSet p n q eq A) ↔ Tile A
+Checking APadicPositive.lean
+'AIndependent.Fug.Analysis.padic_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking APushL2.lean
+'AIndependent.Fug.Analysis.lift_basis_by_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AOpenEmbeddingHaar.lean
+AOpenEmbeddingHaar.lean:8:0: warning: automatically included section variable(s) unused in theorem 'AIndependent.Fug.Analysis.along_embedding':
+  [IsTopologicalAddGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalAddGroup G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+AOpenEmbeddingHaar.lean:34:0: warning: automatically included section variable(s) unused in theorem 'AIndependent.Fug.Analysis.map_back':
+  [IsTopologicalAddGroup G]
+  [IsTopologicalAddGroup P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalAddGroup G] [IsTopologicalAddGroup P] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'AIndependent.Fug.Analysis.along_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AIndependent.Fug.Analysis.map_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking APlanePositive.lean
+APlanePositive.lean:22:0: warning: automatically included section variable(s) unused in theorem 'AIndependent.Fug.Analysis.aligned_image':
+  [MeasurableSpace (ℚ_[p] × ℚ_[p])]
+  [BorelSpace (ℚ_[p] × ℚ_[p])]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace (ℚ_[p] × ℚ_[p])] [BorelSpace (ℚ_[p] × ℚ_[p])] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'AIndependent.Fug.Analysis.ambient_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AFugWitness.lean
+AFugWitness.lean:21:0: warning: automatically included section variable(s) unused in theorem 'AIndependent.Fug.exp_eq':
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'AIndependent.Fug.verified_haar_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+AIndependent.Fug.verified_haar_witnesses (p : ℕ) [Fact (Nat.Prime p)] [MeasurableSpace (ℚ_[p] × ℚ_[p])]
+  [BorelSpace (ℚ_[p] × ℚ_[p])] :
+  (∃ A B,
+      A.Nonempty ∧
+        SquareSpectrum p (p ^ 34) (complexCharacter (DigitMod p 34)) A B ∧
+          ¬AETile Measure.addHaar (digitSet p (4 + 34) (DigitMod p 34) ⋯ ↑A)) ∧
+    ∃ A,
+      A.Nonempty ∧
+        AETile Measure.addHaar (digitSet p (4 + 15) (DigitMod p 15) ⋯ ↑A) ∧
+          ∀ (B : Finset (SquareG p (p ^ 15))), ¬SquareSpectrum p (p ^ 15) (complexCharacter (DigitMod p 15)) A B
+Checking APlaneWitness.lean
+'AIndependent.Fug.Analysis.all_primes_spectral_nontile' depends on axioms: [propext, Classical.choice, Quot.sound]
+AIndependent.Fug.Analysis.all_primes_spectral_nontile (p : ℕ) [Fact (Nat.Prime p)] [MeasurableSpace (ℚ_[p] × ℚ_[p])]
+  [BorelSpace (ℚ_[p] × ℚ_[p])] :
+  ∃ A,
+    A.Nonempty ∧
+      IsL2Spectral (ℚ_[p] × ℚ_[p]) (normalizedRestriction Measure.addHaar (digitSet p (4 + 34) (DigitMod p 34) ⋯ ↑A)) ∧
+        ¬AETile Measure.addHaar (digitSet p (4 + 34) (DigitMod p 34) ⋯ ↑A)
+Checking APlaneRegular.lean
+'AIndependent.Fug.Analysis.forward_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+AIndependent.Fug.Analysis.forward_standard (p : ℕ) [Fact (Nat.Prime p)] [MeasurableSpace (ℚ_[p] × ℚ_[p])]
+  [BorelSpace (ℚ_[p] × ℚ_[p])] :
+  ∃ T,
+    T.Nonempty ∧
+      IsCompact T ∧
+        IsOpen T ∧
+          0 < Measure.addHaar T ∧
+            Measure.addHaar T < ⊤ ∧
+              IsL2Spectral (ℚ_[p] × ℚ_[p]) (normalizedRestriction Measure.addHaar T) ∧ ¬AETile Measure.addHaar T
+Checking AGeneralDigit.lean
+AGeneralDigit.lean:9:0: warning: automatically included section variable(s) unused in theorem 'AIndependent.Fug.Analysis.general_tile':
+  [IsTopologicalAddGroup G]
+  [CompactSpace G]
+  [T2Space G]
+  [PseudoMetrizableSpace G]
+  [SecondCountableTopology G]
+  [T2Space V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalAddGroup
+  G] [CompactSpace G] [T2Space G] [PseudoMetrizableSpace G] [SecondCountableTopology G] [T2Space V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+AGeneralDigit.lean:27:0: warning: automatically included section variable(s) unused in theorem 'AIndependent.Fug.Analysis.general_regular':
+  [IsTopologicalAddGroup G]
+  [T2Space G]
+  [PseudoMetrizableSpace G]
+  [SecondCountableTopology G]
+  [T2Space V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalAddGroup
+  G] [T2Space G] [PseudoMetrizableSpace G] [SecondCountableTopology G] [T2Space V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'AIndependent.Fug.Analysis.general_tile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AIndependent.Fug.Analysis.general_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BSquareDual.lean
+'BReverse.fourOnto' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BOneCellCount.lean
+'BReverse.oneCellCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BCellIntegrals.lean
+BCellIntegrals.lean:15:0: warning: automatically included section variable(s) unused in theorem 'BReverse.innerDelta':
+  [IsTopologicalAddGroup G]
+  [T2Space G]
+  [MeasurableSpace D]
+  [MeasurableSingletonClass D]
+  [μ.IsAddLeftInvariant]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalAddGroup
+  G] [T2Space G] [MeasurableSpace D] [MeasurableSingletonClass D] [μ.IsAddLeftInvariant] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+BCellIntegrals.lean:32:0: warning: automatically included section variable(s) unused in theorem 'BReverse.offSector':
+  [CompactSpace G]
+  [T2Space G]
+  [MeasurableSpace D]
+  [MeasurableSingletonClass D]
+  [IsFiniteMeasure μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace G] [T2Space G] [MeasurableSpace D] [MeasurableSingletonClass D] [IsFiniteMeasure μ] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+BCellIntegrals.lean:37:0: warning: automatically included section variable(s) unused in theorem 'BReverse.onSector':
+  [IsTopologicalAddGroup G]
+  [CompactSpace G]
+  [T2Space G]
+  [MeasurableSpace D]
+  [MeasurableSingletonClass D]
+  [μ.IsAddLeftInvariant]
+  [IsFiniteMeasure μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalAddGroup
+  G] [CompactSpace
+  G] [T2Space
+  G] [MeasurableSpace D] [MeasurableSingletonClass D] [μ.IsAddLeftInvariant] [IsFiniteMeasure μ] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'BReverse.innerDeltaSelf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BReverse.onSector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BReverse.offSector' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BActualZeroSector.lean
+BActualZeroSector.lean:9:0: warning: automatically included section variable(s) unused in theorem 'BReverse.massEq':
+  [CompactSpace G]
+  [T2Space G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace G] [T2Space G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'BReverse.zeroSectorCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BDescendedChar.lean
+'BReverse.downVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BReverse.outerGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BSquareNecessity.lean
+'BReverse.finite_square_of_l2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalProduct.lean
+UniversalProduct.lean:22:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.diag_inj':
+  [Fact (Nat.Prime p)]
+  [NeZero L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] [NeZero L] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalProduct.lean:25:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.square_phase_add':
+  [Fact (Nat.Prime p)]
+  [NeZero L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] [NeZero L] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalProduct.lean:49:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.tiling_diag_sum':
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'UniversalFuglede.tile_product_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalFuglede.universal_square_product_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BProductTransfer.lean
+'BReverse.real_finite_orthobasis_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BProductDiag.lean
+'BReverse.diagGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BProductCartesian.lean
+BProductCartesian.lean:13:0: warning: automatically included section variable(s) unused in theorem 'BReverse.prodPreOpen':
+  [IsTopologicalAddGroup G]
+  [CompactSpace G]
+  [T2Space G]
+  [PseudoMetrizableSpace G]
+  [SecondCountableTopology G]
+  [IsTopologicalAddGroup H]
+  [CompactSpace H]
+  [T2Space H]
+  [PseudoMetrizableSpace H]
+  [SecondCountableTopology H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalAddGroup
+  G] [CompactSpace
+  G] [T2Space
+  G] [PseudoMetrizableSpace
+  G] [SecondCountableTopology
+  G] [IsTopologicalAddGroup
+  H] [CompactSpace H] [T2Space H] [PseudoMetrizableSpace H] [SecondCountableTopology H] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+BProductCartesian.lean:26:0: warning: automatically included section variable(s) unused in theorem 'BReverse.prodSep':
+  [IsTopologicalAddGroup G]
+  [CompactSpace G]
+  [T2Space G]
+  [PseudoMetrizableSpace G]
+  [SecondCountableTopology G]
+  [IsTopologicalAddGroup H]
+  [CompactSpace H]
+  [T2Space H]
+  [PseudoMetrizableSpace H]
+  [SecondCountableTopology H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalAddGroup
+  G] [CompactSpace
+  G] [T2Space
+  G] [PseudoMetrizableSpace
+  G] [SecondCountableTopology
+  G] [IsTopologicalAddGroup
+  H] [CompactSpace H] [T2Space H] [PseudoMetrizableSpace H] [SecondCountableTopology H] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'BReverse.cartesian_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalRadial.lean
+UniversalRadial.lean:7:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.PrimChar.pow_nsmul':
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'UniversalFuglede.cyclic_zero_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalDigitColor.lean
+'UniversalFuglede.radial_clique_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalOrthoCard.lean
+UniversalOrthoCard.lean:18:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.paired_zero_freq':
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalOrthoCard.lean:73:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.cyclic_paired_sum':
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'UniversalFuglede.paired_ortho_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalProductBoundary.lean
+UniversalProductBoundary.lean:12:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.product_factor':
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+UniversalProductBoundary.lean:25:0: warning: automatically included section variable(s) unused in theorem 'UniversalFuglede.cyclic_char_nonempty_zero':
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'UniversalFuglede.cyclic_ortho_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalFuglede.cyclic_product_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalFuglede.complex_cyclic_vector_product_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BPhaseChart.lean
+BPhaseChart.lean:12:0: warning: automatically included section variable(s) unused in theorem 'BReverse.chartEval':
+  [Fintype D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype D] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+BPhaseChart.lean:14:0: warning: automatically included section variable(s) unused in theorem 'BReverse.chartDiff':
+  [Fintype D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype D] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'BReverse.chartOnto' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BAmbientPull.lean
+'BReverse.pull_actual_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BPairNecessity.lean
+'BReverse.arbitrary_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BPairPositive.lean
+BPairPositive.lean:13:0: warning: automatically included section variable(s) unused in theorem 'BReverse.arbitrary_sufficient':
+  [DecidableEq D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq D] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'BReverse.arbitrary_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BPhaseProd.lean
+BPhaseProd.lean:10:0: warning: automatically included section variable(s) unused in theorem 'BReverse.cyclic_sym':
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+BPhaseProd.lean:11:0: warning: automatically included section variable(s) unused in theorem 'BReverse.cyclic_sep':
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+BPhaseProd.lean:12:0: warning: automatically included section variable(s) unused in theorem 'BReverse.vec_sym':
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+BPhaseProd.lean:13:0: warning: automatically included section variable(s) unused in theorem 'BReverse.vec_sep':
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'BReverse.finite_prod_suff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BLineVector.lean
+'BReverse.line_vector_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+BReverse.line_vector_lift {G H V W : Type} [AddCommGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G]
+  [CompactSpace G] [T2Space G] [PseudoMetrizableSpace G] [SecondCountableTopology G] [AddCommGroup H]
+  [TopologicalSpace H] [IsTopologicalAddGroup H] [CompactSpace H] [T2Space H] [PseudoMetrizableSpace H]
+  [SecondCountableTopology H] [AddCommGroup V] [TopologicalSpace V] [T2Space V] [IsTopologicalAddGroup V]
+  [LocallyCompactSpace V] [AddCommGroup W] [TopologicalSpace W] [T2Space W] [IsTopologicalAddGroup W]
+  [LocallyCompactSpace W] [MeasurableSpace (V × W)] [BorelSpace (V × W)] [MeasurableSpace V] [BorelSpace V]
+  [MeasurableSpace W] [BorelSpace W] (p m d : ℕ) [Fact (Nat.Prime p)] (f : G →+ V) (g : H →+ W)
+  (hf : IsOpenEmbedding ⇑f) (hg : IsOpenEmbedding ⇑g) (r : G →+ Z) (s : H →+ Fin d → Z)
+  (op : ∀ (X : Set Z), IsOpen (⇑r ⁻¹' X)) (oq : ∀ (Y : Set (Fin d → Z)), IsOpen (⇑s ⁻¹' Y))
+  (on : Function.Surjective ⇑r) (ot : Function.Surjective ⇑s) (c : ∀ (x y : G), x ≠ y → ∃ χ, ↑χ x ≠ ↑χ y)
+  (ds : ∀ (x y : H), x ≠ y → ∃ χ, ↑χ x ≠ ↑χ y) (A : Finset Z) (B : Finset (Fin d → Z)) (na : A.Nonempty)
+  (nb : B.Nonempty) :
+  let X := ⇑f '' (⇑r ⁻¹' ↑A);
+  let Y := ⇑g '' (⇑s ⁻¹' ↑B);
+  IsL2Spectral (V × W) (normalizedRestriction Measure.addHaar (X ×ˢ Y)) ↔
+    IsL2Spectral V (normalizedRestriction Measure.addHaar X) ∧ IsL2Spectral W (normalizedRestriction Measure.addHaar Y)
+Checking BPlaneNegative.lean
+'BReverse.ambient_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BReverse.reverse_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AGeneralReverse.lean
+'AIndependent.Fug.Analysis.general_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ATwoDirections.lean
+'AIndependent.Fug.Analysis.plane_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+AIndependent.Fug.Analysis.plane_both (p : ℕ) [Fact (Nat.Prime p)] [MeasurableSpace (ℚ_[p] × ℚ_[p])]
+  [BorelSpace (ℚ_[p] × ℚ_[p])] :
+  (∃ T, Nice T ∧ IsL2Spectral (ℚ_[p] × ℚ_[p]) (normalizedRestriction Measure.addHaar T) ∧ ¬AETile Measure.addHaar T) ∧
+    ∃ T, Nice T ∧ AETile Measure.addHaar T ∧ ¬IsL2Spectral (ℚ_[p] × ℚ_[p]) (normalizedRestriction Measure.addHaar T)
+Checking AHighCoordinates.lean
+'AIndependent.Fug.Analysis.coord_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AIndependent.Fug.Analysis.coord_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AIndependent.Fug.Analysis.highR_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ADigitNormal.lean
+'AIndependent.Fug.Analysis.compact_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AScaleNormal.lean
+'AIndependent.Fug.Analysis.compact_open_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+AIndependent.Fug.Analysis.compact_open_normal (p : ℕ) [Fact (Nat.Prime p)] (d : ℕ) (T : Set (Fin d → ℚ_[p]))
+  (K : IsCompact T) (O : IsOpen T) :
+  ∃ c, c ≠ 0 ∧ ∃ n, ∀ m ≥ n, ∃ A, T = ⇑(scalarEmbed p d c) '' (⇑(allDigits p d m) ⁻¹' ↑A)
+Checking ALineNormal.lean
+'AIndependent.Fug.Analysis.line_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AIndependent.Fug.Analysis.vector_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AActualProductLine.lean
+'AIndependent.Fug.Analysis.all_line_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+AIndependent.Fug.Analysis.all_line_products (p d : ℕ) [Fact (Nat.Prime p)] [MeasurableSpace (Fin 1 → ℚ_[p])]
+  [BorelSpace (Fin 1 → ℚ_[p])] [MeasurableSpace (Fin d → ℚ_[p])] [BorelSpace (Fin d → ℚ_[p])]
+  [MeasurableSpace ((Fin 1 → ℚ_[p]) × (Fin d → ℚ_[p]))] [BorelSpace ((Fin 1 → ℚ_[p]) × (Fin d → ℚ_[p]))]
+  (A : Set (Fin 1 → ℚ_[p])) (C : Set (Fin d → ℚ_[p])) (ak : IsCompact A) (ao : IsOpen A) (an : A.Nonempty)
+  (ck : IsCompact C) (co : IsOpen C) (cn : C.Nonempty) :
+  IsL2Spectral ((Fin 1 → ℚ_[p]) × (Fin d → ℚ_[p])) (normalizedRestriction Measure.addHaar (A ×ˢ C)) ↔
+    IsL2Spectral (Fin 1 → ℚ_[p]) (normalizedRestriction Measure.addHaar A) ∧
+      IsL2Spectral (Fin d → ℚ_[p]) (normalizedRestriction Measure.addHaar C)
+Checking ASwappedProduct.lean
+'BReverse.line_vector_lift_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+BReverse.line_vector_lift_swap {G H V W : Type} [AddCommGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G]
+  [CompactSpace G] [T2Space G] [PseudoMetrizableSpace G] [SecondCountableTopology G] [AddCommGroup H]
+  [TopologicalSpace H] [IsTopologicalAddGroup H] [CompactSpace H] [T2Space H] [PseudoMetrizableSpace H]
+  [SecondCountableTopology H] [AddCommGroup V] [TopologicalSpace V] [T2Space V] [IsTopologicalAddGroup V]
+  [LocallyCompactSpace V] [AddCommGroup W] [TopologicalSpace W] [T2Space W] [IsTopologicalAddGroup W]
+  [LocallyCompactSpace W] [MeasurableSpace (W × V)] [BorelSpace (W × V)] [MeasurableSpace V] [BorelSpace V]
+  [MeasurableSpace W] [BorelSpace W] (p m d : ℕ) [Fact (Nat.Prime p)] (f : G →+ V) (g : H →+ W)
+  (hf : IsOpenEmbedding ⇑f) (hg : IsOpenEmbedding ⇑g) (r : G →+ Z) (s : H →+ Fin d → Z)
+  (op : ∀ (X : Set Z), IsOpen (⇑r ⁻¹' X)) (oq : ∀ (Y : Set (Fin d → Z)), IsOpen (⇑s ⁻¹' Y))
+  (on : Function.Surjective ⇑r) (ot : Function.Surjective ⇑s) (c : ∀ (x y : G), x ≠ y → ∃ χ, ↑χ x ≠ ↑χ y)
+  (ds : ∀ (x y : H), x ≠ y → ∃ χ, ↑χ x ≠ ↑χ y) (A : Finset Z) (B : Finset (Fin d → Z)) (na : A.Nonempty)
+  (nb : B.Nonempty) :
+  let X := ⇑f '' (⇑r ⁻¹' ↑A);
+  let Y := ⇑g '' (⇑s ⁻¹' ↑B);
+  IsL2Spectral (W × V) (normalizedRestriction Measure.addHaar (Y ×ˢ X)) ↔
+    IsL2Spectral V (normalizedRestriction Measure.addHaar X) ∧ IsL2Spectral W (normalizedRestriction Measure.addHaar Y)
+Checking AActualProductLineSwap.lean
+'AIndependent.Fug.Analysis.all_line_products_swapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+AIndependent.Fug.Analysis.all_line_products_swapped (p d : ℕ) [Fact (Nat.Prime p)] [MeasurableSpace (Fin 1 → ℚ_[p])]
+  [BorelSpace (Fin 1 → ℚ_[p])] [MeasurableSpace (Fin d → ℚ_[p])] [BorelSpace (Fin d → ℚ_[p])]
+  [MeasurableSpace ((Fin d → ℚ_[p]) × (Fin 1 → ℚ_[p]))] [BorelSpace ((Fin d → ℚ_[p]) × (Fin 1 → ℚ_[p]))]
+  (A : Set (Fin 1 → ℚ_[p])) (C : Set (Fin d → ℚ_[p])) (ak : IsCompact A) (ao : IsOpen A) (an : A.Nonempty)
+  (ck : IsCompact C) (co : IsOpen C) (cn : C.Nonempty) :
+  IsL2Spectral ((Fin d → ℚ_[p]) × (Fin 1 → ℚ_[p])) (normalizedRestriction Measure.addHaar (C ×ˢ A)) ↔
+    IsL2Spectral (Fin 1 → ℚ_[p]) (normalizedRestriction Measure.addHaar A) ∧
+      IsL2Spectral (Fin d → ℚ_[p]) (normalizedRestriction Measure.addHaar C)
+Checking BBesselColors.lean
+'BReverse.bessel_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BProductL2.lean
+BProductL2.lean:8:0: warning: automatically included section variable(s) unused in theorem 'BReverse.tensor_mem':
+  [SFinite μ]
+  [SFinite ν]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [SFinite μ] [SFinite ν] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'BReverse.tensor_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ATensorLinear.lean
+'AIndependent.Fug.Analysis.tensorLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AIndependent.Fug.Analysis.tensorRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ARectSeparate.lean
+'AIndependent.Fug.Analysis.rectangle_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AIndependent.Fug.Analysis.indicator_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AProductHilbert.lean
+AProductHilbert.lean:8:8: warning: automatically included section variable(s) unused in theorem '_private.AProductHilbert.0.AIndependent.Fug.Analysis.closed_from_basis':
+  [CompleteSpace E]
+  [CompleteSpace F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] [CompleteSpace F] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'AIndependent.Fug.Analysis.product_hilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AArbitraryProduct.lean
+'AIndependent.Fug.Analysis.two_spectral_measures' depends on axioms: [propext, Classical.choice, Quot.sound]
+AIndependent.Fug.Analysis.two_spectral_measures {G H : Type} [AddCommGroup G] [TopologicalSpace G] [AddCommGroup H]
+  [TopologicalSpace H] [MeasurableSpace G] [MeasurableSpace H] (μ : Measure G) (ν : Measure H) [IsFiniteMeasure μ]
+  [IsFiniteMeasure ν] : IsL2Spectral G μ → IsL2Spectral H ν → IsL2Spectral (G × H) (μ.prod ν)
+Checking ADimensionBoth.lean
+'AIndependent.Fug.Analysis.all_dimensions_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+AIndependent.Fug.Analysis.all_dimensions_both (p : ℕ) [Fact (Nat.Prime p)] (d : ℕ) [MeasurableSpace (Fin d → ℚ_[p])]
+  [BorelSpace (Fin d → ℚ_[p])] (hd : 2 ≤ d) :
+  (∃ T, Nice T ∧ IsL2Spectral (Fin d → ℚ_[p]) (normalizedRestriction Measure.addHaar T) ∧ ¬AETile Measure.addHaar T) ∧
+    ∃ T, Nice T ∧ AETile Measure.addHaar T ∧ ¬IsL2Spectral (Fin d → ℚ_[p]) (normalizedRestriction Measure.addHaar T)
+Checking ACountableTile.lean
+'AIndependent.Fug.Analysis.both_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AFieldLineDigits.lean
+'AIndependent.Fug.Analysis.field_line_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AIndependent.Fug.Analysis.normalization_is_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BSectorMass.lean
+'BReverse.one_cell_product_parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BFirstGram.lean
+BFirstGram.lean:7:0: warning: automatically included section variable(s) unused in theorem 'BReverse.firstInner':
+  [T2Space G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'BReverse.firstInner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BMeasureFactors.lean
+'BReverse.measure_factor_frequencies' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BNoncompactPull.lean
+BNoncompactPull.lean:9:0: warning: automatically included section variable(s) unused in theorem 'BReverse.pull_split':
+  [IsTopologicalAddGroup G]
+  [T2Space G]
+  [IsTopologicalAddGroup V]
+  [SecondCountableTopology V]
+  [T2Space V]
+  [IsTopologicalAddGroup Y]
+  [T2Space Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalAddGroup
+  G] [T2Space
+  G] [IsTopologicalAddGroup
+  V] [SecondCountableTopology V] [T2Space V] [IsTopologicalAddGroup Y] [T2Space Y] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'BReverse.pull_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BProbabilityChar.lean
+'BReverse.probability_char_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BRealMeasure.lean
+'BReverse.real_measure_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+BReverse.real_measure_line {G V : Type} [AddCommGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G] [CompactSpace G]
+  [T2Space G] [PseudoMetrizableSpace G] [SecondCountableTopology G] [AddCommGroup V] [TopologicalSpace V] [T2Space V]
+  [IsTopologicalAddGroup V] [LocallyCompactSpace V] [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+  {Y : Type} [AddCommGroup Y] [TopologicalSpace Y] [IsTopologicalAddGroup Y] [T2Space Y] [MeasurableSpace Y]
+  [BorelSpace Y] [SecondCountableTopology Y] (p m : ℕ) [Fact (Nat.Prime p)] (f : G →+ V) (hf : IsOpenEmbedding ⇑f)
+  (r : G →+ Z) (op : ∀ (X : Set Z), IsOpen (⇑r ⁻¹' X)) (on : Function.Surjective ⇑r)
+  (split : ∀ (x y : G), x ≠ y → ∃ c, ↑c x ≠ ↑c y) (A : Finset Z) (ha : A.Nonempty) (ν : Measure Y)
+  [IsProbabilityMeasure ν]
+  (hs : IsL2Spectral (V × Y) ((normalizedRestriction Measure.addHaar (⇑f '' (⇑r ⁻¹' ↑A))).prod ν)) :
+  IsL2Spectral V (normalizedRestriction Measure.addHaar (⇑f '' (⇑r ⁻¹' ↑A))) ∧ IsL2Spectral Y ν
+Checking AProbabilitySet.lean
+AProbabilitySet.lean:7:0: warning: automatically included section variable(s) unused in theorem 'AIndependent.Fug.Analysis.probability_of_open_compact':
+  [T2Space V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'AIndependent.Fug.Analysis.probability_of_open_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AFinalMeasureTheorem.lean
+'AIndependent.Fug.Analysis.line_and_arbitrary_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+AIndependent.Fug.Analysis.line_and_arbitrary_measure (p : ℕ) [Fact (Nat.Prime p)] {H : Type} [AddCommGroup H]
+  [TopologicalSpace H] [IsTopologicalAddGroup H] [T2Space H] [MeasurableSpace H] [BorelSpace H]
+  [SecondCountableTopology H] (A : Set ℚ_[p]) (ak : IsCompact A) (ao : IsOpen A) (an : A.Nonempty) (ν : Measure H)
+  [IsFiniteMeasure ν] (hn : ν ≠ 0) :
+  IsL2Spectral (ℚ_[p] × H) ((normalizedRestriction Measure.addHaar A).prod (normalizeFinite ν)) ↔
+    IsL2Spectral ℚ_[p] (normalizedRestriction Measure.addHaar A) ∧ IsL2Spectral H (normalizeFinite ν)
+Checking BAllProduct.lean
+'BReverse.all_products_both_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+BReverse.all_products_both_ge_two (p : ℕ) [Fact (Nat.Prime p)] (d e : ℕ) [MeasurableSpace (Fin d → ℚ_[p])]
+  [BorelSpace (Fin d → ℚ_[p])] [MeasurableSpace (Fin e → ℚ_[p])] [BorelSpace (Fin e → ℚ_[p])]
+  [MeasurableSpace ((Fin d → ℚ_[p]) × (Fin e → ℚ_[p]))] [BorelSpace ((Fin d → ℚ_[p]) × (Fin e → ℚ_[p]))] (hd : 2 ≤ d)
+  (he : 2 ≤ e) :
+  ∃ A C,
+    Nice A ∧
+      Nice C ∧
+        AETile Measure.addHaar A ∧
+          AETile Measure.addHaar C ∧
+            ¬IsL2Spectral (Fin d → ℚ_[p]) (normalizedRestriction Measure.addHaar A) ∧
+              IsL2Spectral ((Fin d → ℚ_[p]) × (Fin e → ℚ_[p])) (normalizedRestriction Measure.addHaar (A ×ˢ C))
+Checking AProductDichotomy.lean
+'AIndependent.Fug.Analysis.product_dimension_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+AIndependent.Fug.Analysis.product_dimension_dichotomy (p : ℕ) [Fact (Nat.Prime p)] (d e : ℕ) (hd : 0 < d) (he : 0 < e) :
+  ProductProperty p d e ↔ min d e = 1
+def AIndependent.Fug.Analysis.ProductProperty : (p : ℕ) → [inst : Fact (Nat.Prime p)] → ℕ → ℕ → Prop :=
+fun p [Fact (Nat.Prime p)] d e =>
+  ∀ (A : Set (Vect p d)) (C : Set (Vect p e)),
+    IsCompact A →
+      IsOpen A →
+        A.Nonempty →
+          IsCompact C →
+            IsOpen C →
+              C.Nonempty →
+                (IsL2Spectral (Vect p d × Vect p e) (normalizedRestriction Measure.addHaar (A ×ˢ C)) ↔
+                  IsL2Spectral (Vect p d) (normalizedRestriction Measure.addHaar A) ∧
+                    IsL2Spectral (Vect p e) (normalizedRestriction Measure.addHaar C))
+Checking BPlaneBoth.lean
+'BReverse.all_prime_plane_bidirectional' depends on axioms: [propext, Classical.choice, Quot.sound]
+BReverse.all_prime_plane_bidirectional (p : ℕ) [Fact (Nat.Prime p)] [MeasurableSpace (ℚ_[p] × ℚ_[p])]
+  [BorelSpace (ℚ_[p] × ℚ_[p])] :
+  (∃ S, Nice p S ∧ Spectral p S ∧ ¬AETile Measure.addHaar S) ∧ ∃ T, Nice p T ∧ AETile Measure.addHaar T ∧ ¬Spectral p T
+PASS fuglede-padic-plane

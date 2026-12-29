@@ -1,0 +1,36 @@
+name: Check release files
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      paper:
+        description: Optional paper directory for a clean Lean build
+        required: false
+        type: string
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify manifests and saved logs
+        run: python3 check.py
+      - name: Recompile Lean sources
+        if: github.event_name == 'workflow_dispatch' && inputs.paper != ''
+        env:
+          PAPER: ${{ inputs.paper }}
+        run: |
+          set -euo pipefail
+          [[ "$PAPER" =~ ^[a-z0-9-]+$ && -f "$PAPER/lean/modules" ]]
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          git clone --depth 1 --branch v4.19.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
+          cd "$RUNNER_TEMP/mathlib4"
+          test "$(git rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b
+          lake exe cache get
+          lake env bash "$GITHUB_WORKSPACE/verify.sh" "$PAPER"
