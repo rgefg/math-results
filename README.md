@@ -8,6 +8,7 @@ Each paper comes with a standalone LaTeX source, a guide to the main theorems an
 | [Euclidean ball covers](diameter-covering/README.md) | The exponential base falls below √(3/2) at equal diameter. One constant improves the whole range of prescribed diameters. | [PDF](diameter-covering/paper.pdf) · [TeX](diameter-covering/paper.tex) · [Lean](diameter-covering/lean/) |
 | [Kalai’s Conjecture 4.3](kalai-facets/README.md) | No polynomial in the number of facets bounds the number of smaller-diameter pieces. | [PDF](kalai-facets/paper.pdf) · [TeX](kalai-facets/paper.tex) · [Lean](kalai-facets/lean/) |
 | [Constant-width bodies](constant-width/README.md) | The infimal normalized volume radius converges in Euclidean space and on the sphere at every fixed width. | [PDF](constant-width/paper.pdf) · [TeX](constant-width/paper.tex) · [Lean](constant-width/lean/) |
+| [Borsuk and Grünbaum numbers](borsuk-grunbaum/README.md) | On the same finite set, the cost of an equal-diameter ball cover can exceed the partition cost by a factor greater than 1.000037ⁿ. | [PDF](borsuk-grunbaum/paper.pdf) · [TeX](borsuk-grunbaum/paper.tex) · [Lean](borsuk-grunbaum/lean/) |
 
 ## Verification
 
