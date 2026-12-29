@@ -1,0 +1,17 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+12 source files compiled in module order.
+
+Selected output from #print axioms
+
+'KM.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.fw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.cut_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.facets_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.kalai_4_3_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.localIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS kalai-facets

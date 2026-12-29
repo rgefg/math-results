@@ -1,0 +1,51 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+KLucas.lean: OK
+KFW.lean: OK
+KPeel.lean: OK
+KMetric.lean: OK
+KCuts.lean: OK
+KCover.lean: OK
+KExtreme.lean: OK
+KFaces.lean: OK
+KWall.lean: OK
+KPoly.lean: OK
+KMain.lean: OK
+ReviewLeaf.lean: OK
+Checking KLucas.lean
+Checking KFW.lean
+Checking KPeel.lean
+Checking KMetric.lean
+Checking KCuts.lean
+Checking KCover.lean
+Checking KExtreme.lean
+Checking KFaces.lean
+Checking KWall.lean
+Checking KPoly.lean
+Checking KMain.lean
+'KM.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.fw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.cut_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.facets_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KM.kalai_4_3_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+kalai_4_3_false : ∃ Q,
+  Polytope Q ∧
+    (facets Q).Finite ∧ ¬∃ U, Q ⊆ ⋃ i, U i ∧ ∀ (i : Fin (facets Q).ncard), EMetric.diam (U i) < EMetric.diam Q
+quantitative : Polytope P ∧
+  (facets P).Finite ∧
+    (facets P).ncard ≤ 58107136 ∧
+      ∀ (C : Type) [inst : Fintype C] (U : C → Set Space),
+        P ⊆ ⋃ c, U c → (∀ (c : C), EMetric.diam (U c) < EMetric.diam P) → 188600036561152 < Fintype.card C
+Checking ReviewLeaf.lean
+'Independent.localIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Independent.family (p : ℕ) [Fact (Nat.Prime p)] :
+  Polytope (met (Fin (4 * p))) ∧
+    (facets (met (Fin (4 * p)))).Finite ∧
+      (facets (met (Fin (4 * p)))).ncard ≤ 256 * p ^ 3 ∧
+        ∀ (m : ℕ) (U : Fin m → Set (E (Fin (4 * p)))),
+          met (Fin (4 * p)) ⊆ ⋃ i, U i →
+            (∀ (i : Fin m), EMetric.diam (U i) < EMetric.diam (met (Fin (4 * p)))) → 2 ^ (p / 2) ≤ m
+PASS kalai-facets
