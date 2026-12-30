@@ -6,6 +6,7 @@ Each paper comes with a standalone LaTeX source, a guide to the main theorems an
 |---|---|---|
 | [Fuglede in the p-adic plane](fuglede-padic-plane/README.md) | Both implications fail for every prime, already on compact-open subsets of the plane. | [PDF](fuglede-padic-plane/paper.pdf) · [TeX](fuglede-padic-plane/paper.tex) · [Lean](fuglede-padic-plane/lean/) |
 | [Euclidean ball covers](diameter-covering/README.md) | The exponential base falls below √(3/2) at equal diameter. One constant improves the whole range of prescribed diameters. | [PDF](diameter-covering/paper.pdf) · [TeX](diameter-covering/paper.tex) · [Lean](diameter-covering/lean/) |
+| [Kalai’s Conjecture 4.3](kalai-facets/README.md) | No polynomial in the number of facets bounds the number of smaller-diameter pieces. | [PDF](kalai-facets/paper.pdf) · [TeX](kalai-facets/paper.tex) · [Lean](kalai-facets/lean/) |
 
 ## Verification
 

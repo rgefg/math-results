@@ -1,0 +1,100 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,bm,booktabs,microtype}
+\usepackage[letterpaper,margin=1.14in,top=1.12in,bottom=1.17in,headsep=21pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,pdfauthor={}]{hyperref}
+\usepackage{enumitem}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\vol}{vol}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\lfile}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\author[Midnight Proofs]{\NoCaseChange{mingyu}}
+\date{December 28, 2026}
+\title[Metric polytopes and smaller-diameter covers]{A counterexample to Kalai's weak Borsuk conjecture}
+\hypersetup{pdftitle={A counterexample to Kalai's weak Borsuk conjecture},pdfauthor={}}
+\begin{document}
+\begin{abstract}
+Kalai asked whether a polytope with $m$ facets can be covered by $m$ sets of strictly smaller diameter. We show that no polynomial in $m$ suffices. The metric polytope on $n$ labels has at most $4\binom n3$ facets, yet for $n$ four times a prime its covering number grows at least exponentially in $n$. The geometric step is an exact diameter bound for the entire metric polytope. It allows the Kahn--Kalai cut construction to be used without any increase in diameter.
+\end{abstract}
+\maketitle
+\section{The counterexample}
+For a bounded set $P$ of positive Euclidean diameter let $b(P)$ denote the least number of sets of diameter strictly less than $\diam P$ whose union contains $P$. Write $m(P)$ for the number of facets of a polytope $P$. Kalai~\cite{MO,Kalai} proposed the inequality $b(P)\le m(P)$ as a weakening of Borsuk's original conjecture.
+
+Let $M_n$ have one real coordinate $x_{ij}=x_{ji}$ per unordered pair of distinct elements of $[n]$. For every triple impose the three triangle inequalities and a perimeter bound.
+\[
+ x_{ij}\le x_{ik}+x_{jk}\quad\text{and its permutations},\qquad
+ x_{ij}+x_{ik}+x_{jk}\le2 .
+\]
+Adding pairs of inequalities gives $0\le x_{ij}\le1$ for $n\ge3$. All inequalities are strict at the constant vector $1/2$, so $M_n$ is a full-dimensional polytope in $\R^{\binom n2}$.
+\begin{theorem}\label{th:main}
+For every prime $p$, with $n=4p$, one has
+\[
+ m(M_n)\le4\binom n3,\qquad
+ b(M_n)\ge\left\lceil\binom{4p}{2p-1}\bigg/\binom{4p}{p-1}\right\rceil.
+\]
+In particular $m(M_{244})\le9\,565\,776$ and $b(M_{244})\ge188\,600\,036\,561\,153$.
+\end{theorem}
+
+\begin{lemma}\label{lem:diam}
+For $n\ge3$, the squared diameter of $M_n$ is $\lfloor n^2/4\rfloor$.
+\end{lemma}
+\begin{proof}
+For $x,y\in M_n$ put $w_{ij}=|x_{ij}-y_{ij}|$. On each triangle the sum of its three weights is at most two. Indeed, the sum of its coordinates with three plus signs lies in $[0,2]$, and a signed sum with one plus sign lies in $[-2,0]$. The remaining sign choices follow by negation. Use the signs of the three coordinate differences.
+
+Choose a largest weight $a=w_{ij}$. For any $k$ outside this pair put $b=w_{ik}$ and $c=w_{jk}$. Then
+\[
+ b^2+c^2\le a(b+c)\le a(2-a)=1-(1-a)^2\le1 .
+\]
+Deleting $i$ and $j$ therefore removes at most $1+(n-2)$ from the sum of squared weights. The same argument applies to the remaining weighted graph. Starting at zero or one vertex, induction gives the bound $\lfloor n^2/4\rfloor$ since consecutive terms two indices apart differ by $n-1$.
+
+For $S\subseteq[n]$ let $\delta(S)$ have coordinate one on pairs crossing from $S$ to its complement and zero elsewhere. Every triple has either zero or two crossing pairs, so $\delta(S)\in M_n$. The distance squared from $0$ to $\delta(S)$ is $|S|(n-|S|)$, attaining the bound for a balanced cut.
+\end{proof}
+
+\section{The covering obstruction}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The facet bound follows from the defining inequalities. For the other bound we use the cut construction of Kahn and Kalai~\cite{KK}. Take all sets $S\subseteq[4p]$ of size $2p-1$. Their cut vectors are distinct, since only complementary sets can give the same cut apart from equality. For two such sets the coordinates that change are exactly those in the cut of $S\triangle T$. In particular
+\[
+ |S\cap T|=p-1 \ \Longrightarrow\ |S\triangle T|=2p
+ \ \Longrightarrow\ \norm{\delta(S)-\delta(T)}^2=4p^2.
+\]
+Lemma~\ref{lem:diam} makes this a diameter pair of the entire polytope.
+
+Fix a member of a cover by sets of strictly smaller diameter. To each $S$ whose cut it contains assign the vector
+\[
+ v_S=\big(\mathbf 1_{\{J\subseteq S\}}\big)_{J\in\binom{[4p]}{p-1}}
+ \quad\text{over }\mathbb F_p .
+\]
+Then $v_S\cdot v_T=\binom{|S\cap T|}{p-1}\pmod p$. For $0\le t\le 2p-1$, the residue of $\binom{t}{p-1}$ is one for $t=p-1,2p-1$ and zero otherwise. This follows by extracting the coefficient of $z^{p-1}$ in $(1+z)^t$ and using $(1+z)^p=1+z^p$ in $\mathbb F_p[z]$. The first exceptional intersection is forbidden inside the cover member, and the second forces $S=T$. Thus the Gram matrix is the identity. Linear independence bounds the number of such $S$ by $\binom{4p}{p-1}$. Counting all cut vectors proves the result, even with overlap.
+\end{proof}
+Writing $H(t)=-t\log t-(1-t)\log(1-t)$, Stirling's formula gives
+\[
+ \log b(M_n)\ge n\big(\log 2-H(1/4)+o(1)\big)
+\]
+along this sequence. The coefficient is positive, whereas $\log m(M_n)=O(\log n)$. This rules out every fixed polynomial bound.
+
+\paragraph{Formal verification.}
+The Lean 4 proof in \lfile{KMain.lean} uses both ordered copies of a coordinate. This scales distances by $\sqrt2$. Its redundant halfspace count gives the sufficient bound $4\cdot244^3=58\,107\,136$. The count $4\binom{244}{3}$ above uses unordered triples. In \lfile{ReviewLeaf.lean}, the theorem \lfile{Independent.family} gives $m\le256p^3$ and $b\ge2^{\lfloor p/2\rfloor}$ uniformly in the prime.
+
+\begin{thebibliography}{9}
+\bibitem{KK} J. Kahn and G. Kalai, A counterexample to Borsuk's conjecture, \emph{Bull. Amer. Math. Soc.} \textbf{29} (1993), 60--62.
+\bibitem{MO} G. Kalai, A weak form of Borsuk's conjecture, \href{https://mathoverflow.net/q/102935}{MathOverflow 102935}, 2012.
+\bibitem{Kalai} G. Kalai, Some old and new problems in combinatorial geometry I: Around Borsuk's problem, \href{https://arxiv.org/abs/1505.04952}{arXiv:1505.04952} (2015), Conjecture 4.3, p.~8.
+\end{thebibliography}
+\end{document}
