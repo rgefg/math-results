@@ -1,0 +1,164 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,bm,booktabs,microtype}
+\usepackage[letterpaper,margin=1.14in,top=1.12in,bottom=1.17in,headsep=21pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,pdfauthor={}]{hyperref}
+\usepackage{enumitem}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\vol}{vol}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\lfile}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\author[Midnight Proofs]{\NoCaseChange{mingyu}}
+\date{December 28, 2026}
+\title[An exponential gap between two covering numbers]{An exponential gap between Borsuk partitions and equal-diameter ball covers}
+\hypersetup{pdftitle={An exponential gap between Borsuk partitions and equal-diameter ball covers},pdfauthor={}}
+\begin{document}
+\begin{abstract}
+For all sufficiently large $n$, every bounded set of positive diameter in $\R^n$ can be partitioned into at most $1.16039^n$ sets of strictly smaller diameter. In the same dimensions there are finite sets of diameter one requiring more than $1.160434^n$ closed balls of radius $1/2$ to cover them. The ratio of the two costs on these sets exceeds $1.000037^n$. The partition estimate uses a Gaussian transport with two correlated stages of neighbor selection.
+\end{abstract}
+\maketitle
+\section*{Introduction}
+We compare two covering problems in Euclidean space~\cite{Kalai,ABPR}. In \(\mathbb R^n\), let \(b_n\) be the least number of parts of strictly smaller diameter sufficient for any set of diameter one. Write \(g_n\) for the analogous number of closed balls of diameter one needed to cover such sets, and \(g_n^{\mathrm{fin}}\) for the version with finite input sets.
+
+\begin{theorem} For all sufficiently large \(n\),
+
+\[
+ b_n\le 1.16039^n,\qquad g_n\ge g_n^{\mathrm{fin}}>1.160434^n.
+\]
+
+\end{theorem}
+
+In particular, \(g_n^{\mathrm{fin}}>1.000037^n b_n\). Even allowing the ball cover a polynomial factor over the optimal universal partition bound cannot suffice. Finite sets of a single squared norm in a three-letter product space, normalized to diameter one, witness this. The argument leaves open whether \(b_n\) itself grows exponentially, as well as the comparison of finite and arbitrary input sets in the partition problem.
+
+The construction for the lower bound uses the three-letter method of Arman, Bondarenko, Prymak and Radchenko~\cite{ABPR}. Their numerical lower estimate is stronger than the rational bound needed here. We give a self-contained certificate to keep the comparison strict. For the upper bound we build on the common reflection, latitude decomposition and transport idea in the note~\cite{Pry}. Our main step is to introduce a second Gaussian input and use a scalar potential to compare two consecutive choices of neighbors. This controls a smoothed field by an energy estimate involving only even covariance coefficients.
+
+\section{The finite family for the lower bound}
+
+Take \[
+ x=(0,1.608405,3.643568),\qquad w=(.911506,.902975,.984670),\qquad C=1.00005.
+\] We need the two elementary estimates \[
+ F(y)=\sum_i w_i e^{-(x_i-y)^2}\le C\quad(y\in\mathbb R),\qquad
+ L=C^{-1}\sum_i w_i e^{-x_i^2/2}>1.160435.
+\] All decimals denote exact rationals. Here is a short finite certificate. Outside \([0,4]\) use the nearer endpoint since each individual term decreases away from its center. At the following points, given in thousandths, replace every \(e^{-z}\) in \(F\) by the upper bound \((\sum_{k=0}^5(z/8)^k/k!)^{-8}\).
+
+\begin{center}\small\begin{verbatim}
+0 13 121 167 188 203 218 245 305 435 700 1065 1265 1361
+1405 1426 1440 1454 1477 1526 1638 1904 2538 3212 3469
+3561 3594 3626 3658 3746 4000
+\end{verbatim}
+\end{center}
+
+For consecutive points \(l,r\) both resulting values are at most \(C(1-(r-l)^2/4)\). For \(l\le y\le r\) one has \[
+ (r-y)F(l)+(y-l)F(r)\ge(r-l)(1-(y-l)(r-y))F(y).
+\] Indeed divide each Gaussian term at an endpoint by the corresponding one at \(y\), and use \(e^u\ge 1+u\). This proves the first estimate by \((y-l)(r-y)\le(r-l)^2/4\). To check the second one, at \(z=x_i^2/2\) apply \[
+ e^z\le\left(\sum_{k=0}^8 t^k/k!+10t^9/(9\cdot9!)\right)^8,\quad t=z/8\in[0,1].
+\] This follows by a geometric majorant for the tail, and gives lower bounds \(.2743135\) and \(.0013098\) for the last two exponentials. These computations are checked in \lfile{GPeak}, \lfile{GGrid} and \lfile{GEffective} in the Lean proof.
+
+A word \(u\in\{0,1,2\}^n\) represents \(X_u=(x_{u_j})_j\). Give it mass \(C^{-n}\prod_j w_{u_j}e^{-x_{u_j}^2/2}\). The total is \(L^n\). The integer \(10^{12}|X_u|^2\) is between 0 and \(16\cdot10^{12}n\). Select a squared-norm shell of mass at least \(L^n/(16\cdot10^{12}n+1)\), which eventually exceeds \(1.160434^n\). For common squared norm \(P\) its diameter \(D\) satisfies \(D^2\le 2P\) by coordinatewise nonnegativity. A ball of radius \(D/2\) at \(y\) covering \(X_u\) satisfies \(|X_u-y|^2\le P/2\). Thus the covered word's mass is bounded by \[
+ C^{-n}\prod_j w_{u_j}\exp(-(x_{u_j}-y_j)^2).
+\] The sum of this expression over all words is \(\prod_j F(y_j)/C^n\le1\). Consequently each such ball accounts for mass at most one. In particular \(D>0\) for the selected shell and rescaling gives the claim.
+
+\section{Two Gaussian inputs}
+
+We first color a nonempty finite set \(X\) of unit vectors in dimension \(N\), with pairwise nonnegative inner products and edges between specified pairs of inner product at most \(10^{-9}\). Write \(P\) for projection onto the closed cone of all vectors having nonnegative inner product with every member of \(X\). The map \[
+ R(u)=P(u)+P(-u)
+\] is even, 1-Lipschitz and satisfies \(R(u)\cdot x\ge |u\cdot x|\) for \(x\in X\). In fact \(2P-I\) is nonexpansive by firm nonexpansiveness, and \(R\) is its average at opposite inputs. The projection inequality for the competitor \(P(u)+x\) gives \(P(u)\cdot x\ge u\cdot x\). The map \(R\) has finitely many linear pieces. On a region of fixed active constraints, varying the projected point in their common nullspace shows that \(P\) is the orthogonal projection onto that nullspace. In particular \(|R(u)|\le |u|\).
+
+Use independent standard Gaussian vectors \(U,V,Z\). Put \(m=\mathbb E R(U)\) and \(h=|m|^2/N\in[0,1]\). Fix \[
+ s=.116,\quad \beta=.86,\quad p=.65,\qquad
+ (w_i',a_i,b_i)\in\{(.59,.88,.26),(.41,.70,-.69)\}.
+\] Define \[
+\begin{aligned}
+ T(U)&=U-s(R(U)-m),\\
+ K(U,V)&=\sum_i w_i'\left(\mathbb E_Z R(a_i U+b_i V+\sqrt{1-a_i^2-b_i^2}Z)-a_iU-b_iV\right),\\
+ A(U,V)&=T(U)+\beta(K(U,V)-m),\qquad g(V)=\mathbb E_U A(U,V),\\
+ B(U,V)&=A(U,V)-p g(U).
+\end{aligned}
+\] The order of inputs in \(g\) is essential. The fields \(T,A,g,B\) are centered. For \(x\in X\), \(K\cdot x\ge0\), and thus \[
+ T(U)\cdot x\le A(U,V)\cdot x+\beta m\cdot x.
+\] We will use \[
+ \mathbb E |B|^2/N\le Q(h)=.06729+.14807(1-h).
+\]
+
+For a proof let \(r=R-m\) and \(C_r(t)=\mathbb E[r(U)\cdot r(tU+\sqrt{1-t^2}Z)]/N\). Averages of \(r\) with coefficient vectors \((a,b),(c,d)\) as in \(K\) have normalized inner product in Gaussian \(L^2\) equal to \(C_r(ac+bd)\) by using independent residuals. The function \(C_r\) is the pointwise limit on \([-1,1]\) of polynomials with nonnegative coefficients supported on positive even degrees, of coefficient sum at most \(1-h\). To see this, for independent standard Gaussians \(G_1,\ldots,G_M\) expand \(r(M^{-1/2}\sum_i\epsilon_iG_i)\) on the finite sign cube. Pair it with the same function at \(\epsilon_i\xi_i\), with the \(\epsilon_i\) uniform and the independent signs \(\xi_i\) of mean \(t\). The sign expansion gives a polynomial with nonnegative coefficients equal to sums of expected squared coefficient norms divided by \(N\). Odd degrees vanish by evenness. The coefficient sum is \(C_r(1)\le1-h\). Conditional on the signs the covariance is \(C_r(M^{-1}\sum_i\xi_i)\), converging in expectation to \(C_r(t)\) by continuity, boundedness and the variance bound \(1/M\). The constant coefficient tends to \(C_r(0)=0\), so we may discard it.
+
+Write \(X_j=\sum_i w_i'a_i^j\), \(Y_j=\sum_i w_i'b_i^j\), \(D_j=\sum_{i,k}w_i'w_k'(a_ia_k+b_ib_k)^j\). The odd linear part of \(B\) contributes \((1-\beta X_1+p\beta Y_1)^2+\beta^2Y_1^2<.06729\). It is orthogonal to the even part. The latter uses the five coefficient pairs \((a_i,b_i),(1,0),(b_i,0)\) with multipliers \(\beta w_i',-s,-p\beta w_i'\). Hence the coefficient multiplying degree \(j\) of the covariance polynomial in its energy is \[
+ q_j=\beta^2 D_j-2s\beta X_j+s^2-2p\beta(\beta X_j-s)Y_j+p^2\beta^2Y_j^2.
+\] For \(j=2,4,6,8,10\) direct substitution gives \(q_j<.14807\). From degree 12 on, discard both negative terms after expanding the bracket. Every remaining nonconstant term decreases for even degrees and even the resulting bound at 12 is below \(.129\). This proves the energy inequality.
+
+\section{A scalar potential for successive choices}
+
+Take \(f=m/|m|\), well-defined for nonempty \(X\) by the bound on \(R(u)\cdot x\). Partition the latitudes \(f\cdot x\) in bins of width \(10^{-9}\). For a bin containing an edge take its lower endpoint clipped down to \(1/\sqrt2\) as \(a\). With \(\kappa=10^{-6}\), all latitudes in the bin are in \([a,a+\kappa/8]\). This follows by taking the squared norm of the sum of an adjacent pair. Put \[
+ w=1-a^2,\quad \lambda=a^2/w,\quad d_x=x-af,\quad v_x=d_x/\sqrt w .
+\] Here \(w\ge1/2\), \(|v_x|\le1\), and on edges \(v_x\cdot v_y\le-\lambda+\kappa\) and \(d_x\cdot(x-y)\ge1-\kappa\). Define \[
+ L(\lambda)=\frac{1+p^2+1.11^2-2p\lambda}{2\cdot1.11},\qquad
+ S=\beta\sqrt h\,a+\sqrt{wQ(h)}L(\lambda).
+\]
+
+For each nonisolated vertex \(x\) in this bin let \[
+ V_x=\mathbb E\max_{y\sim x}\big(T(U)\cdot y-p g(U)\cdot d_y\big).
+\] The maximum uses neighbors in the entire latitude bin. These numbers have magnitude below \(4\sqrt N\) by the second moment bounds on \(T,g\) (for \(g\) use conditional averaging and the explicit formula for \(K\)). Split into bins of \(V_x\) of width at most \(.2\kappa\sqrt N\), with isolated vertices handled separately.
+
+Let \(Y=Y(V)\) be any choice of neighbor of \(x\) in its new class. For each \(Y\) choose a neighbor \(Z=Z_Y(U)\) attaining the maximum defining \(V_Y\) in the entire latitude bin, using fixed tie breaking. Then \[
+\begin{aligned}
+ \mathbb E V_Y+p\mathbb E[g(V)\cdot d_Y]
+ &=\mathbb E[T(U)\cdot Z-pg(U)\cdot d_Z+pg(V)\cdot d_Y]\\
+ &\le \beta\sqrt{Nh}(a+\kappa/8)+\mathbb E[B(U,V)\cdot(d_Z+p d_Y)].
+\end{aligned}
+\] Indeed \(A(U,V)\) has zero mean, and \(\mathbb E[B(U,V)\mid V]=g(V)\). Using \(|v_Z+p v_Y|^2\le1+p^2-2p\lambda+2p\kappa\), the last expectation is at most \(\sqrt{N wQ(h)}(L(\lambda)+.6\kappa)\) by Cauchy--Schwarz and the tangent at \(1.11^2\) to the square root. The total is at most \(\sqrt N(S+.8\kappa)\). Since \(\mathbb E V_Y\ge V_x-.2\kappa\sqrt N\) and \(\mathbb E[T(V)\cdot Y-pg(V)\cdot d_Y]\le V_x\), we obtain \[
+ \mathbb E\max_{y\sim x\text{ in class}} T(V)\cdot(y-x)\le \sqrt N(S+\kappa)
+\] by choosing \(Y\) to maximize the unadjusted score. This two-step comparison is the reason for using the second input and subtracting its conditional mean evaluated at the first.
+
+\section{Common directions}
+
+For a vertex \(x\) in one class, let \(A_x\) be the set of all directions \(z\) such that \(z\cdot(x-y)>0\) on each incident edge within its class. Adjacent vertices have disjoint direction sets. The following bound holds uniformly for the standard Gaussian measure \(\gamma\): \[
+ \gamma(A_x)\ge \tfrac12 (1.16038)^{-N}.
+\] It suffices to handle nonisolated vertices. Let \(F_x(u)=\max_{y\sim x}(y-x)\cdot T(u)\) with neighbors in the class. Add the shift \(u_x=\sqrt N(S+6\kappa)d_x\) to \(T\). Since \(0\le S\le2\) and \((x-y)\cdot d_x\ge 1-\kappa\), this puts \(T(u)+u_x\) in \(A_x\) whenever \(F_x(u)\le\sqrt N(S+2\kappa)\). By parity and contraction, \[
+ \mathbb E|T(U)+u_x|^2/N\le 1+s^2(1-h)+w S^2+.000025\le1.328335 .
+\] Here is the arithmetic for the last step. Put \(L(\lambda)=l_0-l_1\lambda\), \(l_0=13273/11100\), \(l_1=65/111\), \(Q=Q(h)\). Cauchy--Schwarz on \((2w-1,2\sqrt{w(1-w)})\) gives \[
+ \sqrt w S\le \tfrac12((l_0-l_1)\sqrt Q+\sqrt D),\qquad D=(l_0+l_1)^2Q+\beta^2 h .
+\] Square and majorize \(2\sqrt{QD}\) by \(2.507Q+D/2.507\). Including \(1+s^2(1-h)\) gives an affine function of \(h\), bounded by \(1.328295\) at both endpoints.
+
+For clarity, we give the Gaussian transfer argument. The function \(F_x\) is 10-Lipschitz. A centered 10-Lipschitz function \(H\) has variance at most \(10^4\) under \(\gamma\), for instance by the Gaussian Poincaré inequality. One elementary proof is to differentiate \(\mathbb E H(U) H(U\cos t+V\sin t)\) between \(0\) and \(\pi/2\). The velocity is an independent standard Gaussian conditional on position. Rademacher's theorem and dominated convergence therefore bound the derivative by \(10\sqrt{\mathbb E H^2}\) by Cauchy--Schwarz. The endpoint difference is \(\mathbb E H^2\).
+
+Let \(D_x\) consist of those \(u\) for which the sum of squared deviations of \(F_x(u)\) and \(F_x(-u)\) from their mean is at most \(N\kappa^2\). Then \(D_x=-D_x\), \(\gamma(D_x^c)\le2\cdot10^{16}/N\), and both shifted vectors are successful on \(D_x\). The same variance bound for the norm gives \(\int_{D_x^c}|u|^2d\gamma\le 5\cdot10^{16}\) by \(|u|^2\le2(|u|-\mathbb E|U|)^2+2N\). Put \(b=1.16038\), \(M=(1-s^2)b^2\), \(P_x(u)=(T(u)+u_x)/\sqrt M\). For \(N\ge10^{50}\), \[
+ \int_{D_x}|P_x(u)|^2d\gamma\le\int_{D_x}|u|^2d\gamma .
+\] This follows from \(M(1-5\cdot10^{16}/N)>1.328335\). As \(s<1\), the map is injective. Its linear parts at opposite inputs are \((I-sH)/\sqrt M\) and \((I+sH)/\sqrt M\) almost everywhere, where \(H\) is a linear contraction from the reflection. Their absolute determinants have product at least \(b^{-2N}\) since \(|(I-s^2H^2)v|\ge (1-s^2)|v|\). Change variables on each piece of \(D_x\) and average the Gaussian density ratios times the Jacobians at opposite inputs. Their arithmetic mean dominates their geometric mean. Thus \[
+ \gamma(A_x)\ge b^{-N}\int_{D_x}\exp((2|u|^2-|P_x(u)|^2-|P_x(-u)|^2)/4)\,d\gamma(u)
+ \ge b^{-N}\gamma(D_x),
+\] by \(e^t\ge1+t\) and antipodal symmetry. This gives the stated probability.
+
+\section{From directions to partitions}
+
+For a finite family of size at most \((10^{40}N^3)^N\), take \(\lceil1000N^2 b^N\rceil\) independent directions. By a union bound there is a realization hitting every required cone, since \((10^{40}N^3)^N e^{-500N^2}<1\). Color by the first successful direction, latitude bin and potential bin. The number of colors is at most \(10^{40}N^4 b^N\) for all sufficiently large \(N\).
+
+Translate one point of a diameter-one set to the origin. Partition each coordinate in \([-1,1]\) into intervals of length at most \(\eta/n\) where \(\eta=10^{-12}\). Retain a representative per nonempty cell. There are at most \((2\cdot10^{12}n+1)^n\) representatives and all original points are within \(\eta\) of their representatives. Take the center of a smallest enclosing ball of these points as new origin, so squared radii are at most \(1/2\) by Jung's theorem. For this bound one may choose \((p,t)\) maximizing \(t-|p|^2\) on the convex hull of the lifted representatives \((x,|x|^2)\). The maximum is half the mean squared distance of two independent points with the maximizing weights, at most \(1/2\). The nonpositive directional derivative toward each lift implies \(|x-p|^2\le t-|p|^2\).
+
+Group the representatives by squared radius in bins \([a,a+\eta]\), adjoin the coordinate \(\sqrt{1/2-a}\) in each bin and normalize to unit length in dimension \(N=n+1\). Before normalization the squared norms are in \([1/2,1/2+\eta]\) and distances in a bin are unchanged. This gives nonnegative inner products and, for pairs of distance at least \(1-3\eta\), normalized inner products at most \(8\eta\). Mark those pairs as edges. Use the coloring above with separate palettes for different radius bins, and pass colors back to points via their representatives. Every class has diameter at most \(1-\eta\). The total number of colors is eventually at most \(1.16039^n\), since the overhead over \(1.16038^{n+1}\) is polynomial. This proves the upper bound. The rational inequality \(1.000037\cdot1.16039<1.160434\) finishes the comparison.
+
+\paragraph{Formal verification.}
+In the accompanying Lean sources, \lfile{GGap.lean} proves the separation theorem. The quantitative consequences for a single finite set and the three-letter construction appear in \lfile{Consequences.lean}. The proof uses the displayed numerical parameters as exact rationals.
+
+\begin{thebibliography}{9}
+\bibitem{ABPR} A. Arman, A. Bondarenko, A. Prymak and D. Radchenko, On Gr\"unbaum's problem for symmetric configurations, \href{https://arxiv.org/abs/2607.22032}{arXiv:2607.22032}, 2026.
+\bibitem{Kalai} G. Kalai, Some old and new problems in combinatorial geometry I: Around Borsuk's problem, \href{https://arxiv.org/abs/1505.04952}{arXiv:1505.04952}, 2015.
+\bibitem{Pry} \emph{An improved upper bound for Borsuk's partition question}, research note 2610-02v1, \href{https://prymak.net/aiomn/2610-02v1.pdf}{A. Prymak's collection}, 2026. The argument above proves the estimates used here independently.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,309 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+BUDef.lean: OK
+BUCoeff.lean: OK
+BAMetrics.lean: OK
+BAKernel.lean: OK
+BAHalf.lean: OK
+BASemi.lean: OK
+BAContract.lean: OK
+BACenter.lean: OK
+BAFlow.lean: OK
+BBWDef.lean: OK
+BALift.lean: OK
+BASplit.lean: OK
+BAEven.lean: OK
+BAFields.lean: OK
+BASupport.lean: OK
+BAMarginal.lean: OK
+BBWalk.lean: OK
+BBWalkLim.lean: OK
+BBCov.lean: OK
+BBPositive.lean: OK
+BBCert.lean: OK
+BBKernel.lean: OK
+BBW.lean: OK
+BAClip.lean: OK
+BCBase.lean: OK
+BACoverC.lean: OK
+BBBase.lean: OK
+BBMoment.lean: OK
+BBLinear.lean: OK
+BBPCore.lean: OK
+BBPEnergy.lean: OK
+BBPPath.lean: OK
+BBGauss.lean: OK
+BAColorC.lean: OK
+BACone.lean: OK
+BADetC.lean: OK
+BAJacC.lean: OK
+BAGlueC.lean: OK
+BATransportC.lean: OK
+BALocalC.lean: OK
+BBColorC.lean: OK
+BBGrid.lean: OK
+BBLift.lean: OK
+BBJung.lean: OK
+BBFiniteC.lean: OK
+BBFinalC.lean: OK
+BULat.lean: OK
+BCParams.lean: OK
+BUSquare.lean: OK
+BUExpect.lean: OK
+BUChoice.lean: OK
+BCProp.lean: OK
+BCTilt.lean: OK
+BCPay.lean: OK
+BCBin.lean: OK
+BCCone.lean: OK
+BCCost.lean: OK
+BCYoung.lean: OK
+BCMain.lean: OK
+BCSupport.lean: OK
+BCWin.lean: OK
+BCPart.lean: OK
+BCInit.lean: OK
+BCFinal.lean: OK
+GPeak.lean: OK
+GGrid.lean: OK
+GEffective.lean: OK
+GWord.lean: OK
+GCover.lean: OK
+GLower.lean: OK
+GCompare.lean: OK
+Bridge.lean: OK
+Symmetry.lean: OK
+Consequences.lean: OK
+GGap.lean: OK
+Checking BUDef.lean
+Checking BUCoeff.lean
+'BU.cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BU.reverse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BAMetrics.lean
+BAMetrics.lean:115:0: warning: automatically included section variable(s) unused in theorem 'BU.AuxP.law_zero':
+  [IsProbabilityMeasure (ga n)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsProbabilityMeasure (ga n)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'BU.AuxP.pair_lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BU.AuxP.law_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BAKernel.lean
+'BU.AuxP.heat_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BAHalf.lean
+'BU.AuxP.heat_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BASemi.lean
+BASemi.lean:21:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'BU.AuxP.heat_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BAContract.lean
+'BU.AuxP.correction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BACenter.lean
+BACenter.lean:18:0: warning: automatically included section variable(s) unused in theorem 'BU.AuxP.pair_odd':
+  [IsProbabilityMeasure (ga n)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsProbabilityMeasure (ga n)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'BU.AuxP.center_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BU.AuxP.support_heat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BAFlow.lean
+'BU.AuxP.flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BU.AuxP.lin₂_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BBWDef.lean
+Checking BALift.lean
+'BU.AuxP.lift₂_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BU.AuxP.lift₂_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BASplit.lean
+'BU.AuxP.split_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BAEven.lean
+'BU.AuxP.lin₂_poly5_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BAFields.lean
+'BU.AuxP.cA_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BASupport.lean
+'BU.AuxP.cA_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BAMarginal.lean
+BAMarginal.lean:26:8: warning: automatically included section variable(s) unused in theorem '_private.BAMarginal.0.BU.AuxP.HasMean.add':
+  [IsProbabilityMeasure (ga n)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsProbabilityMeasure (ga n)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+BAMarginal.lean:30:8: warning: automatically included section variable(s) unused in theorem '_private.BAMarginal.0.BU.AuxP.HasMean.sub':
+  [IsProbabilityMeasure (ga n)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsProbabilityMeasure (ga n)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+BAMarginal.lean:34:8: warning: automatically included section variable(s) unused in theorem '_private.BAMarginal.0.BU.AuxP.HasMean.scale':
+  [IsProbabilityMeasure (ga n)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsProbabilityMeasure (ga n)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'BU.AuxP.cA_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BU.AuxP.cG_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BBWalk.lean
+Checking BBWalkLim.lean
+Checking BBCov.lean
+Checking BBPositive.lean
+BBPositive.lean:35:5: warning: unused variable `hx`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Checking BBCert.lean
+Checking BBKernel.lean
+Checking BBW.lean
+'BU.AuxP.covary_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BAClip.lean
+'BU.clip_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BCBase.lean
+Checking BACoverC.lean
+'BU.AuxC.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BU.AuxC.num_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BBBase.lean
+Checking BBMoment.lean
+Checking BBLinear.lean
+Checking BBPCore.lean
+Checking BBPEnergy.lean
+Checking BBPPath.lean
+Checking BBGauss.lean
+'BU.ga_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BU.ga_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BU.ga_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BU.ga_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BU.ga_rot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BU.ga_poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BAColorC.lean
+BAColorC.lean:26:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'BU.prob_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BACone.lean
+'BU.cone_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BADetC.lean
+'BU.AuxT.contract_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BU.AuxT.det_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BAJacC.lean
+'BU.AuxT.on_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BAGlueC.lean
+'BU.AuxT.piecewise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BATransportC.lean
+BATransportC.lean:77:28: warning: unused variable `ha`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'BU.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BALocalC.lean
+BALocalC.lean:93:45: warning: unused variable `hi`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'BU.local_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BBColorC.lean
+Checking BBGrid.lean
+Checking BBLift.lean
+Checking BBJung.lean
+Checking BBFiniteC.lean
+Checking BBFinalC.lean
+'BU.borsuk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BULat.lean
+'BU.Layer.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BU.Layer.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BCParams.lean
+BCParams.lean:21:49: warning: unused variable `hh1`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'BU.certC' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BUSquare.lean
+'BU.two_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BUExpect.lean
+'BU.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BUChoice.lean
+BUChoice.lean:21:0: warning: automatically included section variable(s) unused in theorem 'BU.choose_max':
+  [Countable ι]
+  [MeasurableSingletonClass ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Countable ι] [MeasurableSingletonClass ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'BU.split_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BCProp.lean
+Checking BCTilt.lean
+Checking BCPay.lean
+Checking BCBin.lean
+Checking BCCone.lean
+BCCone.lean:25:0: warning: automatically included section variable(s) unused in theorem 'BU.Proposal.lip':
+  [Countable ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Countable ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+BCCone.lean:57:0: warning: automatically included section variable(s) unused in theorem 'BU.win_iso':
+  [Countable ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Countable ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'BU.Proposal.maxlip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BCCost.lean
+'BU.Layer.push_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BCYoung.lean
+Checking BCMain.lean
+Checking BCSupport.lean
+Checking BCWin.lean
+'BU.Proposal.win' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BCPart.lean
+Checking BCInit.lean
+'BU.make_prop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BCFinal.lean
+theorem BU.borsuk_upper : ∀ᶠ (n : ℕ) in atTop,
+  ∀ (S : Set (EuclideanSpace ℝ (Fin n))),
+    Bornology.IsBounded S → 0 < diam S → ∃ k c, ↑k ≤ 1.16039 ^ n ∧ ∀ (j : Fin k), diam {x | x ∈ S ∧ c x = j} < diam S :=
+borsuk unit_color
+'BU.borsuk_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GPeak.lean
+'G3.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GGrid.lean
+'G3.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GEffective.lean
+'G3.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GWord.lean
+'G3.dia' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GCover.lean
+'G3.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.nontriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3.unit_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GLower.lean
+theorem covering_lower : ∀ᶠ (n : ℕ) in atTop,
+  ∃ S,
+    S.Finite ∧
+      diam S = 1 ∧
+        ∀ (k : ℕ) (Y : Fin k → EuclideanSpace ℝ (Fin n)), (∀ x ∈ S, ∃ j, dist x (Y j) ≤ 1 / 2) → 1.160434 ^ n < ↑k :=
+G3.unit_lower G3.grid
+'covering_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GCompare.lean
+'G3.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bridge.lean
+'Independent.exact_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Symmetry.lean
+'Independent.symmetric_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Consequences.lean
+theorem Independent.least_gap : ∀ᶠ (n : ℕ) in atTop,
+  IsLeast (BSet n) (b n) ∧
+    IsLeast (GSet n) (g n) ∧
+      1.000037 ^ n * ↑(b n) < ↑(g n) ∧
+        ∃ S,
+          S.Finite ∧
+            diam S = 1 ∧
+              IsLeast {k | parts S k} (bPoint S) ∧
+                IsLeast {k | balls S k} (gPoint S) ∧ 1.000037 ^ n * ↑(bPoint S) < ↑(gPoint S) :=
+exact_statement (G3.compare BU.borsuk_upper)
+theorem Independent.three_letters : ∀ᶠ (n : ℕ) in atTop,
+  ∃ S,
+    S.Finite ∧
+      permInv S ∧
+        0 < diam S ∧
+          (∀ x ∈ S, ∀ (i : Fin n), x i ∈ {0, 1.608405, 3.643568}) ∧
+            IsLeast {k | parts S k} (bPoint S) ∧
+              ∀ (m : ℕ) (Y : Fin m → Ambient n),
+                S ⊆ ⋃ j, closedBall (Y j) (diam S / 2) → 1.000037 ^ n * ↑(bPoint S) < ↑m :=
+symmetric_hard (G3.compare BU.borsuk_upper)
+'Independent.least_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.three_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GGap.lean
+theorem exponential_separation : ∀ᶠ (n : ℕ) in atTop,
+  ∃ k S,
+    ↑k ≤ 1.16039 ^ n ∧
+      (∀ (T : Set (EuclideanSpace ℝ (Fin n))),
+          Bornology.IsBounded T → 0 < diam T → ∃ c, ∀ (j : Fin k), diam {x | x ∈ T ∧ c x = j} < diam T) ∧
+        S.Finite ∧
+          diam S = 1 ∧
+            ∀ (m : ℕ) (Y : Fin m → EuclideanSpace ℝ (Fin n)),
+              (∀ x ∈ S, ∃ j, dist x (Y j) ≤ 1 / 2) → 1.160434 ^ n < ↑m ∧ 1.000037 ^ n * ↑k < ↑m :=
+G3.compare BU.borsuk_upper
+'exponential_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS borsuk-grunbaum
