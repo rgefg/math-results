@@ -56,3 +56,4 @@ pdflatex -no-shell-escape -halt-on-error paper.tex
 - A uniform improvement of the Bourgain–Lindenstrauss bound for Euclidean ball covers · [doi:10.5281/zenodo.25761660](https://doi.org/10.5281/zenodo.25761660)
 - A counterexample to Kalai's weak Borsuk conjecture · [doi:10.5281/zenodo.25805593](https://doi.org/10.5281/zenodo.25805593)
 - Limiting volume radii of bodies of constant width in Euclidean and spherical spaces · [doi:10.5281/zenodo.25844476](https://doi.org/10.5281/zenodo.25844476)
+- An exponential gap between Borsuk partitions and equal-diameter ball covers · [doi:10.5281/zenodo.25879461](https://doi.org/10.5281/zenodo.25879461)
