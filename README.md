@@ -58,3 +58,4 @@ pdflatex -no-shell-escape -halt-on-error paper.tex
 - A counterexample to Kalai's weak Borsuk conjecture · [doi:10.5281/zenodo.25805593](https://doi.org/10.5281/zenodo.25805593)
 - Limiting volume radii of bodies of constant width in Euclidean and spherical spaces · [doi:10.5281/zenodo.25844476](https://doi.org/10.5281/zenodo.25844476)
 - An exponential gap between Borsuk partitions and equal-diameter ball covers · [doi:10.5281/zenodo.25879461](https://doi.org/10.5281/zenodo.25879461)
+- The dimension of diameter representations of real projective space · [doi:10.5281/zenodo.25903926](https://doi.org/10.5281/zenodo.25903926)
