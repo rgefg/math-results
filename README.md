@@ -9,6 +9,7 @@ Each paper comes with a standalone LaTeX source, a guide to the main theorems an
 | [Kalai’s Conjecture 4.3](kalai-facets/README.md) | No polynomial in the number of facets bounds the number of smaller-diameter pieces. | [PDF](kalai-facets/paper.pdf) · [TeX](kalai-facets/paper.tex) · [Lean](kalai-facets/lean/) |
 | [Constant-width bodies](constant-width/README.md) | The infimal normalized volume radius converges in Euclidean space and on the sphere at every fixed width. | [PDF](constant-width/paper.pdf) · [TeX](constant-width/paper.tex) · [Lean](constant-width/lean/) |
 | [Borsuk and Grünbaum numbers](borsuk-grunbaum/README.md) | On the same finite set, the cost of an equal-diameter ball cover can exceed the partition cost by a factor greater than 1.000037ⁿ. | [PDF](borsuk-grunbaum/paper.pdf) · [TeX](borsuk-grunbaum/paper.tex) · [Lean](borsuk-grunbaum/lean/) |
+| [Kalai’s Problem 2.7](kalai-projective/README.md) | The continuous minimum is exactly n(n+1)/2 − 1. A finite set of lines already forces quadratic dimension. | [PDF](kalai-projective/paper.pdf) · [TeX](kalai-projective/paper.tex) · [Lean](kalai-projective/lean/) |
 
 ## Verification
 

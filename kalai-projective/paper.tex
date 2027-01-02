@@ -1,0 +1,190 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,bm,booktabs,microtype}
+\usepackage[letterpaper,margin=1.14in,top=1.12in,bottom=1.17in,headsep=21pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,pdfauthor={}]{hyperref}
+\usepackage{enumitem}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\vol}{vol}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\lfile}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\author[Midnight Proofs]{\NoCaseChange{mingyu}}
+\date{December 28, 2026}
+\title[Diameter representations of real projective space]{The dimension of diameter representations of real projective space}
+\hypersetup{pdftitle={The dimension of diameter representations of real projective space},pdfauthor={}}
+\begin{document}
+\begin{abstract}
+The least dimension of a Euclidean image of real projective $(n-1)$-space under a continuous map taking orthogonal lines to pairs at the positive diameter of the image is $n(n+1)/2-1$. This answers Problem 2.7 of Kalai. The lower bound uses limiting directions of short chords and an odd-map covering argument. We also exhibit a finite family of lines forcing dimension of order $n^2$ without any regularity assumption on the map.
+\end{abstract}
+\maketitle
+
+\section{Two dimension bounds}
+Identify $\mathbb{RP}^{n-1}$ with the set of lines through the origin in $\R^n$, with distance given by the smaller angle. Its diameter pairs are precisely the pairs of orthogonal lines. Kalai~\cite[Problem 2.7]{Kalai} asked whether a continuous map preserving diameter pairs could take values in $o(n^2)$ dimensions. We require the image diameter to be positive, and allow additional pairs to attain it.
+
+\begin{theorem}\label{continuous}
+For $n\ge2$ the smallest $m$ for which a continuous even map $f:S^{n-1}\to\R^m$ has image of diameter one and
+$\norm{f(x)-f(y)}=1$ whenever $x\perp y$ is
+\[
+ m=\binom{n+1}2-1.
+\]
+\end{theorem}
+Passing to the quotient by antipodal points and rescaling distances gives the stated answer. The upper bound follows by taking
+\[
+ x\longmapsto (xx^\top-I/n)/\sqrt2
+\]
+in the trace-zero symmetric matrices with the Frobenius metric. Squared distances are $1-\ip{x}{y}^2$.
+
+\begin{theorem}\label{finite}
+Suppose $4\mid n$ and let $\Omega=\{x\in\{-1,1\}^n:\prod_i x_i=1\}$. If $f:\Omega\to\R^m$ has image diameter one and maps every orthogonal pair to a pair at distance one, then $m\ge c n^2$ for an absolute $c>0$ and all sufficiently large multiples of four.
+\end{theorem}
+The second result does not require $f(x)=f(-x)$. Applied to the lines spanned by these sign vectors, it proves a quadratic lower bound for arbitrary maps on the whole projective space. One may restrict to the largest multiple of four below or equal to the given dimension. The projector above attains the same order of growth.
+
+\section{The continuous lower bound}
+\begin{lemma}\label{cover}
+If a continuous even map $f:S^{n-1}\to\R^m$ separates all orthogonal pairs, its image cannot be covered by finitely many Lipschitz images of bounded subsets of spaces of dimension at most $n-2$.
+\end{lemma}
+\begin{proof}
+For each $x$ the compact image of the perpendicular great sphere misses $f(x)$. Choose a finite cover of the full image by open balls of centers $f(x_i)$ and radii $r_i$ each missing the corresponding perpendicular image. Define
+\[
+ h_i(u)=\operatorname{sgn}\ip{x_i}{u}\,
+      \max\{0,r_i-\norm{f(u)-f(x_i)}\}.
+\]
+The second factor vanishes wherever the first can be discontinuous. Thus $h$ is an odd, continuous, nowhere-zero map. Its absolute coordinate values are Lipschitz functions of $f(u)$. Under the proposed covering hypothesis its image would also admit such a finite cover, by allowing finitely many sign choices.
+
+Put $a=n-1$. The compact image of $h$ stays a positive distance from zero and has an $\eps$-net of $O(\eps^{1-a})$ points in the image, by subdividing the parameter sets into cubes. Let $T$ be a matrix with $a$ rows and independent entries uniform on $[-1,1]$. Its operator norm is bounded by a fixed $C$. At any net point $v$ some coordinate is bounded away from zero uniformly. Conditioning on the other columns gives $\Pr(\norm{Tv}\le C\eps)=O(\eps^a)$. A union bound shows that for small $\eps$ some $T$ avoids this event on the entire net. Then $Th$ is an odd continuous map into $\R^{n-1}$ avoiding zero, contrary to Borsuk--Ulam.
+\end{proof}
+
+Fix $x$ on the sphere and let $V_x$ be the span of $f(y)-f(x)$ for $y\perp x$. Write $W_x=V_x$ or, if the image has constant norm, allow $W_x=V_x+\R f(x)$. Every limit $v$ of normalized nonzero chords
+\[
+ (f(u)-f(w))/\norm{f(u)-f(w)},\qquad u,w\longrightarrow x ,
+\]
+is perpendicular to $W_x$. In fact, for $y\perp x$, normalize $y-\ip{y}{u}u$ to a unit vector $y_u$. It tends to $y$. Subtract the squared distances from $f(u)$ and $f(w)$ to $f(y_u)$, which are respectively one and at most one. Dividing by the chord length and passing to the limit gives $\ip{v}{f(x)-f(y)}\ge0$. Repeating with $y_w$ gives the other sign. Subtraction of the squared norms gives $v\perp f(x)$ in the constant-norm case.
+
+Consequently, on the image of some neighborhood of $x$, projection onto $W_x^\perp$ preserves at least half of every chord length. Otherwise compactness of the unit sphere of directions gives a limiting chord contradicting the preceding observation. The inverse projection on this patch is Lipschitz. By compactness and Lemma~\ref{cover}, at some $x$ we must have
+\begin{equation}\label{count}
+ m\ge n-1+\dim W_x.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{continuous}]
+First suppose $\norm{f(x)}^2=R>1/2$ everywhere. We prove $m\ge n(n+1)/2$ by induction, assuming only diameter at most one and the required equalities on orthogonal pairs. For $n=1$ the positive norm suffices. Choose $x$ as in \eqref{count}, adjoining $f(x)$ to $V_x$. For $y\perp x$ put
+\[
+ g(y)=f(y)-(1-1/(2R))f(x).
+\]
+Since $\ip{f(y)}{f(x)}=R-1/2$, the image of $g$ is perpendicular to $f(x)$, lies in $W_x$, and has constant squared norm $1-1/(4R)>1/2$. Induction applied in its span gives $\dim W_x\ge(n-1)n/2+1$. Equation~\eqref{count} proves the induction step.
+
+For general $f$, the map $y\mapsto f(y)-f(x)$ on the perpendicular great sphere has constant squared norm one. Thus $\dim V_x\ge(n-1)n/2$ at every $x$. Apply \eqref{count} with $W_x=V_x$.
+\end{proof}
+
+\section{The finite obstruction}
+Use normalized counting measure on $\Omega$ and regard a kernel as the operator obtained by averaging in its second variable. Set
+\[
+ X(x,y)=1-\norm{f(x)-f(y)}^2,\qquad \mu=\E X(x,y).
+\]
+Here and below $x,y$ in an unrestricted expectation are independent. The kernel has rank $r\le m+2$, diagonal one and values in $[0,1]$. Its compression to the mean-zero functions is positive semidefinite, by expansion of the squared distance. Since $\tr X=1$,
+\[
+ 1/r\le\tr X^2=\E X(x,y)^2\le\mu.
+\]
+Suppose along a sequence that $m=o(n^2)$. Then $n^2\mu\to\infty$.
+
+The characters $\chi_I(x)=\prod_{i\in I}x_i$ identify complementary index sets. Choose one representative of each pair of size at most $n/2$, breaking ties arbitrarily. This gives an orthonormal basis. Put $D_I=\ip{\chi_I}{X\chi_I}$, and let $\phi$ be the vector of degree-two characters. All $D_I$ are nonnegative, their sum is one and $D_\varnothing=\mu$. Let $H$ be the degree-two compression and $M=\tr H$.
+
+Choose a uniform perfect matching of the coordinates and put opposite signs on the ends of each edge, independently with equal probabilities for the two orientations. The resulting $z$ belongs to $\Omega$ and has coordinate sum zero. Since $X(x,xz)=0$ for coordinatewise multiplication,
+\begin{equation}\label{zero}
+ 0=\E X(x,xz)=\sum_I D_I\lambda_{|I|},\qquad
+ \lambda_j=\E\chi_I(z)\quad (|I|=j).
+\end{equation}
+Only unions of entire matching edges contribute. Odd multipliers vanish, and
+\[
+ \lambda_j=(-1)^{j/2}(j-1)!!(n-j-1)!!/(n-1)!!
+\]
+for even $j$. The absolute values decrease up to the middle by taking consecutive ratios. Thus $\lambda_2=-1/(n-1)$ and all multipliers for $j\ge4$ are $O(n^{-2})$. It follows that
+\begin{equation}\label{M}
+ M=(n-1)\mu+O(n^{-1})=(1+o(1))n\mu .
+\end{equation}
+
+\subsection*{Testing the second level}
+For any vector $b$ indexed by unordered pairs let $B(b)$ be the symmetric matrix with zero diagonal and entries $b_{ij}$ off the diagonal. Thus $B(\phi(x))=xx^\top-I$ and $\norm{B(b)}_F^2=2\norm b^2$. For $Q=\sum_a aa^\top\succeq0$ on the pair space define $T_Q=\sum_a B(a)^2$. Expansion shows this is linear in $Q$, independent of the decomposition, and order preserving. Also $\tr T_Q=2\tr Q$ and $T_I=(n-1)I$.
+
+We claim that for every sequence of positive contractions $Q$ of trace $k=o(n^2)$,
+\begin{equation}\label{probe}
+ \tr(HQ)\le \frac4{n-1}\tr(T_HT_Q)+o(M).
+\end{equation}
+Put $K_Q(x,y)=\phi(x)^\top Q\phi(y)$ and form the pointwise product $Y=XK_Q$. Its trace is $k$, its constant diagonal in the character basis is $\tr(HQ)$, and every character diagonal except possibly those of degree two is nonnegative. Indeed it is a sum of quadratic forms of $X$ evaluated on $\chi_I\ip{a}{\phi}$, which have mean zero unless $|I|=2$. With $B_Q=\E XK_QK_I$ the sum of degree-two diagonals, equation~\eqref{zero} applied to $Y$ gives
+\[
+ \tr(HQ)\le B_Q/(n-1)+O(n^{-3})(k+|B_Q|).
+\]
+Here the fourth multiplier is positive and the remaining even multipliers of degree at least six are bounded in modulus by $15/((n-1)(n-3)(n-5))$.
+
+Write $v(x)_{a,J}=\ip{a}{\phi(x)}\phi_J(x)$ with $J$ a pair. Products of two pair characters have degrees zero, two or four. Thus
+\[
+ v=c+L_2\phi+L_4\phi_4,\qquad c_{a,J}=a_J,\qquad
+ q(x)=\ip c{v(x)-c}=\phi(x)^\top Q\phi(x)-k,
+\]
+where $\phi_4$ lists the degree-four characters. For $n>16$ all these characters are distinct. The $(a,\{i,j\})$ component of $L_2 b$ is entry $ij$ of $B(a)B(b)+B(b)B(a)$. Consequently
+\[
+ \norm{L_2 b}^2\le 2\sum_a\norm{B(a)B(b)}_F^2
+   =2\tr(T_QB(b)^2),\qquad \norm{L_2}_{\rm op}^2\le4(n-1).
+\]
+The $(a,J)$ component of $L_4 u$ is $\sum_{I\cap J=\varnothing}a_Iu_{I\cup J}$ over pairs $I$. Summing squares over $a$ costs at most $\sum_{I\cap J=\varnothing}u_{I\cup J}^2$ since $Q\preceq I$. Thus $\norm{L_4}_{\rm op}^2\le6$.
+
+Since $K_QK_I=\ip{v(x)}{v(y)}$, the part of $B_Q$ using $v-c$ on both sides lies between zero and
+\[
+ 2\tr(L_2HL_2^\top)+2\tr(L_4 H_4 L_4^\top)\le4\tr(T_QT_H)+12 ,
+\]
+by positivity on mean-zero functions, where $H_4$ is the degree-four compression of trace at most one. Moreover $\norm q_2^2\le(4(n-1)+6)k$. The first four moments of degree-four polynomials are unchanged on passing to $\Omega$ for $n>16$. On the full cube, splitting $q=g+x_n h$ and applying Cauchy--Schwarz gives $\norm q_4^2\le\norm g_4^2+3\norm h_4^2$. Induction weighting squared coefficients by $3^{|I|}$ yields $\norm q_4\le9\norm q_2$. Hence
+\[
+ |\E Xq(x)|\le\mu^{3/4}\norm q_4=O(\mu^{3/4}\sqrt{nk})=o(n^2\mu).
+\]
+The constant term $\mu k$ is also $o(n^2\mu)$. We obtain
+$|B_Q|\le4\tr(T_QT_H)+12+o(n^2\mu)=O(n^2\mu)$
+using $T_Q\preceq(n-1)I$. Together with \eqref{M} this proves \eqref{probe}.
+
+\subsection*{Nonconcentration and contradiction}
+Let $S$ be an orthogonal projection on $\R^n$ of rank $s=o(n)$. Define a positive contraction $Q$ by
+$b^\top Qb=\norm{S B(b)S}_F^2/2$.
+Its rank is at most $s(s+1)/2$. To see $T_Q\preceq4(s+1)I$, let $J_iw$ be the vector supported on pairs containing $i$ with entry $w_j$ on $\{i,j\}$. Then
+\[
+ w^\top T_Qw=\sum_i\ip{J_iw}{QJ_iw},\qquad
+ B(J_iw)=e_iw^\top+we_i^\top-2w_ie_ie_i^\top.
+\]
+Use the triangle inequality after projecting on both sides by $S$, square, and sum with $\sum_i\norm{Se_i}^2=s$. Equation~\eqref{probe} now yields $\tr(HQ)=o(M)$.
+
+Set $t_S=x^\top Sy$. Expanding $xx^\top=I+B(\phi(x))$ and likewise for $y$ gives
+\[
+ \E Xt_S^2=s\mu+2\E X\tr(SB(\phi(x)))+2\tr(HQ)=o(M).
+\]
+The one-variable term is $O(\mu^{3/4}\sqrt s)=o(n\mu)$ by the fourth moment bound and the squared coefficient norm bound $2s$. Also $\E Xt_I^2=n\mu+2M$. Cauchy--Schwarz with weight $X\ge0$ gives
+\[
+ o(M)=\E Xt_St_I=s\mu+2\E X\tr(SB(\phi(x)))+\tr(ST_H).
+\]
+Thus $\tr(ST_H)=o(M)$ for every such projection.
+
+Finally let $P$ be the projection onto the range of $H$. Its trace is at most $r=o(n^2)$. Take $S$ to be the spectral projection of $T_P$ on eigenvalues greater than $\sqrt r$. Its rank is at most $2\sqrt r=o(n)$, since $\tr T_P\le2r$. Hence
+\[
+ \tr(T_PT_H)\le(n-1)\tr(ST_H)+\sqrt r\,\tr T_H=o(nM).
+\]
+Apply \eqref{probe} with $Q=P$ to get $M=\tr(HP)\le o(M)$, a contradiction. This proves Theorem~\ref{finite}.
+
+\paragraph{Formal verification.}
+The continuous optimum is formalized in \lfile{DCheck.lean} and the projective formulation in \lfile{Independent.lean}. The finite development uses explicit constants in place of the asymptotic contradiction. In particular \lfile{ReviewLeaf.lean} gives $n^2<10^{24}(m+1)$ on the even sign cube. No optimal finite constant is asserted.
+\begin{thebibliography}{9}
+\bibitem{Kalai} G. Kalai, Some old and new problems in combinatorial geometry I: Around Borsuk's problem, \href{https://arxiv.org/abs/1505.04952}{arXiv:1505.04952}, 2015, Problem 2.7.
+\end{thebibliography}
+\end{document}

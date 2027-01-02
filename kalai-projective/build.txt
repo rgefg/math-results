@@ -1,0 +1,185 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+DPre.lean: OK
+DChain.lean: OK
+DTop.lean: OK
+DCheck.lean: OK
+FBase.lean: OK
+FSpectral.lean: OK
+FQuad.lean: OK
+FSlack.lean: OK
+FRow.lean: OK
+FPair.lean: OK
+FExpand.lean: OK
+FFar.lean: OK
+FTensor.lean: OK
+FScale.lean: OK
+FMarg.lean: OK
+FTest.lean: OK
+FBlock.lean: OK
+FLinear.lean: OK
+FProj.lean: OK
+FNonconc.lean: OK
+FEnd.lean: OK
+FRank.lean: OK
+FMap.lean: OK
+FEven.lean: OK
+FCheck.lean: OK
+Independent.lean: OK
+ReviewLeaf.lean: OK
+Checking DPre.lean
+Checking DChain.lean
+DChain.lean:317:0: warning: automatically included section variable(s) unused in theorem 'Elliptic.Fine.neg':
+  [FiniteDimensional ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+DChain.lean:331:0: warning: automatically included section variable(s) unused in theorem 'Elliptic.adjust':
+  [FiniteDimensional ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+DChain.lean:350:4: warning: try 'simp at e' instead of 'simpa using e'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+'Elliptic.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+DChain.lean:372:0: warning: automatically included section variable(s) unused in theorem 'Elliptic.bits_neg':
+  [FiniteDimensional ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Elliptic.oddZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DTop.lean
+DTop.lean:66:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Elliptic.lowDimOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+DTop.lean:86:0: warning: automatically included section variable(s) unused in theorem 'Elliptic.coneLip':
+  [InnerProductSpace ℝ F]
+  [FiniteDimensional ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+DTop.lean:108:0: warning: automatically included section variable(s) unused in theorem 'Elliptic.DiamMap.sc':
+  [FiniteDimensional ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+DTop.lean:117:0: warning: automatically included section variable(s) unused in theorem 'Elliptic.DiamMap.so':
+  [FiniteDimensional ℝ E]
+  [InnerProductSpace ℝ F]
+  [FiniteDimensional ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+DTop.lean:125:0: warning: automatically included section variable(s) unused in theorem 'Elliptic.DiamMap.centers':
+  [InnerProductSpace ℝ F]
+  [FiniteDimensional ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Elliptic.DiamMap.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+DTop.lean:176:0: warning: automatically included section variable(s) unused in theorem 'Elliptic.unorm':
+  [FiniteDimensional ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ F] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+DTop.lean:179:0: warning: automatically included section variable(s) unused in theorem 'Elliptic.unitNeg':
+  [FiniteDimensional ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ F] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+DTop.lean:184:22: warning: unused variable `hx`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+DTop.lean:201:0: warning: automatically included section variable(s) unused in theorem 'Elliptic.cmpCh':
+  [FiniteDimensional ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ F] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Elliptic.DiamMap.sec' depends on axioms: [propext, Classical.choice, Quot.sound]
+DTop.lean:241:0: warning: automatically included section variable(s) unused in theorem 'Elliptic.DiamMap.secRadial':
+  [FiniteDimensional ℝ E]
+  [FiniteDimensional ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+DTop.lean:260:0: warning: automatically included section variable(s) unused in theorem 'Elliptic.Normals.patch':
+  [FiniteDimensional ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+DTop.lean:295:0: warning: automatically included section variable(s) unused in theorem 'Elliptic.patchDim':
+  [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Elliptic.DiamMap.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+DTop.lean:355:0: warning: automatically included section variable(s) unused in theorem 'Elliptic.normalOK':
+  [FiniteDimensional ℝ E]
+  [FiniteDimensional ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+DTop.lean:357:64: warning: unused variable `z`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+DTop.lean:368:0: warning: automatically included section variable(s) unused in theorem 'Elliptic.coeProj':
+  [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+DTop.lean:386:0: warning: automatically included section variable(s) unused in theorem 'Elliptic.latitude':
+  [FiniteDimensional ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ F] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+DTop.lean:397:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+DTop.lean:401:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Elliptic.spherical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Elliptic.kalai' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DCheck.lean
+'Elliptic.no_subquadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Elliptic.Upper.exact_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Elliptic.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Elliptic.projective_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FBase.lean
+Checking FSpectral.lean
+Checking FQuad.lean
+Checking FSlack.lean
+Checking FRow.lean
+Checking FPair.lean
+Checking FExpand.lean
+Checking FFar.lean
+Checking FTensor.lean
+Checking FScale.lean
+Checking FMarg.lean
+Checking FTest.lean
+Checking FBlock.lean
+Checking FLinear.lean
+Checking FProj.lean
+Checking FNonconc.lean
+Checking FEnd.lean
+Checking FRank.lean
+'FinDiam.Slack.notSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FMap.lean
+'FinDiam.sign_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FEven.lean
+'FinDiam.even_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FCheck.lean
+'FinDiam.even_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinDiam.arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinDiam.no_subquadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Independent.lean
+'Independent.obstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.exactLines' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReviewLeaf.lean
+'Independent.hadamard_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Independent.hadamard_bound {n m : ℕ} (hn : 4 ∣ n) (f : V n → EuclideanSpace ℝ (Fin m)) (D : ℝ) (hd : 0 < D)
+  (h1 : ∀ (x y : V n), dist (f x) (f y) ≤ D) (h2 : ∀ (x y : V n), 2 * #(↑x ∆ ↑y) = n → dist (f x) (f y) = D) :
+  ↑n ^ 2 < 10 ^ 24 * (↑m + 1)
+FinDiam.arbitrary {n m : ℕ} (hn : 0 < n) (hd : 4 ∣ n) (h : Admits n m) : ↑n ^ 2 < 10 ^ 24 * (↑m + 1)
+FinDiam.no_subquadratic (m : ℕ → ℕ) (h : ∃ L, ∀ (n : ℕ), L ≤ n → Admits n (m n)) :
+  ¬∀ (ε : ℝ), 0 < ε → ∃ L, ∀ (n : ℕ), L ≤ n → ↑(m n) ≤ ε * ↑n ^ 2
+PASS kalai-projective

@@ -1,0 +1,28 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+27 source files compiled in module order.
+
+Selected output from #print axioms
+
+'Elliptic.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Elliptic.oddZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Elliptic.lowDimOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Elliptic.DiamMap.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Elliptic.DiamMap.sec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Elliptic.DiamMap.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Elliptic.spherical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Elliptic.kalai' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Elliptic.no_subquadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Elliptic.Upper.exact_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Elliptic.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Elliptic.projective_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinDiam.Slack.notSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinDiam.sign_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinDiam.even_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinDiam.even_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinDiam.arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinDiam.no_subquadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.obstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.exactLines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.hadamard_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS kalai-projective
